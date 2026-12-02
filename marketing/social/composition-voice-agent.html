@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Before you pay for a voice agent</title>
+    <!-- 4:5 post visual. node render.mjs composition-voice-agent.html voice-agent.png -->
+    <style>
+      @font-face { font-family: 'Inter'; font-weight: 100 900; src: url(../oppverse-launch/fonts/Inter-VF.ttf) format('truetype'); }
+      :root { --navy: #0b1f3a; --muted: #526174; --soft: #dce8f5; --hair: #e4e9f0; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: #e7e9ee; display: flex; justify-content: center; padding: 40px; }
+      .card { width: 1080px; height: 1350px; overflow: hidden; background: #fff; color: var(--navy); display: flex; flex-direction: column;
+        font-family: Inter, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      .top { padding: 84px 88px 0; }
+      .k { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+      .k b { color: var(--navy); }
+      h1 { margin-top: 38px; font-size: 70px; font-weight: 800; line-height: 1.02; letter-spacing: -.035em; }
+      h1 span { display: block; color: var(--muted); font-weight: 600; }
+      .wave { margin-top: 30px; display: flex; align-items: center; gap: 6px; height: 40px; }
+      .wave i { width: 6px; border-radius: 3px; background: var(--navy); }
+      .list { margin-top: 50px; border-top: 2px solid var(--navy); }
+      .item { display: grid; grid-template-columns: 76px 1fr; padding: 38px 0 37px; border-bottom: 1px solid var(--hair); }
+      .item:last-child { border-bottom: none; }
+      .n { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 3px; }
+      .q { font-size: 31px; font-weight: 800; letter-spacing: -.015em; line-height: 1.15; }
+      .a { margin-top: 8px; font-size: 20px; line-height: 1.4; color: var(--muted); }
+      .tag { display: inline-block; margin-left: 12px; vertical-align: 4px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        background: var(--soft); color: var(--navy); padding: 5px 9px 4px; border-radius: 3px; }
+      .foot { margin-top: auto; background: var(--navy); color: #fff; padding: 36px 88px 34px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+      .foot .big { font-size: 27px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; }
+      .foot .big span { color: #b9c6d8; font-weight: 500; }
+      .foot .who { flex: none; text-align: right; font-size: 13.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fb0c7; line-height: 1.7; }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="card">
+      <div class="top">
+        <div class="k"><span>Voice AI checklist</span><b>Save for later</b></div>
+        <h1>Before you pay for<br />a voice agent,<span>answer these 4 questions.</span></h1>
+        <div class="wave" id="wave"></div>
+        <div class="list">
+          <div class="item"><div class="n">01</div><div><div class="q">How many calls do you miss?</div><div class="a">Check one week of your call log. Not a guess.</div></div></div>
+          <div class="item"><div class="n">02</div><div><div class="q">When do the missed calls come in?</div><div class="a">Lunch rush, after closing, mid-customer. That is when it must work hardest.</div></div></div>
+          <div class="item"><div class="n">03</div><div><div class="q">What do callers actually ask?</div><div class="a">Write down the top 10. That list becomes what the agent answers from.</div></div></div>
+          <div class="item"><div class="n">04</div><div><div class="q">What language and accent do they use?<span class="tag">Most skipped</span></div><div class="a">Your callers should hear someone who sounds like them.</div></div></div>
+        </div>
+      </div>
+      <div class="foot">
+        <div class="big">Answer these four and the build is half done. <span>Skip them and it answers the wrong questions in the wrong voice.</span></div>
+        <div class="who">Tolulope Fatoyinbo<br />AI Automation</div>
+      </div>
+    </div>
+    <script>
+      // a quiet voice waveform under the headline
+      const h = [10,18,28,16,34,22,40,26,14,30,20,36,12,24,32,18,26,10,22,16,30,14,8,18,12,6];
+      document.getElementById('wave').innerHTML = h.map((v, i) => `<i style="height:${v}px;opacity:${1 - i * 0.03}"></i>`).join('');
+    </script>
+  </body>
+</html>
