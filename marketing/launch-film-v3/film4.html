@@ -356,7 +356,7 @@ window.render = function (t) {
       camera($('Gcam1'), LX.fw, mixv({ x: 290, y: 300, w: 1120 }, { x: 330, y: 420, w: 1000 }, eio(prog(t, 33.0, 34.6))), SRCW);
       const z2 = eio(prog(t, 34.6, 36.3)), z3 = eio(prog(t, 36.6, 38.6));
       camera($('Gcam2'), LX.fw, mixv({ x: 290, y: 300, w: 1120 }, { x: 420, y: 330, w: 840 }, z2), SRCW);
-      camera($('Gcam3'), LX.fw, mixv({ x: 420, y: 330, w: 840 }, { x: 470, y: 340, w: 740 }, z3), SRCW);
+      camera($('Gcam3'), LX.fw, mixv({ x: 440, y: 330, w: 820 }, { x: 490, y: 340, w: 720 }, z3), SRCW);
       $('Gcam2').style.opacity = s2; $('Gcam2').style.transform += ` translateY(${(1 - s2) * 120}px)`;
       set($('Gcam3'), { opacity: s3, clipPath: `inset(0 0 0 ${(1 - s3) * 100}%)` });
     } else {
