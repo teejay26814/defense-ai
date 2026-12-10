@@ -1,0 +1,340 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=block" rel="stylesheet">
+<style>
+:root{--navy:#052659;--blue:#2f6fd6;--ice:#9cc2f5;--ink:#0b0f17;--grey:#8a94a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:absolute;inset:0;overflow:hidden;background:#000}
+.sc{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.white{background:#fff}.black{background:#000}
+.glow{position:absolute;left:-20%;right:-20%;bottom:-30%;height:75%;background:radial-gradient(ellipse 50% 50% at 50% 70%,rgba(110,165,245,.95),rgba(47,111,214,.55) 38%,rgba(5,38,89,.15) 62%,transparent 75%);filter:blur(calc(2*var(--u)))}
+.wglow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% 112%,rgba(120,170,245,.55),transparent 70%),radial-gradient(ellipse 45% 35% at 0% 100%,rgba(156,194,245,.45),transparent 70%)}
+.t{position:absolute;left:0;right:0;text-align:center;letter-spacing:-.045em;line-height:1}
+.ch{display:inline-block}
+.photo{position:absolute;inset:0;overflow:hidden}
+.photo img{position:absolute;left:50%;top:50%}
+.frame{position:absolute;overflow:hidden;background:#f2f6fb;border-radius:calc(1.8*var(--u));box-shadow:0 0 0 1px rgba(255,255,255,.16),0 calc(4*var(--u)) calc(12*var(--u)) calc(-2*var(--u)) rgba(0,0,0,.55)}
+.white .frame,.frame.light{box-shadow:0 0 0 1px rgba(5,38,89,.08),0 calc(4*var(--u)) calc(10*var(--u)) calc(-3*var(--u)) rgba(5,38,89,.3)}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.cam>img{display:block;width:100%}
+.ov{position:absolute;background:#f2f6fb}
+.device{position:absolute;background:#05070b;border-radius:calc(7*var(--u));box-shadow:0 0 0 max(2px,.3vmin) rgba(255,255,255,.18),0 calc(6*var(--u)) calc(16*var(--u)) rgba(0,0,0,.55)}
+.device .frame{border-radius:calc(5.6*var(--u));box-shadow:none}
+.card{position:absolute;overflow:hidden;border-radius:calc(1.6*var(--u));background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 calc(3*var(--u)) calc(9*var(--u)) calc(-2*var(--u)) rgba(0,0,0,.5)}
+.card img{position:absolute;left:0;top:0}
+.cursor{position:absolute;width:calc(3.2*var(--u));height:calc(3.2*var(--u));z-index:30;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ring{position:absolute;border-radius:calc(.8*var(--u));border:max(3px,.3vmin) solid var(--blue);box-shadow:0 0 0 calc(.7*var(--u)) rgba(47,111,214,.15)}
+.mark svg{width:100%;height:100%;display:block}
+.gloss svg path{fill:url(#gl)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(5,38,89,.13) 1.2px,transparent 1.4px);background-size:calc(2.2*var(--u)) calc(2.2*var(--u))}
+.handle{position:absolute;color:#fff;font-weight:600;letter-spacing:.02em}
+.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;pointer-events:none;z-index:60;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.fade{position:absolute;inset:0;background:#000;opacity:0;z-index:70}
+</style></head>
+<body><div class="stage">
+<svg width="0" height="0" style="position:absolute"><defs>
+ <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe2ff"/><stop offset=".45" stop-color="#5b97f0"/><stop offset="1" stop-color="#0b3a7e"/></linearGradient>
+ <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0f8"/></linearGradient>
+</defs></svg>
+
+<!-- 1 Introducing -->
+<div class="sc white" id="s1"><img id="stip" src="assets/stipple.png" style="position:absolute"><div class="t" id="t1" style="font-weight:400">Introducing</div></div>
+<!-- 2 Academia Scribes on blue strokes -->
+<div class="sc white" id="s2"><img id="bst" src="assets/bluestroke.png" style="position:absolute;opacity:.9"><div class="t" id="t2" style="font-weight:500;color:var(--ink)">Academia Scribes</div></div>
+<!-- 3 logo types on black -->
+<div class="sc black" id="s3"><div class="mark gloss" id="m3" style="position:absolute"></div><div id="w3" style="position:absolute;color:#fff;font-weight:600;letter-spacing:-.035em;white-space:nowrap"></div></div>
+<!-- 4 phone over the library -->
+<div class="sc black" id="s4"><div class="photo"><img id="p4" src="assets/library_g.jpg"></div><div class="glow" id="g4" style="opacity:.8"></div>
+ <div class="device" id="d4"><div class="frame" id="f4"><div class="cam" id="c4"><img src="shots/phone/dashboard.png"></div></div></div></div>
+<!-- 5 Upload. -->
+<div class="sc black" id="s5"><div class="glow"></div><div class="t" id="t5" style="color:#fff;font-weight:500">Upload.</div><div class="card" id="k5"><img id="i5" src="shots/desktop/overview_full.png"></div></div>
+<!-- 6 Ask. -->
+<div class="sc black" id="s6"><div class="glow"></div><div id="t6" style="position:absolute;color:#fff;font-weight:500;letter-spacing:-.045em">Ask.</div><div class="card" id="k6"><img id="i6" src="shots/desktop/ask_answer_full.png"></div></div>
+<!-- 7 Defend. (the drop) -->
+<div class="sc black" id="s7"><div class="glow" style="height:90%"></div><div class="t" id="t7" style="font-weight:600;background:linear-gradient(180deg,#d9e8ff,#6fa3f2 55%,#2f6fd6);-webkit-background-clip:text;background-clip:text;color:transparent">Defend.</div></div>
+<!-- 8 sidebar close-up, cursor to Ask my project -->
+<div class="sc black" id="s8"><div class="photo"><img id="p8" src="assets/desk_g.jpg"></div>
+ <div class="frame" id="f8"><div class="cam" id="c8"><img src="shots/desktop/dashboard.png"></div></div></div>
+<!-- 9 typing the question, answer arrives -->
+<div class="sc black" id="s9"><div class="photo"><img id="p9" src="assets/desk_blur.jpg"></div>
+ <div class="frame" id="f9"><div class="cam" id="c9"><img src="shots/desktop/ask_answer_full.png"></div></div></div>
+<!-- 10 answers from your own chapters -->
+<div class="sc black" id="s10"><div class="glow" style="opacity:.85"></div><div class="t" id="t10" style="color:#fff;font-weight:500"></div></div>
+<!-- 11 the answer over the lit hall -->
+<div class="sc" id="s11"><div class="photo"><img id="p11" src="assets/hall_lit_g.jpg"></div><div id="v11" style="position:absolute;inset:0;background:rgba(0,0,0,.25)"></div>
+ <div class="frame" id="f11"><div class="cam" id="c11"><img src="shots/desktop/ask_answer_full.png"></div></div></div>
+<!-- 12 flashcard flips on white -->
+<div class="sc white" id="s12"><div class="wglow"></div>
+ <div id="fl12" style="position:absolute;perspective:calc(200*var(--u))"><div id="cd12" style="position:absolute;inset:0;transform-style:preserve-3d">
+  <div class="card" style="inset:0;backface-visibility:hidden"><img id="ff12"></div>
+  <div class="card" style="inset:0;backface-visibility:hidden;transform:rotateY(180deg)"><img id="fb12"></div>
+ </div></div></div>
+<!-- 13 practise what they'll really ask -->
+<div class="sc white" id="s13"><div class="wglow"></div><div class="t" id="t13" style="font-weight:500;color:var(--ink)"></div></div>
+<!-- 14 quiz + memory aid -->
+<div class="sc white" id="s14"><div class="wglow"></div>
+ <div class="frame light" id="f14"><div class="cam" id="c14a"><img src="shots/desktop/quiz_question.png"></div><div class="cam" id="c14b"><img src="shots/desktop/quiz_answered.png"></div></div>
+ <div class="card" id="k14" style="box-shadow:0 0 0 1px rgba(5,38,89,.08),0 calc(4*var(--u)) calc(10*var(--u)) calc(-3*var(--u)) rgba(5,38,89,.35)"><img id="i14" src="shots/desktop/mnemonics_full.png"></div></div>
+<!-- 15 sit the defense before the defense -->
+<div class="sc white" id="s15"><div class="wglow"></div><div class="t" id="t15" style="font-weight:500;color:var(--ink);line-height:1.05"></div></div>
+<!-- 16 72 -> 94 over the lit hall -->
+<div class="sc" id="s16"><div class="photo"><img id="p16" src="assets/hall_lit_g.jpg"></div><div style="position:absolute;inset:0;background:rgba(0,0,0,.18)"></div>
+ <div class="frame" id="f16"><div class="cam" id="c16a"><img src="shots/desktop/result_72.png"></div><div class="cam" id="c16b"><img src="shots/desktop/result_94.png"></div></div></div>
+<!-- 17 name on the blue glow -->
+<div class="sc white" id="s17"><div id="bg17" style="position:absolute;inset:-10%;background:radial-gradient(ellipse 60% 55% at 50% 50%,#ffffff 0,#eaf2ff 35%,#8fb8f2 75%,#4f86dc 100%)"></div><div class="t" id="t17" style="font-weight:500;color:var(--ink)">Academia Scribes</div></div>
+<!-- 18 giant glossy mark on a dot grid -->
+<div class="sc white" id="s18"><div class="dots"></div><div class="mark gloss" id="m18" style="position:absolute"></div>
+ <div id="l18" style="position:absolute;font-weight:500;color:var(--ink)">Academia</div><div id="r18" style="position:absolute;font-weight:500;color:var(--ink)">Scribes</div></div>
+<!-- 19 black end with logo + question -->
+<div class="sc black" id="s19"><div class="mark gloss" id="m19" style="position:absolute"></div><div id="w19" style="position:absolute;color:#fff;font-weight:600;letter-spacing:-.035em;white-space:nowrap">Academia Scribes</div>
+ <div class="t" id="q19" style="color:rgba(255,255,255,.78);font-weight:400;letter-spacing:-.02em"></div></div>
+<!-- 21 end card on the stinger -->
+<div class="sc black" id="s21"><div class="glow" style="opacity:.9"></div>
+ <div id="b21" style="position:absolute;left:0;right:0;text-align:center">
+  <div class="mark gloss" id="m21" style="margin:0 auto"></div>
+  <div id="h21" style="color:#fff;font-weight:600;letter-spacing:-.04em">Start free tonight.</div>
+  <div id="u21" style="display:inline-block;background:#fff;color:var(--navy);font-weight:600;letter-spacing:-.01em">academia-scribes.netlify.app</div>
+  <div id="pr21" style="color:rgba(255,255,255,.75);font-weight:500;letter-spacing:.14em;text-transform:uppercase">Free to start · Proposal ₦2,000 · Final ₦3,500</div>
+ </div></div>
+
+<svg class="cursor" id="cur" viewBox="0 0 24 24" style="position:absolute;display:none"><path d="M4 2 L4 19.5 L8.6 15 L11.6 21.6 L14.4 20.4 L11.4 13.9 L17.8 13.9 Z" fill="#0b1020" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<div class="grain"></div><div class="fade" id="fade"></div>
+</div>
+<script>
+const MARK = `__MARK__`;
+document.querySelectorAll('.mark').forEach((m) => m.innerHTML = MARK);
+const P = innerHeight > innerWidth, W = innerWidth, H = innerHeight;
+const U = Math.min(W, H) / 100 * (P ? 1.2 : 1);
+document.documentElement.style.setProperty('--u', U + 'px');
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3), ex = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const set = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const px = (v) => v + 'px';
+const mixv = (a, b, p) => ({ x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), w: lerp(a.w, b.w, p) });
+function show(id, t, a, b) { const on = t >= a && t < b; $(id).style.visibility = on ? 'visible' : 'hidden'; return on; }
+function camera(cam, fw, v, srcW) { const s = fw / v.w; set(cam, { width: px(srcW), transform: `scale(${s}) translate(${-v.x}px,${-v.y}px)` }); }
+function cover(img, s = 1, ox = 0, oy = 0) { const c = Math.max(W / img.naturalWidth, H / img.naturalHeight); set(img, { width: px(img.naturalWidth * c), transform: `translate(-50%,-50%) translate(${ox}%,${oy}%) scale(${s})` }); }
+// big type: words blur in, like the reference (soft focus to sharp, rising slightly)
+function blurIn(el, t, a, d = .45) { const p = eo(prog(t, a, a + d)); set(el, { opacity: p, filter: `blur(${(1 - p) * 1.6 * U}px)`, transform: `translateY(${(1 - p) * 1.2 * U}px)` }); }
+function wordsIn(el, html) { el.innerHTML = html.map(([w, c]) => `<span class="ch" style="${c || ''}">${w}</span>`).join(' '); }
+function revealWords(el, t, a, step) { [...el.querySelectorAll('.ch')].forEach((w, i) => blurIn(w, t, a + i * step, .4)); }
+// cursor in a frame: position given in the screenshot's CSS px, mapped through the same camera
+function cursorAt(frame, v, srcW, x, y, press) {
+  const r = frame.getBoundingClientRect(), s = r.width / v.w;
+  set($('cur'), { display: 'block', left: px(r.left + (x - v.x) * s), top: px(r.top + (y - v.y) * s), transform: `scale(${press ? .82 : 1})` });
+}
+
+// ---- build
+$('w3').innerHTML = [...'Academia Scribes'].map((c) => `<span class="ch" style="opacity:0">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+wordsIn($('t10'), [['Answers'], ['from'], ['your'], ['own'], ['chapters.', 'color:rgba(255,255,255,.55)']]);
+wordsIn($('t13'), [['Practise'], ['what'], ["they'll"], ['really', 'color:var(--grey)'], ['ask.', 'color:var(--grey)']]);
+$('t15').innerHTML = '<div><span class="ch">Sit</span> <span class="ch">the</span> <span class="ch">defense</span></div><div><span class="ch" style="color:var(--grey)">before</span> <span class="ch" style="color:var(--grey)">the</span> <span class="ch" style="color:var(--grey)">defense.</span></div>';
+$('q19').innerHTML = '<span class="ch">If</span> <span class="ch">your</span> <span class="ch">defense</span> <span class="ch">was</span> <span class="ch">tomorrow,</span> <span class="ch" style="color:#fff">would</span> <span class="ch" style="color:#fff">you</span> <span class="ch" style="color:#fff">be</span> <span class="ch" style="color:#fff">ready?</span>';
+$('ff12').src = (P ? 'shots/phone/' : 'shots/desktop/') + 'card_front.png';
+$('fb12').src = (P ? 'shots/phone/' : 'shots/desktop/') + 'card_back.png';
+// ask page: hide the typed text and the answer until their moment
+const c9 = $('c9');
+function ov(cam, x, y, w, h, bg) { const d = document.createElement('div'); d.className = 'ov'; set(d, { left: px(x), top: px(y), width: px(w), height: px(h), background: bg || '#f2f6fb' }); cam.appendChild(d); return d; }
+const type9 = ov(c9, 476, 548, 520, 32, '#fff');
+const ans9 = ov(c9, 440, 746, 840, 1600);
+const tiles = []; for (let i = 0; i < 6; i++) { const d = document.createElement('div'); set(d, { position: 'absolute', borderRadius: '18px', background: 'linear-gradient(135deg,#9cc2f5,#2f6fd6)', filter: 'blur(18px)' }); c9.appendChild(d); tiles.push(d); }
+const caret9 = document.createElement('div'); set(caret9, { position: 'absolute', width: '2px', height: '22px', top: '551px', background: '#052659' }); c9.appendChild(caret9);
+const ring11 = document.createElement('div'); ring11.className = 'ring'; set(ring11, { left: px(452), top: px(1530), width: px(800), height: px(104) }); $('c11').appendChild(ring11);
+const Q = 'Why did I choose purposive sampling?';
+// below the score card on the 72% screen: plain page, like the 94% screen
+ov($('c16a'), 0, 742, 1440, 200);
+
+// ---- layout constants
+const FW = P ? W * .9 : W * .62;      // floating frame width
+window.render = function (t) {
+  $('cur').style.display = 'none';
+  $('fade').style.opacity = t > 38.0 ? prog(t, 38.0, 38.5) : 0;
+
+  // 1 Introducing (0 - 1.25)
+  if (show('s1', t, 0, 1.25)) {
+    const sw = P ? W * 1.7 : W * .9, sh = sw * 1000 / 2400;
+    set($('stip'), { width: px(sw), left: px(W / 2 - sw / 2 + (1 - eo(prog(t, 0, 1.0))) * -W * .15), top: px(H / 2 - sh / 2), opacity: eo(prog(t, 0, .35)) });
+    set($('t1'), { top: px(H / 2 - (P ? 11 : 11) * U * .55), fontSize: px((P ? 11 : 11) * U), background: 'linear-gradient(90deg,#1f5fc8,#5f97ef 50%,#a9c7f2)', webkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' });
+    blurIn($('t1'), t, .12, .6);
+  }
+  // 2 Academia Scribes on the blue strokes (1.25 - 2.15)
+  if (show('s2', t, 1.25, 2.15)) {
+    const sw = P ? W * 1.6 : W * .78, sh = sw * 1000 / 2400, p = eo(prog(t, 1.25, 1.75));
+    set($('bst'), { width: px(sw), left: px(W / 2 - sw / 2), top: px(H / 2 - sh / 2), clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` });
+    set($('t2'), { top: px(H / 2 - (P ? 8.4 : 8.8) * U * .55), fontSize: px((P ? 8.4 : 8.8) * U) });
+    blurIn($('t2'), t, 1.3, .4);
+  }
+  // 3 logo on black, name types on (2.15 - 3.67)
+  if (show('s3', t, 2.15, 3.67)) {
+    const fs = (P ? 8 : 9.2) * U, mh = fs * 1.35, mw = mh * .749;
+    const m = prog(t, 2.2, 2.55), typed = Math.floor(clamp((t - 2.6) / .75) * 16);
+    const letters = [...$('w3').children]; letters.forEach((l, i) => l.style.opacity = i < typed ? 1 : 0);
+    set($('w3'), { fontSize: px(fs) });
+    const tw = $('w3').offsetWidth, shownW = letters.slice(0, typed).reduce((a, l) => a + l.offsetWidth, 0);
+    const total = mw + fs * .45 + shownW, x0 = W / 2 - (P ? (mw + fs * .45 + tw) / 2 : total / 2);
+    set($('m3'), { width: px(mw), height: px(mh), left: px(x0), top: px(H / 2 - mh / 2), opacity: clamp(m * 3), transform: `scale(${m <= 0 ? .4 : .4 + .6 * back(m)})` });
+    set($('w3'), { left: px(x0 + mw + fs * .45), top: px(H / 2 - fs * .56) });
+    if (P) { set($('w3'), { left: px(W / 2 - tw / 2), top: px(H / 2 + mh * .7) }); set($('m3'), { left: px(W / 2 - mw / 2), top: px(H / 2 - mh * .75) }); }
+  }
+  // 4 phone rises over the library (3.67 - 6.3)
+  if (show('s4', t, 3.67, 6.3)) {
+    cover($('p4'), lerp(1.08, 1.0, eo(prog(t, 3.67, 6.3))));
+    const sw = P ? W * .8 : W * .3, sh = sw * 664 / 390, b = U * 1.4;
+    const rise = ex(prog(t, 3.7, 4.6)), push = eio(prog(t, 4.6, 6.25));
+    const y = lerp(H * 1.05, P ? H * .16 : H * .14, rise);
+    const z = lerp(1, P ? 1.25 : 1.6, push);
+    set($('d4'), { left: px(W / 2 - sw / 2 - b), top: px(y - b), width: px(sw + 2 * b), height: px(sh + 2 * b), transform: `scale(${z})`, transformOrigin: `50% ${P ? 55 : 62}%` });
+    set($('f4'), { left: px(b), top: px(b), width: px(sw), height: px(sh) });
+    camera($('c4'), sw, { x: 0, y: lerp(0, 140, push), w: 390 }, 390);
+  }
+  // 5 Upload. + the chapters (6.3 - 7.2)
+  if (show('s5', t, 6.3, 7.2)) {
+    set($('t5'), { top: px(H * (P ? .2 : .12)), fontSize: px((P ? 9 : 7) * U) }); blurIn($('t5'), t, 6.32, .3);
+    const cw = P ? W * .9 : W * .5, v = { x: 280, y: 680, w: 760 }, ch = cw * 470 / 760, k = eo(prog(t, 6.35, 6.9));
+    set($('k5'), { left: px(W / 2 - cw / 2), top: px(H * (P ? .36 : .3) + (1 - k) * 4 * U), width: px(cw), height: px(ch), opacity: k });
+    camera($('i5').parentElement === $('k5') ? (() => { const c = $('i5'); return c; })() : $('i5'), cw, v, 1440);
+    set($('i5'), { width: px(1440), transformOrigin: '0 0', transform: `scale(${cw / v.w * lerp(1, 1.04, prog(t, 6.3, 7.2))}) translate(${-v.x}px,${-v.y}px)` });
+  }
+  // 6 Ask. + the cited source (7.2 - 8.0)
+  if (show('s6', t, 7.2, 8.0)) {
+    const fs = (P ? 9 : 7) * U;
+    set($('t6'), { left: px(P ? W * .08 : W * .07), top: px(P ? H * .22 : H * .44), fontSize: px(fs) }); blurIn($('t6'), t, 7.2, .25);
+    const cw = P ? W * 1.15 : W * .72, v = { x: 448, y: 1520, w: 640 }, ch = cw * 130 / 640, slide = eo(prog(t, 7.22, 7.7));
+    set($('k6'), { left: px(P ? W * .08 : W * .32 + (1 - slide) * W * .08), top: px(P ? H * .42 : H * .5 - ch / 2), width: px(cw), height: px(ch) });
+    set($('i6'), { width: px(1440), transformOrigin: '0 0', transform: `scale(${cw / v.w}) translate(${-v.x}px,${-v.y}px)` });
+  }
+  // 7 Defend. snaps into focus on the drop (8.0 - 9.23)
+  if (show('s7', t, 8.0, 9.23)) {
+    const fs = (P ? 21 : 26) * U, f = eio(prog(t, 8.0, 9.16));
+    set($('t7'), { top: px(H * .5 - fs * .62), fontSize: px(fs), filter: `blur(${(1 - f) * 3.5 * U + (t > 9.16 ? 0 : .15 * U)}px)`, transform: `scale(${lerp(1.18, 1, f)})`, opacity: lerp(.5, 1, f) });
+  }
+  // 8 sidebar close-up, the cursor picks "Ask my project" (9.23 - 11.5)
+  if (show('s8', t, 9.23, 11.5)) {
+    cover($('p8'), lerp(1.05, 1.12, prog(t, 9.23, 11.5)), -4, 0);
+    const fw = P ? W * .92 : W * .8, fh = P ? H * .62 : H * .86, v = mixv({ x: 0, y: 120, w: 520 }, { x: 0, y: 170, w: 420 }, eio(prog(t, 9.23, 11.4)));
+    set($('f8'), { left: px(P ? (W - fw) / 2 : W * .17), top: px(P ? H * .2 : H * .07), width: px(fw), height: px(fh), borderRadius: px(2 * U) });
+    camera($('c8'), fw, v, 1440);
+    const cp = eio(prog(t, 9.6, 11.1));
+    cursorAt($('f8'), v, 1440, lerp(330, 112, cp), lerp(480, 300, cp), t > 11.3 && t < 11.45);
+  }
+  // 9 type the question, the answer arrives (11.5 - 13.55)
+  if (show('s9', t, 11.5, 13.55)) {
+    cover($('p9'), 1.1);
+    const fw = P ? W * .94 : W * .76, fh = P ? H * .6 : H * .8;
+    set($('f9'), { left: px((W - fw) / 2), top: px(P ? H * .2 : H * .1), width: px(fw), height: px(fh) });
+    const v = mixv({ x: 440, y: 420, w: P ? 560 : 900 }, { x: 440, y: 700, w: P ? 640 : 900 }, eio(prog(t, 12.8, 13.5)));
+    camera(c9, fw, v, 1440);
+    const n = Math.round(Q.length * prog(t, 11.55, 12.45)), cw = 9.15;
+    set(type9, { left: px(476 + n * cw), width: px(Math.max(0, 520 - n * cw)) });
+    set(caret9, { left: px(477 + n * cw), opacity: t < 12.6 ? 1 : 0 });
+    const a = prog(t, 12.95, 13.5);
+    set(ans9, { top: px(746 + a * 1600) });
+    tiles.forEach((d, i) => { const tx = 460 + (i % 3) * 270, ty = 770 + Math.floor(i / 3) * 190, p = prog(t, 12.75 + i * .03, 13.05 + i * .03), q = prog(t, 13.15, 13.45);
+      set(d, { left: px(tx), top: px(ty), width: px(240), height: px(170), opacity: Math.min(eo(p), 1 - q) * .9 }); });
+    if (t < 12.75) cursorAt($('f9'), v, 1440, lerp(1100, 860, eo(prog(t, 12.2, 12.6))), lerp(820, 670, eo(prog(t, 12.2, 12.6))), t > 12.6 && t < 12.72);
+  }
+  // 10 Answers from your own chapters (13.55 - 14.7)
+  if (show('s10', t, 13.55, 14.7)) {
+    set($('t10'), { top: px(H * .5 - (P ? 6.6 : 5.6) * U * .6), fontSize: px((P ? 6.6 : 5.6) * U), padding: `0 ${W * .06}px`, lineHeight: 1.1 });
+    revealWords($('t10'), t, 13.58, .14);
+  }
+  // 11 the answer and its citation, over the lit hall (14.7 - 18.3)
+  if (show('s11', t, 14.7, 18.3)) {
+    cover($('p11'), lerp(1.12, 1.0, eio(prog(t, 14.7, 18.3))));
+    $('v11').style.opacity = 1 - eo(prog(t, 14.7, 16));
+    const fw = P ? W * .9 : W * .56, fh = P ? H * .55 : H * .74, rise = ex(prog(t, 14.72, 15.4));
+    set($('f11'), { left: px((W - fw) / 2), top: px((H - fh) / 2 + (1 - rise) * H * .3), width: px(fw), height: px(fh) });
+    const v = mixv({ x: 440, y: 740, w: P ? 600 : 860 }, { x: 440, y: 1380, w: P ? 640 : 860 }, eio(prog(t, 15.6, 16.6)));
+    camera($('c11'), fw, v, 1440);
+    const c = eo(prog(t, 16.6, 17.0)); set(ring11, { opacity: c, transform: `scale(${1.05 - .05 * c})` });
+    cursorAt($('f11'), v, 1440, lerp(1200, 900, eo(prog(t, 16.2, 16.8))), lerp(1700, 1590, eo(prog(t, 16.2, 16.8))), t > 16.85 && t < 17.0);
+  }
+  // 12 flashcard flips on white (18.3 - 19.4)
+  if (show('s12', t, 18.3, 19.4)) {
+    const cw = P ? W * .86 : W * .6, ch = P ? cw * 1140 / 1170 : cw * .38, k = ex(prog(t, 18.3, 18.75));
+    set($('fl12'), { left: px((W - cw) / 2), top: px((H - ch) / 2 + (1 - k) * 6 * U), width: px(cw), height: px(ch), opacity: k });
+    for (const id of ['ff12', 'fb12']) { const iw = P ? cw * 390 / 330 : cw * 1.5, sc = P ? iw / 390 : iw / 1148; set($(id), { width: px(iw), transform: `translate(${-30 * sc}px,${-30 * sc}px)` }); }
+    const f = eio(prog(t, 18.75, 19.2)); $('cd12').style.transform = `rotateY(${f * 180}deg) scale(${1 - Math.sin(f * Math.PI) * .06})`;
+  }
+  // 13 practise what they'll really ask (19.4 - 20.43)
+  if (show('s13', t, 19.4, 20.43)) {
+    set($('t13'), { top: px(H * .5 - (P ? 6.4 : 5.6) * U * .6), fontSize: px((P ? 6.4 : 5.6) * U), padding: `0 ${W * .07}px`, lineHeight: 1.1 });
+    revealWords($('t13'), t, 19.42, .12);
+  }
+  // 14 quiz, then the memory aid (20.43 - 24.6)
+  if (show('s14', t, 20.43, 24.6)) {
+    const fw = P ? W * .94 : W * .66, fh = P ? H * .42 : H * .62, k = ex(prog(t, 20.45, 21.1));
+    set($('f14'), { left: px((W - fw) / 2), top: px((P ? H * .14 : (H - fh) / 2) + (1 - k) * H * .3), width: px(fw), height: px(fh), opacity: 1 - eo(prog(t, 22.9, 23.3)) * .25 });
+    const v = mixv({ x: 300, y: 560, w: P ? 620 : 1100 }, { x: 300, y: 600, w: P ? 600 : 1080 }, prog(t, 20.45, 24.6));
+    camera($('c14a'), fw, v, 1440); camera($('c14b'), fw, v, 1440);
+    $('c14b').style.opacity = t >= 21.95 ? 1 : 0;
+    if (t < 22.3) cursorAt($('f14'), v, 1440, lerp(1300, 760, eo(prog(t, 21.1, 21.8))), lerp(900, 852, eo(prog(t, 21.1, 21.8))), t > 21.85 && t < 22.0);
+    const m = prog(t, 22.9, 23.4), mw = P ? W * .86 : W * .44, vm = { x: 300, y: 790, w: 600 }, mh = mw * 190 / 600;
+    set($('k14'), { left: px(P ? (W - mw) / 2 : W * .5 + W * .02), top: px(P ? H * .6 : H * .12), width: px(mw), height: px(mh), opacity: clamp(m * 3), transform: `scale(${m <= 0 ? .8 : .8 + .2 * back(m)})` });
+    set($('i14'), { width: px(1440), transformOrigin: '0 0', transform: `scale(${mw / vm.w}) translate(${-vm.x}px,${-vm.y}px)` });
+  }
+  // 15 sit the defense before the defense (24.6 - 26.0)
+  if (show('s15', t, 24.6, 26.0)) {
+    set($('t15'), { top: px(H * .5 - (P ? 6.6 : 6) * U * 1.1), fontSize: px((P ? 6.6 : 6) * U), padding: `0 ${W * .05}px` });
+    const chs = [...$('t15').querySelectorAll('.ch')]; const at = [24.62, 24.9, 25.05, 25.3, 25.42, 25.54];
+    chs.forEach((c, i) => blurIn(c, t, at[i], .3));
+  }
+  // 16 72 -> 94 over the lit hall (26.0 - 27.73)
+  if (show('s16', t, 26.0, 27.73)) {
+    cover($('p16'), lerp(1.0, 1.08, prog(t, 26, 27.73)));
+    const fw = P ? W * .9 : W * .56, fh = P ? H * .42 : H * .62, k = ex(prog(t, 26.0, 26.4));
+    set($('f16'), { left: px((W - fw) / 2), top: px((H - fh) / 2 + (1 - k) * H * .3), width: px(fw), height: px(fh) });
+    const v = mixv({ x: 490, y: 330, w: P ? 600 : 720 }, { x: 540, y: 345, w: P ? 520 : 640 }, eio(prog(t, 26.2, 27.7)));
+    camera($('c16a'), fw, v, 1440); camera($('c16b'), fw, v, 1440);
+    set($('c16a'), { opacity: t < 26.72 ? 1 : 0 }); set($('c16b'), { opacity: t >= 26.72 ? 1 : 0 });
+    const pop = prog(t, 26.72, 26.95); $('f16').style.transform = `scale(${1 + .03 * Math.sin(pop * Math.PI)})`;
+  }
+  // 17 the name on a blue glow (27.73 - 29.8)
+  if (show('s17', t, 27.73, 29.8)) {
+    $('bg17').style.transform = `scale(${lerp(1.15, 1, eo(prog(t, 27.73, 29.8)))})`;
+    set($('t17'), { top: px(H * .5 - (P ? 7.2 : 6) * U * .55), fontSize: px((P ? 7.2 : 6) * U) }); blurIn($('t17'), t, 27.8, .5);
+  }
+  // 18 giant glossy mark on the dot grid (29.8 - 31.1)
+  if (show('s18', t, 29.8, 31.1)) {
+    const mh = (P ? 36 : 50) * U, mw = mh * .749, f = eo(prog(t, 29.8, 30.6));
+    set($('m18'), { width: px(mw), height: px(mh), left: px(W / 2 - mw / 2), top: px(H / 2 - mh / 2), filter: `blur(${(1 - f) * 1.5 * U + .25 * U}px) drop-shadow(0 ${2 * U}px ${4 * U}px rgba(47,111,214,.35))`, transform: `scale(${lerp(1.15, 1, f)}) rotate(${lerp(-6, 0, f)}deg)`, opacity: .92 });
+    const fs = (P ? 3 : 2.4) * U;
+    set($('l18'), { fontSize: px(fs), left: px(P ? W * .08 : W * .26), top: px(H / 2 - fs * .6), opacity: eo(prog(t, 30.1, 30.5)) });
+    set($('r18'), { fontSize: px(fs), right: px(P ? W * .08 : W * .26), top: px(H / 2 - fs * .6), opacity: eo(prog(t, 30.2, 30.6)) });
+  }
+  // 19 black end: logo + name, then the question (31.1 - 35.0)
+  if (show('s19', t, 31.1, 35.0)) {
+    const fs = (P ? 6.6 : 6.4) * U, mh = fs * 1.35, mw = mh * .749;
+    set($('w19'), { fontSize: px(fs) });
+    const tw = $('w19').offsetWidth, total = mw + fs * .45 + tw, x0 = (W - total) / 2, up = eio(prog(t, 32.2, 32.8));
+    const y = H * .5 - up * (P ? H * .1 : H * .09);
+    set($('m19'), { width: px(mw), height: px(mh), left: px(P ? W / 2 - mw / 2 : x0), top: px(P ? y - mh * 1.1 : y - mh / 2) });
+    set($('w19'), { left: px(P ? W / 2 - tw / 2 : x0 + mw + fs * .45), top: px(P ? y + mh * .1 : y - fs * .56), opacity: 1 });
+    blurIn($('m19'), t, 31.12, .4); if (P) { $('w19').style.opacity = eo(prog(t, 31.3, 31.7)); }
+    set($('q19'), { top: px(y + (P ? mh * 1.6 : mh * .9)), fontSize: px((P ? 4.4 : 3.8) * U), padding: `0 ${W * .08}px`, lineHeight: 1.25 });
+    [...$('q19').querySelectorAll('.ch')].forEach((c, i) => blurIn(c, t, 32.6 + i * .16, .35));
+    $('s19').style.opacity = 1 - prog(t, 34.55, 35.0);
+  }
+  // 21 end card on the stinger (35.84 - )
+  if (show('s21', t, 35.84, 99)) {
+    const mh = (P ? 9 : 8) * U; set($('m21'), { width: px(mh * .749), height: px(mh) });
+    set($('h21'), { fontSize: px((P ? 8 : 7.6) * U), marginTop: px(2.2 * U) });
+    set($('u21'), { fontSize: px((P ? 3.4 : 3.1) * U), padding: `${1.5 * U}px ${3.4 * U}px`, borderRadius: px(1.2 * U), marginTop: px(3 * U) });
+    set($('pr21'), { fontSize: px((P ? 1.9 : 1.85) * U), marginTop: px(2.6 * U) });
+    const bh = $('b21').offsetHeight; $('b21').style.top = px(H / 2 - bh / 2 - H * .03);
+    blurIn($('m21'), t, 35.84, .3); blurIn($('h21'), t, 35.9, .35);
+    const u = prog(t, 36.3, 36.7); set($('u21'), { opacity: eo(u), transform: `translateY(${(1 - eo(u)) * 2 * U}px)` });
+    $('pr21').style.opacity = eo(prog(t, 36.6, 37.1));
+  }
+};
+window.addEventListener('load', () => window.render(0));
+</script></body></html>
