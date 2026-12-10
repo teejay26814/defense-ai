@@ -96,6 +96,29 @@ def riser(d, g=1.0):
     return out * (t / d) ** 2.2 * g
 
 
+def soft_tap(g=.35):
+    """A tactile UI tap: a short low 'thock' with a tiny click on top."""
+    t = T(.12)
+    thock = np.sin(2 * np.pi * np.cumsum(180 + 120 * np.exp(-t * 60)) / SR) * np.exp(-t * 38)
+    tick_ = hp(rng.normal(0, 1, len(t)), 3000) * np.exp(-t * 500) * .25
+    return (thock + tick_) * g
+def sub_thump(g=.6):
+    """A deep, soft hit you feel more than hear."""
+    t = T(1.2); f = 42 + 30 * np.exp(-t * 14)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2) * np.minimum(1, t / .006) * g
+def rev_swell(notes, d=.7, g=.3):
+    """The score's own chord, reversed, swelling into the cut - musical, not noise."""
+    x = pad(notes, d + .4, a=.01, r=d, cut=2600, g=1.0)
+    x = x[::-1][-int(d * SR):]
+    return x * np.linspace(0, 1, len(x)) ** 2 * g
+def paper_flick(g=.3):
+    """A card turning over: two quick, bright paper ticks."""
+    out = np.zeros(int(.16 * SR))
+    for at, a in ((0, 1.0), (.055, .6)):
+        t = T(.06); n = bp(rng.normal(0, 1, len(t)), 1800, 7000) * np.exp(-t * 90) * a
+        place(out, n, at)
+    return out * g
+
 # ---------- score
 music = np.zeros(N)
 # cold open: room tone, clock, a low drone, a heartbeat under the stumble
@@ -144,13 +167,17 @@ for i, nn in enumerate([77, 81, 84]): place(music, keys(nn, 3.0, .35), 47.3 + i 
 # end card: final chord rings out
 place(music, pad([53, 57, 60, 64, 69], 5.0, a=.05, r=3.5, cut=3200, g=.8), 50.8)
 for i, nn in enumerate([65, 69, 72, 76, 81]): place(music, keys(nn, 4.0, .3), 50.85 + i * .07)
+if os.environ.get("NO_SCORE"):
+    keep = np.zeros(N)
+    keep[:int(8.7 * SR)] = 1; keep[int(39.0 * SR):int(47.2 * SR)] = 1    # cold-open and payoff ambience only
+    music *= keep
 music = reverb(music, 2.6, .28)
 
 # ---------- sound effects
 fx = np.zeros(N)
-place(fx, whoosh(.5, 600, 7000, .35), 8.45)
+place(fx, rev_swell([65, 69, 72, 76], .7, .35), 8.0); place(fx, sub_thump(.55), 8.7)
 place(fx, shimmer(1.4, .9), 12.35); place(fx, sub(29, 1.2, .5) * np.exp(-T(1.2) * 3), 12.35)
-for at in (16.45, 21.15, 27.25, 32.45): place(fx, whoosh(.6, 300, 4000, .45), at)
+for at in (16.95, 21.55, 27.75, 32.9): place(fx, soft_tap(.4), at)
 for i in range(5): place(fx, pop(800 + 70 * i, .22), 18.0 + i * .28)
 place(fx, bell(88, 1.5, .12), 19.6)
 Q = 'Why did I choose purposive sampling?'
@@ -159,14 +186,15 @@ for i, ch in enumerate(Q):
 place(fx, keyclick(.45), 23.45); place(fx, pop(500, .2), 23.46)
 place(fx, shimmer(1.3, .35), 23.95)
 place(fx, bell(93, 1.6, .22), 26.3)
-place(fx, whoosh(.45, 800, 6000, .4), 28.85)
+place(fx, paper_flick(.45), 28.95)
 place(fx, bell(84, 1.4, .25), 30.45); place(fx, bell(91, 1.4, .2), 30.55)
 place(fx, pop(1100, .28), 31.25)
 place(fx, tick(2200, .2), 34.45)
-place(fx, whoosh(.5, 500, 5000, .4), 36.25)
+place(fx, soft_tap(.3), 36.4)
 for i, nn in enumerate([84, 88, 91, 96]): place(fx, bell(nn, 2.0, .16), 36.75 + i * .09)
-place(fx, whoosh(.5, 600, 7000, .3), 47.7)
+place(fx, rev_swell([53, 57, 60, 65], .6, .3), 47.3); place(fx, sub_thump(.5), 47.9)
 place(fx, shimmer(1.6, .7), 50.85)
+place(fx, sub_thump(.4), 38.8)
 fx = reverb(fx, 1.6, .2)
 
 # ---------- voice
@@ -191,7 +219,7 @@ vo = comp(dialogue) * .95 + comp(narr) * 1.0
 e = lp(np.abs(vo), 6, 1); w = int(.15 * SR); e = np.convolve(e, np.ones(w) / w, mode="same")
 duck = 1 - .55 * np.clip(e / (np.percentile(e[e > .002], 60) + 1e-9), 0, 1)
 def nz(x, pk): return x / (np.abs(x).max() + 1e-9) * pk
-music = nz(music, .5) * duck; fx = nz(fx, .42) * (1 - .3 * (1 - duck)); vo = nz(vo, .92)
+music = nz(music, .5 if not os.environ.get("NO_SCORE") else .38) * duck; fx = nz(fx, .42) * (1 - .3 * (1 - duck)); vo = nz(vo, .92)
 bed = music + fx; d = int(.012 * SR)
 L = vo + bed * .92 + np.concatenate([np.zeros(d), bed[:-d]]) * .1
 R = vo + bed * .92 - np.concatenate([np.zeros(d), bed[:-d]]) * .1
