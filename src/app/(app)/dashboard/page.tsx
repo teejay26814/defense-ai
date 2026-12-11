@@ -237,9 +237,6 @@ export default async function DashboardPage() {
       {/* ---- headline: what to do next, plus the next real defense date ---- */}
       <header className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
-          <span className="label-eyebrow inline-flex items-center gap-2 rounded-full bg-navy-100/70 px-3 py-1.5 text-brand">
-            Your defense command centre
-          </span>
           <h1 className="measure mt-4 font-display text-3xl leading-[1.1] text-ink sm:text-5xl">
             {firstName ? `Welcome back, ${firstName}.` : "Turn your research into answers you can defend."}
           </h1>
@@ -247,7 +244,7 @@ export default async function DashboardPage() {
         </div>
 
         <div className="shrink-0 border-t border-navy-100 pt-4 sm:border-t-0 sm:border-l sm:pl-6 sm:pt-0">
-          <p className="label-eyebrow">{defensePassed ? "Your defense date" : "Your next defense"}</p>
+          <p className="label-meta">{defensePassed ? "Your defense date" : "Your next defense"}</p>
           <p className="mt-1 font-display text-lg text-ink">
             {current?.defense_date
               ? new Date(current.defense_date).toLocaleDateString(undefined, {
@@ -290,7 +287,7 @@ export default async function DashboardPage() {
               )}
             </span>
             <div className="min-w-0">
-              <span className="label-eyebrow text-navy-500">{next.eyebrow}</span>
+              <span className="label-meta text-navy-500">{next.eyebrow}</span>
               <p className="mt-1 font-display text-xl text-ink">{next.title}</p>
             </div>
           </div>
@@ -315,19 +312,20 @@ export default async function DashboardPage() {
 
         <div className="field-navy surface-grain relative overflow-hidden rounded-feature p-7 text-white shadow-lifted lg:col-span-2">
           <div className="flex items-center justify-between">
-            <p className="label-eyebrow text-white/50">Your study rhythm</p>
+            <p className="text-sm font-medium text-white/80">Your project</p>
             <ReadinessRing value={coverage} size={44} strokeWidth={5} label="" />
           </div>
-          <p className="figures-display mt-5 font-sans text-5xl font-semibold text-white">
-            {projects.length}
+          <p className="figures-display mt-5 font-display text-6xl font-semibold text-white">
+            {current ? indexed : 0}
+            <span className="text-2xl text-white/70"> of {CHAPTERS.length}</span>
           </p>
-          <p className="text-sm text-white/60">
-            project{projects.length === 1 ? "" : "s"} in progress
-          </p>
-          <p className="measure mt-4 border-t border-white/10 pt-4 text-xs leading-relaxed text-white/50">
+          <p className="mt-1 text-sm text-white/80">chapters read and searchable</p>
+          <p className="measure mt-4 text-sm leading-relaxed text-white/75">
             {current
-              ? `${indexed} of ${CHAPTERS.length} chapters indexed and searchable.`
-              : "Upload your first project to see your readiness grow."}
+              ? indexed < CHAPTERS.length
+                ? "Every chapter you add gives the panel questions more to draw from."
+                : "Your whole project is in. Everything you practice now draws on all of it."
+              : "Upload your project to start."}
           </p>
         </div>
       </section>
@@ -337,8 +335,7 @@ export default async function DashboardPage() {
         <section>
           <div className="mb-4 flex items-baseline justify-between">
             <div>
-              <p className="label-eyebrow">Your toolkit</p>
-              <h2 className="mt-1 font-display text-2xl text-ink">Prepare from every angle.</h2>
+              <h2 className="font-display text-2xl text-ink">Your tools</h2>
             </div>
             <Link
               href={`/projects/${current.id}`}
@@ -399,12 +396,11 @@ export default async function DashboardPage() {
 
       {/* ---- readiness breakdown ---- */}
       {current && (
-        <section className="grid gap-4 lg:grid-cols-5">
-          <div className="rounded-feature border border-navy-100/70 bg-surface p-7 shadow-raised lg:col-span-3">
+        <section>
+          <div className="rounded-feature border border-navy-100/70 bg-surface p-7 shadow-raised">
             <div className="flex items-baseline justify-between">
               <div>
-                <p className="label-eyebrow">Readiness map</p>
-                <h2 className="mt-1 font-display text-2xl text-ink">A visual path to the panel.</h2>
+                <h2 className="font-display text-2xl text-ink">Readiness</h2>
               </div>
             </div>
 
@@ -440,23 +436,6 @@ export default async function DashboardPage() {
             )}
           </div>
 
-          <div className="rounded-feature border border-navy-100/70 bg-surface p-7 shadow-raised lg:col-span-2">
-            <p className="label-eyebrow">The defense lens</p>
-            <h2 className="mt-1 font-display text-lg text-ink">What to expect from your workspace.</h2>
-
-            <ul className="mt-4 divide-y divide-navy-100">
-              {[
-                { title: "Evidence", body: "Every answer is anchored to your own chapters." },
-                { title: "Clarity", body: "Complex ideas explained back in plain language." },
-                { title: "Composure", body: "Practice under pressure before the real room." },
-              ].map((item) => (
-                <li key={item.title} className="py-3.5">
-                  <p className="text-sm font-medium text-ink">{item.title}</p>
-                  <p className="mt-0.5 text-sm text-ink-muted">{item.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
         </section>
       )}
 
@@ -464,7 +443,7 @@ export default async function DashboardPage() {
       {projects.length > 1 && (
         <section>
           <div className="mb-4 flex items-baseline justify-between gap-4">
-            <p className="label-eyebrow">Your other projects</p>
+            <p className="label-meta">Your other projects</p>
             <Link
               href="/projects"
               className="text-sm text-navy-500 underline-offset-4 transition-colors hover:text-brand hover:underline"

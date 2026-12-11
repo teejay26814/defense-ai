@@ -71,7 +71,7 @@ export function QuestionDeck({
         <p className="text-sm text-ink-muted">
           {reviewed.length === 0
             ? "None reviewed yet"
-            : `${reviewed.length} reviewed · ${solid} ${CONFIDENCE_LABELS[3].toLowerCase()} · ${shaky} ${CONFIDENCE_LABELS[1].toLowerCase()}`}
+            : `${reviewed.length} reviewed, ${solid} ${CONFIDENCE_LABELS[3].toLowerCase()}, ${shaky} ${CONFIDENCE_LABELS[1].toLowerCase()}`}
         </p>
       </div>
 

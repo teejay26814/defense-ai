@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[id]"
 
       {/* What to do next - the dashboard guardrail applies here too. */}
       <section className="field-parchment surface-grain rounded-feature border border-navy-100 p-6 shadow-lifted">
-        <p className="label-eyebrow text-navy-500">
+        <p className="label-meta text-navy-500">
           {missingChapters.length === 0 ? "All chapters in" : "Next step"}
         </p>
         <h2 className="mt-2 font-display text-xl text-ink">
@@ -116,9 +116,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[id]"
         <p className="mt-1.5 text-sm text-ink-muted">
           {ready.length} of {documents.length || 0} document
           {documents.length === 1 ? "" : "s"} read
-          {totalWords > 0 && ` · ${totalWords.toLocaleString()} words in your knowledge base`}
+          {totalWords > 0 && `, ${totalWords.toLocaleString()} words in your knowledge base`}
           {missingChapters.length > 0 &&
-            ` · still to come: ${missingChapters.map((c) => c.value).join(", ")}`}
+            `. Still to come: chapters ${missingChapters.map((c) => c.value).join(", ")}`}
         </p>
       </section>
 

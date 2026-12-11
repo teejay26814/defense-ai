@@ -79,7 +79,6 @@ export default async function BillingPage() {
   return (
     <div className="space-y-8">
       <header>
-        <p className="label-eyebrow">Access</p>
         <h1 className="mt-2 font-display text-4xl text-ink">Plans</h1>
         <p className="measure mt-3 text-ink-muted">
           You defend once, so you pay once. Each plan covers the last few weeks of
@@ -90,12 +89,12 @@ export default async function BillingPage() {
       <Timing daysToDefense={daysToDefense} plan={plan} daysOfAccess={daysOfAccess} />
 
       <div>
-        <p className="label-eyebrow">
+        <p className="label-meta">
           {plan === "free" ? "On the free plan, remaining" : `${limits.label}, remaining`}
           {expiresAt && (
             <span className="normal-case tracking-normal">
               {" "}
-              · until{" "}
+              , until{" "}
               {expiresAt.toLocaleDateString("en-NG", { day: "numeric", month: "long" })}
             </span>
           )}
@@ -113,7 +112,7 @@ export default async function BillingPage() {
               <dd className="figures-display font-sans text-3xl font-semibold text-ink">
                 {item.value ?? 0}
               </dd>
-              <dt className="label-eyebrow mt-1">{item.label}</dt>
+              <dt className="label-meta mt-1">{item.label}</dt>
             </div>
           ))}
         </dl>
@@ -134,7 +133,7 @@ export default async function BillingPage() {
               <p className="figures-display mt-4 font-sans text-4xl font-semibold text-ink">
                 {naira(PRICES_KOBO[key])}
               </p>
-              <p className="label-eyebrow mt-2">one payment · {p.days} days</p>
+              <p className="label-meta mt-2">One payment, {p.days} days</p>
 
               <ul className="mt-6 space-y-2 border-t border-navy-100 pt-5 text-sm text-ink-muted">
                 <li>

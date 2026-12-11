@@ -83,7 +83,7 @@ export function AskForm({ projectId }: { projectId: string }) {
 
       {!state.answer && !state.error && (
         <div>
-          <p className="label-eyebrow mb-2">
+          <p className="label-meta mb-2">
             Try one of these
           </p>
           <ul className="flex flex-wrap gap-2">
@@ -119,7 +119,7 @@ export function AskForm({ projectId }: { projectId: string }) {
             widget's output rather than something written for them.
           */}
           <div>
-            <p className="label-eyebrow text-navy-500">Answer</p>
+            <p className="label-meta text-navy-500">Answer</p>
             <RichAnswer
               text={state.answer}
               className="measure mt-4 font-display text-lg leading-[1.7] text-ink"
@@ -128,7 +128,7 @@ export function AskForm({ projectId }: { projectId: string }) {
 
           {state.sources && state.sources.length > 0 && (
             <section>
-              <h2 className="label-eyebrow mb-1 border-t border-navy-100 pt-5">
+              <h2 className="label-meta mb-1 border-t border-navy-100 pt-5">
                 From your project
               </h2>
               <ul className="stagger-children">

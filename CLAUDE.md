@@ -77,14 +77,30 @@ never intimidating, and never generic "AI SaaS".
 
 The dashboard must always answer: **what do I need to do next?**
 
-- **Colors:** never the default Tailwind palette (`indigo-500`, `blue-600`, …). Use the
-  custom academic palette defined as `@theme` tokens.
-- **Shadows:** no flat `shadow-md`. Use layered, color-tinted shadows at low opacity.
-- **Typography:** never the same font for headings and body. Pair a display/serif with a
-  clean sans.
-- **Gradients:** layer multiple radial gradients; add grain via an SVG noise filter.
-- **Animation:** only `transform` and `opacity`. **Never `transition-all`** - always name the
-  property.
+The front end follows the **Unvibe** house rules (Koladele Olaitan's AI design kit). The
+one-line definition of quality: *a final-year student on a cheap phone at 2am can see what
+this does to their own project, what it costs, and what to do next, in under a minute.*
+
+- **No eyebrow text** (small uppercase label above a heading), **no middot pills**, **no
+  decorative 01/02/03 numbering**, **no thick coloured side borders**, **no three-icon-card
+  template rows**. Metadata goes in a sentence, a caption or a table.
+- **No gradients or glows.** Flat brand colour, real screenshots, the faint grain texture
+  (`surface-grain`) and type do the work.
+- **Colors:** never the default Tailwind palette. Navy and white only, cool grounds (no
+  cream/beige). Every text/background pair passes WCAG AA, calculated, not eyeballed;
+  ratios are noted next to the tokens in `globals.css`. The brand colour marks the one
+  action that matters on a screen; most of the page stays neutral.
+- **Typography:** Newsreader (headings) + Atkinson Hyperlegible Next (body), both via
+  `next/font`. Never Inter, Roboto, Poppins, Montserrat, DM Sans, Plus Jakarta Sans, Space
+  Grotesk, Geist, Playfair or Fraunces. Nothing people must read below 12px.
+- **One creative highlight per site:** the examiner's pencil circle on the landing hero.
+  Do not add a second.
+- **Fewer lines:** space and background changes separate sections; lines only in tables,
+  forms and lists.
+- **Shadows:** quiet and navy-tinted; no big soft shadow on every box.
+- **Animation:** only `transform` and `opacity`, 150-400ms, moving 16px or less, no
+  bouncing, nothing looping for decoration. **Never `transition-all`** - always name the
+  property. `prefers-reduced-motion` removes movement entirely.
 - **Interactive states:** every clickable element needs `hover`, `focus-visible`, and
   `active`.
 - **Images:** apply a gradient overlay and a color treatment.

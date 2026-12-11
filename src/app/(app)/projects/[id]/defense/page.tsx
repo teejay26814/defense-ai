@@ -55,7 +55,7 @@ export default async function DefensePage({
       </header>
 
       {open && (
-        <Card elevation="elevated" className="bloom">
+        <Card elevation="elevated" className="">
           <CardTitle className="font-display">You have a sitting open</CardTitle>
           <p className="mt-1 mb-4 text-sm text-ink-muted">
             Started {new Date(open.started_at).toLocaleString()}.

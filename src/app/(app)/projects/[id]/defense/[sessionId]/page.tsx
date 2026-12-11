@@ -55,8 +55,8 @@ export default async function SittingPage({
 
     return (
       <div className="space-y-8">
-        <div className="animate-scale-in bloom rounded-feature border border-navy-100/70 bg-surface p-8 text-center shadow-lifted">
-          <p className="label-eyebrow text-navy-500">
+        <div className="animate-scale-in rounded-feature border border-navy-100/70 bg-surface p-8 text-center shadow-lifted">
+          <p className="label-meta text-navy-500">
             Readiness
           </p>
           <p className="mt-3 font-sans text-6xl font-semibold leading-none tracking-tight text-ink">

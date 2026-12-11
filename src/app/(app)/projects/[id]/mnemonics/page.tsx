@@ -80,8 +80,8 @@ export default async function MnemonicsPage({
               </div>
 
               {/* The hook, given the weight it needs to actually stick. */}
-              <div className="bloom rounded-surface bg-navy-050/70 px-4 py-4 shadow-hairline">
-                <p className="label-eyebrow">
+              <div className=" rounded-surface bg-navy-050/70 px-4 py-4 shadow-hairline">
+                <p className="label-meta">
                   Remember it as
                 </p>
                 <p className="mt-2 font-display text-2xl leading-snug text-ink">{m.aid}</p>
