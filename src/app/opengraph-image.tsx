@@ -23,9 +23,8 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           padding: "72px 80px",
           color: "#ffffff",
-          backgroundColor: "#010f26",
-          backgroundImage:
-            "radial-gradient(ellipse 80% 60% at 15% 0%, rgba(17,85,168,0.55), transparent 60%), radial-gradient(ellipse 70% 50% at 95% 20%, rgba(143,180,220,0.18), transparent 55%)",
+          // One flat brand navy - no gradient (Unvibe rule 8).
+          backgroundColor: "#052659",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>

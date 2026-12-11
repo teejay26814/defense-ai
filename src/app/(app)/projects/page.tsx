@@ -24,7 +24,6 @@ export default async function ProjectsPage() {
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="label-eyebrow">Library</p>
           <h1 className="mt-2 font-display text-4xl text-ink">Your projects</h1>
           <p className="mt-2 text-ink-muted">
             {projects.length === 0

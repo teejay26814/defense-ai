@@ -34,7 +34,6 @@ export function ErrorPanel({
       role="alert"
       className="animate-rise mx-auto max-w-lg rounded-surface bg-surface px-6 py-12 text-center shadow-raised sm:px-10"
     >
-      <p className="label-eyebrow">Something went wrong</p>
       <h1 className="mt-3 font-display text-2xl text-ink">
         This page did not load properly
       </h1>

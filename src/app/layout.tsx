@@ -1,28 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Plus_Jakarta_Sans } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Newsreader } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /**
- * Typefaces.
+ * Typefaces, chosen for the subject (Unvibe rule 6 - never the default faces).
  *
- * The logo's own face is Biennale, but only in FONTSPRINGDEMO cuts, which are
- * evaluation-only and cannot ship in a paid product (see Brand_Assest/palette.md). Figtree
- * is the OFL sans that sits close to the logo's geometry. Headings use a second, bolder sans
- * rather than a serif - CLAUDE.md requires headings and body to differ, and two sans faces
- * at different weights and geometry satisfy that as long as they stay visibly distinct.
+ * Newsreader for headings: a serif made for long reading, so a heading reads like the title
+ * page of a thesis. Atkinson Hyperlegible Next for body: drawn by the Braille Institute so
+ * similar letters cannot be confused, which matters for a student reading a cited answer on
+ * a small phone at 2am. The logo keeps its own face; see Brand_Assest/palette.md.
  *
- * next/font downloads and self-hosts these at build time, so there is no request to Google
- * at runtime, no layout shift from a late swap, and no third-party origin in the critical
- * path. Both are variable fonts - one file covers the whole weight range.
+ * next/font self-hosts both at build time with font-display: swap, and preloads them, so
+ * there is no request to Google at runtime and no layout jump while they load.
  */
-const display = Plus_Jakarta_Sans({
+const display = Newsreader({
   subsets: ["latin"],
   variable: "--font-display-face",
   display: "swap",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
-const body = Figtree({
+const body = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
   variable: "--font-body-face",
   display: "swap",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME} - Defense Coach`,
-    template: `%s · ${SITE_NAME}`,
+    template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -63,8 +63,8 @@ export const viewport: Viewport = {
   // Lets content draw under the notch and home indicator; padding uses safe-area insets.
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdfbf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d1830" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1120" },
   ],
 };
 

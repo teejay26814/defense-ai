@@ -32,10 +32,22 @@
    */
   --color-brand: #052659;
 
-  /* --- Neutrals. Warm off-white: paper, not screen-white. --- */
-  --color-parchment: #fdfbf7;
-  --color-ink: #141821;
-  --color-ink-muted: #5a6377;
+  /*
+   * Neutrals. Cool, not warm: a warm cream ground is one of the clearest signs of a
+   * template, and the brand is navy and white. Ratios are calculated, not eyeballed
+   * (WCAG 2.2): ink on parchment 17.0:1, ink-muted on parchment 7.2:1 and on surface 7.6:1.
+   */
+  --color-parchment: #f6f8fb;
+  --color-ink: #0e1626;
+  --color-ink-muted: #4a5468;
+
+  /*
+   * Lines and field borders. --color-line is a decorative hairline for tables and lists
+   * (1.4:1, deliberately quiet). --color-field-border outlines inputs, which are controls,
+   * so it clears the 3:1 UI-component minimum: 3.6:1 on surface.
+   */
+  --color-line: #d5dce8;
+  --color-field-border: #7d879b;
 
   /*
    * Theme surfaces. Everything else in this file is a brand colour used the same way in
@@ -45,21 +57,8 @@
    * and subtle tints keep using navy-050/navy-100 as they always did - those two get
    * redefined for dark mode as well, further down, which covers them for free.
    */
-  --color-canvas: #f2f6fb;
+  --color-canvas: #eef2f8;
   --color-surface: #ffffff;
-
-  /*
-   * field-parchment's highlight glows (below). A light-coloured sheen at 0.7 opacity reads
-   * as a subtle cool highlight against a light parchment background; against the dark
-   * parchment dark mode uses, the same glow stopped being subtle and started looking like a
-   * literal light left on over the content. These two get redefined for dark mode so the
-   * effect stays a highlight instead of a wash.
-   */
-  --field-parchment-glow-1: rgb(220 231 244 / 0.7);
-  --field-parchment-glow-2: rgb(17 85 168 / 0.06);
-
-  /* A faint ruled grid, for the one background that wants to feel drafted rather than flat. */
-  --grid-line: rgb(5 38 89 / 0.06);
 
   /*
    * Typography. CLAUDE.md requires headings and body to use different faces. Both are sans
@@ -71,10 +70,12 @@
    * build time - no request to Google at runtime, no third-party origin in the critical
    * path, and no swap-in flash.
    *
-   * Biennale, the logo's own face, is deliberately absent: the only available cuts are
-   * FONTSPRINGDEMO, which are evaluation-only and cannot ship in a paid product. Figtree is
-   * the OFL stand-in closest to its geometry - see Brand_Assest/palette.md, which sets out
-   * that decision in full.
+   * Newsreader for headings: a serif made for long reading, so a heading reads like the
+   * title page of a thesis - the document this whole product is about. Atkinson Hyperlegible
+   * Next for body: drawn by the Braille Institute so similar letters cannot be confused,
+   * which matters for a student reading a cited answer on a small phone at 2am. Both are
+   * off the Unvibe banned list (Inter, DM Sans, Plus Jakarta Sans, Fraunces and friends).
+   * Biennale, the logo's own face, stays in the logo only: its only cuts are evaluation-only.
    *
    * The system stacks remain as fallbacks so text stays readable if a font file fails.
    */
@@ -96,9 +97,8 @@
    * Line heights are paired with each size rather than left global. Display type needs to
    * be tight to read as one object; body needs air to be readable at length.
    */
-  --text-2xs: 0.6875rem;      /* 11px - metadata, small caps only */
+  --text-2xs: 0.75rem;        /* 12px - the floor: nothing people must read goes smaller */
   --text-2xs--line-height: 1.45;
-  --text-2xs--letter-spacing: 0.08em;
   --text-xs: 0.75rem;         /* 12px */
   --text-xs--line-height: 1.5;
   --text-sm: 0.875rem;        /* 14px - secondary text, never the main voice */
@@ -126,9 +126,9 @@
    * Controls are tighter than the surfaces holding them. A button with the same corner as
    * its card reads as a sticker on the card rather than part of it.
    */
-  --radius-control: 0.5rem;   /* buttons, inputs, badges */
-  --radius-surface: 0.875rem; /* cards, panels */
-  --radius-feature: 1.5rem;   /* the one panel a screen is built around */
+  --radius-control: 0.5rem;   /* 8px - buttons, inputs, badges */
+  --radius-surface: 0.75rem;  /* 12px - cards, panels */
+  --radius-feature: 1.25rem;  /* 20px - the one panel a screen is built around */
 
   /*
    * Depth. Reworked to be a light source rather than a blur.
@@ -143,13 +143,11 @@
     0 1px 2px -1px rgb(5 38 89 / 0.1),
     0 4px 12px -4px rgb(5 38 89 / 0.08);
   --shadow-lifted:
-    0 0 0 1px rgb(5 38 89 / 0.055),
-    0 2px 4px -2px rgb(5 38 89 / 0.1),
-    0 12px 28px -8px rgb(5 38 89 / 0.12);
-  --shadow-overlay:
     0 0 0 1px rgb(5 38 89 / 0.07),
-    0 4px 8px -4px rgb(5 38 89 / 0.12),
-    0 28px 56px -12px rgb(5 38 89 / 0.2);
+    0 2px 6px -2px rgb(5 38 89 / 0.1);
+  --shadow-overlay:
+    0 0 0 1px rgb(5 38 89 / 0.08),
+    0 8px 20px -8px rgb(5 38 89 / 0.18);
 
   /* --- Semantic --- */
   --color-success: #1e7a5a;
@@ -210,20 +208,19 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --color-ink: #eef2f9;
-    --color-ink-muted: #91a1bd;
-    --color-parchment: #0d1830;
+    /* ink 16.5:1, ink-muted 8.5:1 on parchment. Raised surfaces are lighter than the base. */
+    --color-ink: #ecf0f7;
+    --color-ink-muted: #a3afc5;
+    --color-parchment: #0a1120;
+    --color-line: #2a3752;
+    --color-field-border: #6b7891;
 
-    --color-navy-050: #0d1c3a;
-    --color-navy-100: #17294d;
-    --color-brand: #a9c8ea;
+    --color-navy-050: #111b30;
+    --color-navy-100: #1b2945;
+    --color-brand: #9cc0ff;
 
-    --color-canvas: #060e1f;
-    --color-surface: #0f1f3d;
-
-    --field-parchment-glow-1: rgb(17 85 168 / 0.22);
-    --field-parchment-glow-2: rgb(255 255 255 / 0.04);
-    --grid-line: rgb(255 255 255 / 0.05);
+    --color-canvas: #0d1527;
+    --color-surface: #121c31;
 
     --shadow-hairline: 0 0 0 1px rgb(255 255 255 / 0.07);
     --shadow-raised:
@@ -244,20 +241,19 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-ink: #eef2f9;
-  --color-ink-muted: #91a1bd;
-  --color-parchment: #0d1830;
+  /* ink 16.5:1, ink-muted 8.5:1 on parchment. Raised surfaces are lighter than the base. */
+  --color-ink: #ecf0f7;
+  --color-ink-muted: #a3afc5;
+  --color-parchment: #0a1120;
+  --color-line: #2a3752;
+  --color-field-border: #6b7891;
 
-  --color-navy-050: #0d1c3a;
-  --color-navy-100: #17294d;
-  --color-brand: #a9c8ea;
+  --color-navy-050: #111b30;
+  --color-navy-100: #1b2945;
+  --color-brand: #9cc0ff;
 
-  --color-canvas: #060e1f;
-  --color-surface: #0f1f3d;
-
-  --field-parchment-glow-1: rgb(17 85 168 / 0.22);
-  --field-parchment-glow-2: rgb(255 255 255 / 0.04);
-  --grid-line: rgb(255 255 255 / 0.05);
+  --color-canvas: #0d1527;
+  --color-surface: #121c31;
 
   --shadow-hairline: 0 0 0 1px rgb(255 255 255 / 0.07);
   --shadow-raised:
@@ -276,7 +272,7 @@
 
 /*
  * Grain. A single SVG noise filter as a data URI, kept very faint. Applied via the
- * .surface-grain utility over gradient areas so large colour fields do not band.
+ * .surface-grain utility on large flat colour fields, the one texture the design allows.
  */
 @utility surface-grain {
   position: relative;
@@ -293,49 +289,16 @@
   }
 }
 
-/* Layered radial gradients, per the design guardrails - never a single flat wash. */
+/*
+ * Flat grounds. No gradients and no glow (Unvibe rule 8): one brand colour per field, with
+ * the faint grain above as the only texture.
+ */
 @utility field-navy {
   background-color: var(--color-navy-800);
-  background-image:
-    radial-gradient(ellipse 80% 60% at 15% 0%, rgb(17 85 168 / 0.35), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 90% 15%, rgb(143 180 220 / 0.14), transparent 55%),
-    radial-gradient(ellipse 100% 80% at 50% 110%, rgb(1 15 38 / 0.85), transparent 70%);
 }
 
 @utility field-parchment {
   background-color: var(--color-parchment);
-  background-image:
-    radial-gradient(ellipse 60% 50% at 0% 0%, var(--field-parchment-glow-1), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 100% 10%, var(--field-parchment-glow-2), transparent 55%);
-}
-
-/*
- * A faint ruled grid, masked to a soft spotlight so it reads as a drafting-table texture
- * behind the content rather than graph paper covering the whole panel.
- *
- * Drawn on its own ::before rather than the element's own background: a mask-image applied
- * directly to a content-carrying element masks that element's entire rendering, children
- * included - which faded out the actual form inputs and button near the mask's edges the
- * first time this was tried. Same technique as .bloom: paint it behind, on an isolated
- * stacking context, so the mask only ever touches the decoration.
- */
-@utility field-grid {
-  position: relative;
-  isolation: isolate;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, black 40%, transparent 90%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 35%, black 40%, transparent 90%);
-  }
 }
 
 /*
@@ -400,17 +363,6 @@
   }
 }
 
-/* A slow drift for the gradient fields, so a large colour area is never quite static. */
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(0, -1.5%, 0) scale(1.04);
-  }
-}
-
 @utility animate-rise {
   animation: rise 320ms var(--ease-out-strong) both;
 }
@@ -450,79 +402,6 @@
 }
 
 /*
- * Overlays.
- *
- * A sheen that sweeps across a surface on hover. Used sparingly, on the things a student is
- * meant to click into: the tool cards and the next-step panel. The pseudo-element is
- * pointer-events: none so it never intercepts the click it is decorating.
- */
-@utility sheen {
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transform: translateX(-60%);
-    background-image: linear-gradient(
-      100deg,
-      transparent 20%,
-      rgb(255 255 255 / 0.55) 50%,
-      transparent 80%
-    );
-    transition:
-      opacity 200ms ease-out,
-      transform 620ms var(--ease-out-strong);
-  }
-
-  /*
-   * Only where a real pointer can hover. On a phone, :hover fires on tap and then sticks
-   * until the next tap somewhere else, which leaves the sheen frozen half-way across the
-   * card. Tailwind's own hover: variant is already gated like this; a hand-written :hover
-   * is not, so it has to be done here.
-   */
-  @media (hover: hover) and (pointer: fine) {
-    &:hover::before {
-      opacity: 1;
-      transform: translateX(60%);
-    }
-  }
-}
-
-/*
- * A soft navy bloom behind a surface, for the one panel on a screen that matters most.
- * Sits behind its own content via a negative z-index on an isolated stacking context.
- */
-@utility bloom {
-  position: relative;
-  isolation: isolate;
-
-  &::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    /*
-      Kept inside its own element. The first version used a negative top inset so the glow
-      would spill past the edge, which looked right in isolation and, on the plans page,
-      pushed a warm smudge up behind the usage figures sitting above the card. A decorative
-      effect that reaches into unrelated content is a bug, not atmosphere.
-    */
-    inset: 0 0 auto 0;
-    height: 55%;
-    pointer-events: none;
-    background-image: radial-gradient(
-      ellipse at 50% 0%,
-      rgb(17 85 168 / 0.16),
-      transparent 72%
-    );
-    animation: drift 14s ease-in-out infinite;
-  }
-}
-
-/*
  * Editorial utilities.
  *
  * These are the parts of Swiss modernism that a token file cannot express: separation by
@@ -530,18 +409,13 @@
  */
 
 /*
- * A metadata label. Small caps, wide tracking, muted.
- *
- * This is the detail that most cheaply signals "designed": a label set at 11px with 0.08em
- * tracking above a large figure reads as considered, where the same words at 14px regular
- * read as leftover text.
+ * A metadata label for a value (a date, a count, a status) - sentence case, normal tracking.
+ * It names the value next to it; it never sits above a heading as an eyebrow (Unvibe rule 2).
  */
-@utility label-eyebrow {
-  font-size: var(--text-2xs);
+@utility label-meta {
+  font-size: var(--text-sm);
   line-height: 1.45;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-ink-muted);
 }
 
@@ -550,7 +424,7 @@
  * the old interface read as a form; a rule does the same job without drawing a container.
  */
 @utility rule-hairline {
-  border-block-end: 1px solid rgb(5 38 89 / 0.08);
+  border-block-end: 1px solid var(--color-line);
 }
 
 /*
@@ -626,8 +500,8 @@
      * a black caret and grey default checkboxes are small, but they are the first thing that
      * shows a page was assembled rather than designed.
      */
-    accent-color: var(--color-navy-500);
-    caret-color: var(--color-navy-500);
+    accent-color: var(--color-brand);
+    caret-color: var(--color-brand);
     /* The grey flash Android and iOS paint over anything tapped. Every control here has
        its own :active state, so the flash is redundant as well as off-brand. */
     -webkit-tap-highlight-color: transparent;
@@ -652,14 +526,17 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     text-wrap: balance;
+    font-optical-sizing: auto;
   }
 
   /* Tracking tightens as size grows, which is how display type stays a single object. */
-  h1 { letter-spacing: -0.028em; }
-  h2 { letter-spacing: -0.022em; }
-  h3 { letter-spacing: -0.016em; }
+  h1 { letter-spacing: -0.022em; line-height: 1.05; }
+  h2 { letter-spacing: -0.016em; line-height: 1.12; }
+  h3 { letter-spacing: -0.008em; line-height: 1.2; }
+
+  p { text-wrap: pretty; }
 
   /*
    * Every interactive element gets a visible focus ring, and it is the same ring
@@ -667,7 +544,7 @@
    * behind.
    */
   :focus-visible {
-    outline: 2px solid var(--color-navy-500);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -675,16 +552,8 @@
 }
 
 /*
- * Reduced motion: fewer and gentler, not none.
- *
- * This used to zero every animation and transition on the page. That also froze loading
- * spinners mid-turn - a "Deleting..." button that looks hung - and removed the plain fades
- * that tell a student something new arrived, which move nothing and trouble nobody.
- *
- * So instead: every entrance keeps its fade but loses its travel (the keyframes are
- * redefined to opacity only, which also covers stagger-children), and the ambient loops
- * stop. Components that move on interaction - the flashcard flip, hover lifts - handle
- * their own reduced-motion branch next to the motion itself.
+ * Reduced motion: no movement (Unvibe rule 9). Entrances keep a plain fade, loaders stop
+ * spinning and pulsing - the text beside every loader already says what is happening.
  */
 @media (prefers-reduced-motion: reduce) {
   @keyframes rise {
@@ -715,12 +584,9 @@
     scroll-behavior: auto;
   }
 
-  /* Ambient decoration only - nothing is lost by switching it off. */
-  .bloom::before {
+  .animate-spin,
+  .animate-pulse,
+  .animate-ping {
     animation: none;
-  }
-
-  .sheen::before {
-    display: none;
   }
 }

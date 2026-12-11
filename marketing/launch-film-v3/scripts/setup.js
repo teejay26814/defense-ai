@@ -1,0 +1,31 @@
+// Logs in as the demo student and creates the sample project (no upload yet).
+const { chromium } = require('playwright');
+const fs = require('fs');
+const B = 'https://academia-scribes.netlify.app';
+const [EMAIL, PASS] = fs.readFileSync(__dirname + '/../demo/demo_login.txt', 'utf8').trim().split('\n');
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(B + '/login', { waitUntil: 'networkidle' });
+  await page.fill('input[name=email]', EMAIL);
+  await page.fill('input[name=password]', PASS);
+  await Promise.all([page.waitForURL(/dashboard|projects/, { timeout: 60000 }), page.click('button[type=submit]')]);
+  console.log('logged in ->', page.url());
+  await page.goto(B + '/projects/new', { waitUntil: 'networkidle' });
+  await page.fill('input[name=title]', 'Adoption of Mobile Money Services among Market Traders in Bodija Market, Ibadan');
+  await page.fill('[name=topic]', 'How traders in Bodija Market use mobile money, what makes them adopt it, and the challenges they face.');
+  const opts = await page.$$eval('select[name=degreeLevel] option', (o) => o.map((x) => x.value));
+  console.log('degree options', opts);
+  await page.selectOption('select[name=degreeLevel]', opts.find((v) => /bsc|bachelor|undergrad/i.test(v)) || opts[1]);
+  await page.fill('input[name=defenseDate]', '2027-01-21');
+  await page.fill('input[name=department]', 'Banking and Finance');
+  await page.fill('input[name=supervisor]', 'Dr. (Mrs.) F. A. Oladejo');
+  await Promise.all([page.waitForURL(/projects\/[0-9a-f-]{36}/, { timeout: 90000 }), page.locator('form:has(input[name=title]) button[type=submit]').click()]);
+  const id = page.url().match(/projects\/([0-9a-f-]{36})/)[1];
+  fs.writeFileSync(__dirname + '/project_id.txt', id);
+  console.log('project', id);
+  await ctx.storageState({ path: __dirname + '/state.json' });
+  await page.screenshot({ path: __dirname + '/after_create.png' });
+  await b.close();
+})();

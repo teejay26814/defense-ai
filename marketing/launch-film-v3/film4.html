@@ -1,0 +1,404 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@300;400;500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--navy:#052659;--accent:#0b3a7e;--ink:#0f1c33;--muted:#5a6680;--page:#f2f6fb;--paper:#fbfcfe}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:Figtree,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:absolute;inset:0;overflow:hidden;background:var(--paper)}
+.layer{position:absolute;inset:0;visibility:hidden}
+.light{background:radial-gradient(ellipse 60% 55% at 15% 10%,rgba(143,180,224,.38),transparent 62%),radial-gradient(ellipse 55% 50% at 92% 88%,rgba(17,85,168,.16),transparent 60%),radial-gradient(ellipse 70% 60% at 70% 20%,rgba(214,228,246,.9),transparent 70%),var(--paper)}
+.blob{position:absolute;border-radius:50%;filter:blur(calc(10*var(--u)))}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply;pointer-events:none;z-index:50;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.photo{position:absolute;inset:0;overflow:hidden;background:#000}
+.photo img{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 45%,rgba(0,0,0,.6))}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.12em .04em .18em;margin:-.12em -.04em -.18em}
+.w>span{display:inline-block}
+.it{font-family:Fraunces,serif;font-style:italic;font-weight:500;color:var(--accent);letter-spacing:-.01em}
+.phrase{position:absolute;color:var(--ink);font-weight:400;letter-spacing:-.025em;line-height:1.08}
+.eyebrow{font:600 calc(1.55*var(--u)) Figtree;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:calc(2*var(--u));display:flex;align-items:center;gap:calc(1.2*var(--u))}
+.eyebrow::before{content:"";width:calc(4*var(--u));height:max(2px,.2vmin);background:currentColor}
+.dark .phrase{color:#fff}.dark .it{color:#cfe0f5}.dark .eyebrow{color:rgba(255,255,255,.85)}
+.frame{position:absolute;overflow:hidden;background:var(--page);border-radius:calc(1.6*var(--u));
+ box-shadow:0 0 0 1px rgba(5,38,89,.08),0 calc(1*var(--u)) calc(2*var(--u)) rgba(5,38,89,.06),0 calc(4*var(--u)) calc(9*var(--u)) calc(-2*var(--u)) rgba(5,38,89,.28),0 calc(12*var(--u)) calc(24*var(--u)) calc(-8*var(--u)) rgba(5,38,89,.25)}
+.dark .phone{box-shadow:0 0 0 max(2px,.25vmin) rgba(255,255,255,.22),0 calc(5*var(--u)) calc(12*var(--u)) calc(-2*var(--u)) rgba(0,0,0,.6)}
+.dark .frame{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 calc(5*var(--u)) calc(12*var(--u)) calc(-2*var(--u)) rgba(0,0,0,.6)}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.cam>img{display:block;width:100%}
+.ov{position:absolute;background:var(--page)}
+.phone{position:absolute;border-radius:calc(6*var(--u));background:#0b0f18;box-shadow:0 0 0 1px rgba(5,38,89,.2),0 calc(5*var(--u)) calc(12*var(--u)) calc(-3*var(--u)) rgba(5,38,89,.45),0 calc(18*var(--u)) calc(30*var(--u)) calc(-10*var(--u)) rgba(5,38,89,.35)}
+.phone .frame{border-radius:calc(4.8*var(--u));box-shadow:none}
+.callout{position:absolute;border-radius:calc(1.4*var(--u));overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(5,38,89,.1),0 calc(3*var(--u)) calc(7*var(--u)) calc(-1*var(--u)) rgba(5,38,89,.35)}
+.callout img{display:block;width:100%}
+.sub{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:500;text-shadow:0 2px 14px rgba(0,0,0,.7);letter-spacing:-.005em}
+.sub .w>span{transform:translateY(0)}
+.caret{position:absolute;width:2px;background:var(--navy)}
+.ring{position:absolute;border-radius:calc(1*var(--u));border:max(3px,.35vmin) solid var(--accent);box-shadow:0 0 0 calc(.6*var(--u)) rgba(11,58,126,.12)}
+.mark svg{width:100%;height:100%;display:block}
+.word{position:absolute;left:0;right:0;text-align:center;font-weight:600;color:var(--navy);letter-spacing:-.03em}
+.url{display:inline-block;padding:calc(1.9*var(--u)) calc(4*var(--u));border-radius:calc(1.3*var(--u));background:var(--navy);color:#fff;font:600 calc(2.8*var(--u)) Figtree;box-shadow:0 calc(2*var(--u)) calc(5*var(--u)) calc(-1*var(--u)) rgba(5,38,89,.4)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:40;pointer-events:none}
+.black{position:absolute;inset:0;background:#000;opacity:0;z-index:45;pointer-events:none}
+</style></head>
+<body><div class="stage" id="stage">
+
+<!-- shared light background -->
+<div class="layer light" id="L"><div class="blob" id="lb1" style="width:calc(70*var(--u));height:calc(70*var(--u));background:rgba(143,180,224,.35);left:-8%;top:-18%"></div><div class="blob" id="lb2" style="width:calc(60*var(--u));height:calc(60*var(--u));background:rgba(17,85,168,.12);right:-10%;bottom:-20%"></div></div>
+
+<!-- A: cold open in the dark hall -->
+<div class="layer dark" id="A"><div class="photo" id="Aph"><img id="Abg" src="assets/hall_dark_blur.jpg" style="display:none"><img id="Aimg" src="assets/hall_dark_g.jpg"></div><div class="vig"></div>
+ <div class="sub" id="Asub1"></div><div class="sub" id="Asub2" style="font-style:italic;color:rgba(255,255,255,.88)"></div></div>
+
+<!-- B: every defense has that question -->
+<div class="layer" id="B"><div class="phrase" id="Btxt" style="left:0;right:0;text-align:center"></div></div>
+
+<!-- C: introducing + logo -->
+<div class="layer" id="C">
+ <div class="phrase" id="Cintro" style="left:0;right:0;text-align:center;font-weight:300;color:var(--muted)"></div>
+ <div class="mark" id="Cmark" style="position:absolute;color:var(--navy)"></div>
+ <div class="word" id="Cword"></div>
+ <div id="Ctag" style="position:absolute;left:0;right:0;text-align:center;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--accent)">Your private defense coach</div>
+</div>
+
+<!-- D: upload, over the 2am desk -->
+<div class="layer dark" id="D"><div class="photo"><img id="Dimg" src="assets/desk_g.jpg"></div><div class="vig" style="background:linear-gradient(90deg,rgba(2,8,22,.78),rgba(2,8,22,.25) 55%,rgba(2,8,22,.45))"></div>
+ <div class="phrase" id="Dtxt"><div class="eyebrow">Step one</div><div id="Dh"></div></div>
+ <div class="frame" id="Dwin"><div class="cam" id="Dcam"><img id="Dshot"></div></div>
+ <div class="phone" id="Dphone"><div class="frame" id="Dpf"><div class="cam" id="Dpcam"><img id="Dpshot"></div></div></div>
+</div>
+
+<!-- E: ask, over the library -->
+<div class="layer" id="E"><div class="photo" style="background:#e9eef6"><img id="Eimg" src="assets/library_blur.jpg" style="opacity:.55"></div>
+ <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,252,254,.92),rgba(251,252,254,.55) 55%,rgba(251,252,254,.35))"></div>
+ <div class="phrase" id="Etxt"><div class="eyebrow">Ask my project</div><div id="Eh"></div><div id="Esub" style="font-weight:400;color:var(--muted);margin-top:calc(2.2*var(--u));letter-spacing:0;line-height:1.4"></div></div>
+ <div class="frame" id="Ewin"><div class="cam" id="Ecam"><img id="Eshot"></div></div>
+ <div class="phone" id="Ephone"><div class="frame" id="Epf"><div class="cam" id="Epcam"><img id="Epshot"></div></div></div>
+ <div class="callout" id="Ecall"><img id="Ecallimg"></div>
+</div>
+
+<!-- F: drill -->
+<div class="layer" id="F">
+ <div class="phrase" id="Ftxt"><div class="eyebrow">Flashcards · Quiz · Memory aids</div><div id="Fh"></div></div>
+ <div id="Fflip" style="position:absolute;perspective:calc(220*var(--u))"><div id="Fcard" style="position:absolute;inset:0;transform-style:preserve-3d">
+  <div class="face" style="position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;border-radius:calc(1.6*var(--u));background:#fff;box-shadow:0 calc(4*var(--u)) calc(10*var(--u)) calc(-2*var(--u)) rgba(5,38,89,.35)"><img id="Ffront" style="position:absolute;left:0;top:0"></div>
+  <div class="face" style="position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;transform:rotateY(180deg);border-radius:calc(1.6*var(--u));background:#fff;box-shadow:0 calc(4*var(--u)) calc(10*var(--u)) calc(-2*var(--u)) rgba(5,38,89,.35)"><img id="Fback" style="position:absolute;left:0;top:0"></div>
+ </div></div>
+ <div class="callout" id="Fquiz"><img id="Fquizimg"></div>
+ <div class="callout" id="Fmem"><img id="Fmemimg"></div>
+</div>
+
+<!-- G: mock defense -->
+<div class="layer" id="G">
+ <div class="phrase" id="Gtxt"><div class="eyebrow">Mock defense</div><div id="Gh"></div></div>
+ <div class="frame" id="Gwin"><div class="cam" id="Gcam1"><img id="Gs1"></div><div class="cam" id="Gcam2"><img id="Gs2"></div><div class="cam" id="Gcam3"><img id="Gs3"></div></div>
+ <div class="phone" id="Gphone"><div class="frame" id="Gpf"><div class="cam" id="Gpc1"><img id="Gp1"></div><div class="cam" id="Gpc2"><img id="Gp2"></div><div class="cam" id="Gpc3"><img id="Gp3"></div></div></div>
+</div>
+
+<!-- H: payoff in the lit hall -->
+<div class="layer dark" id="H"><div class="photo"><img id="Himg" src="assets/hall_lit_g.jpg"></div><div class="vig" id="Hvig"></div>
+ <div id="Hwarm" style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 45% 30%,rgba(255,236,200,.35),transparent 70%);mix-blend-mode:soft-light;opacity:0"></div>
+ <div class="sub" id="Hsub1"></div><div class="sub" id="Hsub2"></div><div class="sub" id="Hsub3"></div></div>
+
+<!-- I: the question -->
+<div class="layer" id="I"><div class="phrase" id="Itxt" style="left:0;right:0;text-align:center"></div></div>
+
+<!-- J: end card -->
+<div class="layer" id="J"><div id="Jbox" style="position:absolute;left:0;right:0;text-align:center">
+ <div class="mark" id="Jmark" style="margin:0 auto;color:var(--navy)"></div>
+ <div id="Jword" style="font-weight:600;color:var(--navy);letter-spacing:-.03em"></div>
+ <div id="Jline" style="color:var(--ink);font-weight:400;letter-spacing:-.02em"></div>
+ <div id="Jurl"><span class="url">academia-scribes.netlify.app</span></div>
+ <div id="Jprice" style="font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">Free to start · Proposal ₦2,000 · Final ₦3,500</div>
+</div></div>
+
+<div class="flash" id="flash"></div><div class="black" id="black"></div><div class="grain"></div>
+</div>
+<script>
+const MARK = `__MARK__`;
+document.querySelectorAll('.mark').forEach((m) => m.innerHTML = MARK.replace(/fill="[^"]*"/, 'fill="currentColor"'));
+const P = innerHeight > innerWidth, W = innerWidth, H = innerHeight;
+const U = Math.min(W, H) / 100 * (P ? 1.25 : 1);
+document.documentElement.style.setProperty('--u', U + 'px');
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3), ex = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const set = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const px = (v) => v + 'px';
+const D = P ? 'shots/phone/' : 'shots/desktop/';
+const SRCW = 1440, PHW = 390;                       // screenshot widths in CSS px
+
+function show(id, t, a, b) { const on = t >= a && t < b; $(id).style.visibility = on ? 'visible' : 'hidden'; return on; }
+function fade(id, t, a, b, fi = .35, fo = .35) { $(id).style.opacity = Math.min(prog(t, a, a + fi), 1 - prog(t, b - fo, b)); }
+function words(el, parts) { el.innerHTML = parts.map(([w, c]) => `<span class="w"><span${c ? ` class="${c}"` : ''}>${w}</span></span>`).join(' '); }
+const plain = (s) => s.split(' ').map((w) => [w]);
+function reveal(el, t, start, step, dur = .55) {
+  [...el.querySelectorAll(':scope > .w')].forEach((w, i) => {
+    const p = ex(prog(t, start + i * step, start + i * step + dur));
+    w.firstChild.style.transform = `translateY(${(1 - p) * 112}%)`;
+  });
+}
+// subtitles: words appear in time with the voice (spread over the line's length)
+function subtitle(el, t, start, dur, out) {
+  const ws = [...el.querySelectorAll(':scope > .w')];
+  ws.forEach((w, i) => { const at = start + dur * (i / ws.length) * .92; w.firstChild.style.opacity = clamp((t - at) / .12); });
+  el.style.opacity = 1 - prog(t, out, out + .3);
+}
+// a camera over a screenshot: v = {x, y, w} in the screenshot's CSS px
+function camera(cam, frameW, v, srcW) { const s = frameW / v.w; set(cam, { width: px(srcW), transform: `scale(${s}) translate(${-v.x}px,${-v.y}px)` }); }
+const mixv = (a, b, p) => ({ x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), w: lerp(a.w, b.w, p) });
+function photo(img, t, a, b, s0, s1, ox = 0, oy = 0) {
+  const k = eio(prog(t, a, b)), s = lerp(s0, s1, k);
+  const cover = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+  set(img, { width: px(img.naturalWidth * cover), transform: `translate(-50%,-50%) scale(${s}) translate(${ox * k}%,${oy * k}%)` });
+}
+
+// ---------- sizes
+const FS = P ? { big: 6.2, phrase: 5.6, sub: 3.5, word: 7.4 } : { big: 6.6, phrase: 5.4, sub: 3.4, word: 7.8 };
+
+// ---------- build text
+words($('Asub1'), plain('“So… why did you choose purposive sampling?”'));
+words($('Asub2'), plain('“Ehm… because… it was—”'));
+words($('Btxt'), [['Every'], ['defense'], ['has'], ['that', 'it'], ['question.']]);
+words($('Cintro'), plain('Introducing'));
+$('Cword').innerHTML = [...'Academia Scribes'].map((c) => `<span class="w"><span>${c === ' ' ? '&nbsp;' : c}</span></span>`).join('');
+words($('Dh'), [['Upload'], ['your'], ['project.', 'it']]);
+words($('Eh'), [['Ask'], ['it'], ['anything.', 'it']]);
+$('Esub').textContent = 'Answered from your own chapters, with the source to prove it.';
+words($('Fh'), [['Practice'], ['what'], ["they'll"], ['really', 'it'], ['ask.']]);
+words($('Gh'), [['Sit'], ['the'], ['defense'], ['before', 'it'], ['the'], ['defense.']]);
+words($('Hsub1'), plain('“So. Why purposive sampling?”'));
+words($('Hsub2'), plain('“Because we needed participants who met specific criteria, sir. It’s in Chapter Three.”'));
+words($('Hsub3'), plain('“Good.”'));
+{ const a = document.createElement('div'), b = document.createElement('div'); words(a, plain('If your defense was tomorrow,')); words(b, [['would'], ['you'], ['be'], ['ready?', 'it']]); $('Itxt').append(a, b); }
+$('Jword').innerHTML = [...'Academia Scribes'].map((c) => `<span class="w"><span>${c === ' ' ? '&nbsp;' : c}</span></span>`).join('');
+words($('Jline'), [['Start'], ['free'], ['tonight.', 'it']]);
+
+// ---------- screenshots
+$('Dshot').src = 'shots/desktop/overview_full.png';
+$('Dpshot').src = 'shots/phone/overview_full.png';
+$('Eshot').src = 'shots/desktop/ask_answer_full.png';
+$('Epshot').src = 'shots/phone/ask_typed.png';
+$('Ecallimg').src = 'shots/phone/ask_answer_full.png';
+$('Ffront').src = D + 'card_front.png'; $('Fback').src = D + 'card_back.png';
+$('Fquizimg').src = D + 'quiz_answered.png'; $('Fmemimg').src = (P ? 'shots/phone/' : 'shots/desktop/') + 'mnemonics_full.png';
+$('Gs1').src = 'shots/desktop/sitting_typed.png'; $('Gs2').src = 'shots/desktop/result_72.png'; $('Gs3').src = 'shots/desktop/result_94.png';
+$('Gp1').src = 'shots/phone/sitting_typed.png'; $('Gp2').src = 'shots/phone/result_72.png'; $('Gp3').src = 'shots/phone/result_94.png';
+const ASK2 = new Image(); ASK2.src = 'shots/phone/ask_answer.png';
+
+// overlays that hide rows until they "arrive", inside the camera so they move with it
+function addOv(cam, x, y, w, h, id) { const d = document.createElement('div'); d.className = 'ov'; d.id = id; set(d, { left: px(x), top: px(y), width: px(w), height: px(h) }); cam.appendChild(d); return d; }
+for (let i = 0; i < 5; i++) addOv($('Dcam'), 290, 690 + i * 93.5, 740, 93, 'drow' + i);
+addOv($('Dcam'), 296, 462, 1100, 150, 'dban');
+for (let i = 0; i < 5; i++) addOv($('Dpcam'), 10, 740 + i * 137.5, 370, 137, 'dprow' + i);
+// ask: typing cover + caret, answer cover, citation ring
+const typeCover = addOv($('Ecam'), 476, 548, 520, 32, 'etype'); typeCover.style.background = '#fff';
+const caret = document.createElement('div'); caret.className = 'caret'; $('Ecam').appendChild(caret);
+const ansCover = addOv($('Ecam'), 440, 746, 840, 1600, 'eans');
+const ansEdge = addOv($('Ecam'), 440, 686, 840, 60, 'eedge'); ansEdge.style.background = 'linear-gradient(180deg,rgba(242,246,251,0),var(--page))';
+const cite = document.createElement('div'); cite.className = 'ring'; set(cite, { left: px(452), top: px(1530), width: px(800), height: px(104) }); $('Ecam').appendChild(cite);
+const ptype = addOv($('Epcam'), 32, 472, 300, 30, 'eptype'); ptype.style.background = '#fff';
+const pcaret = document.createElement('div'); pcaret.className = 'caret'; $('Epcam').appendChild(pcaret);
+
+// ---------- layout
+const LX = { tx: W * .065, tw: W * .3, fx: W * .385, fw: W * .56 };   // landscape: text column, frame
+function placeFrame(el, x, y, w, h) { set(el, { left: px(x), top: px(y), width: px(w), height: px(h) }); }
+function phoneAt(ph, pf, y, scale = 1) {
+  const sw = W * .72 * scale, sh = sw * 664 / 390, b = U * 1.1;
+  set(ph, { left: px((W - sw) / 2 - b), top: px(y - b), width: px(sw + 2 * b), height: px(sh + 2 * b) });
+  set(pf, { left: px(b), top: px(b), width: px(sw), height: px(sh) });
+  return { sw, sh };
+}
+
+window.render = function (t) {
+  const showL = (t >= 8.7 && t < 38.8) || t >= 47.9;
+  $('L').style.visibility = showL ? 'visible' : 'hidden';
+  $('lb1').style.transform = `translate(${Math.sin(t * .2) * 5 * U}px,${Math.cos(t * .15) * 4 * U}px)`;
+  $('lb2').style.transform = `translate(${Math.cos(t * .13) * 6 * U}px,${Math.sin(t * .17) * 4 * U}px)`;
+  // cuts and flashes
+  $('black').style.opacity = t < .3 ? 1 : t < 1.2 ? 1 - prog(t, .3, 1.2) : (t >= 38.8 && t < 39.15) ? 1 : (t >= 55.3 ? prog(t, 55.3, 56) : 0);
+  $('flash').style.opacity = (t >= 8.7 && t < 9.2 ? .9 * (1 - eo(prog(t, 8.7, 9.2))) : 0) + (t >= 47.9 && t < 48.3 ? .6 * (1 - eo(prog(t, 47.9, 48.3))) : 0);
+
+  // A — cold open
+  if (show('A', t, 0, 8.7)) {
+    const img = $('Aimg');
+    if (P) photo(img, t, 0, 8.7, 1.0, 1.1, 0, 2); else photo(img, t, 0, 8.7, 1.04, 1.16, -1.5, 3);
+    const subY = P ? H * .64 : H * .8;
+    set($('Asub1'), { top: px(subY), fontSize: px(FS.sub * U), padding: `0 ${W * .08}px` });
+    set($('Asub2'), { top: px(subY), fontSize: px(FS.sub * U), padding: `0 ${W * .08}px` });
+    subtitle($('Asub1'), t, .95, 4.4, 5.6); subtitle($('Asub2'), t, 5.95, 2.3, 8.45);
+    $('Asub2').style.opacity = t < 5.9 ? 0 : $('Asub2').style.opacity;
+  }
+  // B — every defense has that question
+  if (show('B', t, 8.7, 11.25)) {
+    set($('Btxt'), { top: px(H * .5 - FS.big * U * .6), fontSize: px(FS.big * U), padding: `0 ${W * .06}px` });
+    reveal($('Btxt'), t, 9.05, .17, .6); fade('B', t, 8.7, 11.25, .05, .35);
+  }
+  // C — introducing + logo
+  if (show('C', t, 11.2, 16.7)) {
+    set($('Cintro'), { top: px(H * .5 - FS.phrase * U * .6), fontSize: px(FS.phrase * U * 1.05) });
+    reveal($('Cintro'), t, 11.3, 0, .6); $('Cintro').style.opacity = 1 - prog(t, 12.05, 12.35);
+    const mh = (P ? 13 : 16) * U, mw = mh * .749, my = H * (P ? .4 : .36);
+    const m = prog(t, 12.35, 12.9);
+    set($('Cmark'), { width: px(mw), height: px(mh), left: px(W / 2 - mw / 2), top: px(my - mh / 2), opacity: clamp(m * 3), transform: `scale(${m <= 0 ? .6 : .6 + .4 * back(m)})` });
+    set($('Cword'), { top: px(my + mh * .62), fontSize: px(FS.word * U) });
+    reveal($('Cword'), t, 12.55, .03, .55);
+    set($('Ctag'), { top: px(my + mh * .62 + FS.word * U * 1.45), fontSize: px((P ? 1.9 : 2.1) * U), opacity: ex(prog(t, 14.55, 15.3)), letterSpacing: `${.7 - .28 * ex(prog(t, 14.55, 15.3))}em` });
+    fade('C', t, 11.2, 16.7, .2, .35);
+  }
+  // D — upload
+  if (show('D', t, 16.6, 21.35)) {
+    photo($('Dimg'), t, 16.6, 21.35, 1.06, 1.14, 2, 0);
+    const tIn = ex(prog(t, 16.7, 17.5));
+    if (!P) {
+      set($('Dtxt'), { left: px(LX.tx), top: px(H * .36), width: px(LX.tw), fontSize: px(FS.phrase * U), opacity: tIn });
+      const fh = LX.fw * .625; placeFrame($('Dwin'), LX.fx, H / 2 - fh / 2 + (1 - ex(prog(t, 16.85, 17.8))) * H * .5, LX.fw, fh);
+      $('Dphone').style.display = 'none'; $('Dwin').style.display = 'block';
+      camera($('Dcam'), LX.fw, mixv({ x: 270, y: 380, w: 1150 }, { x: 270, y: 430, w: 1100 }, eio(prog(t, 17.5, 21.3))), SRCW);
+      for (let i = 0; i < 5; i++) { const p = eo(prog(t, 18.0 + i * .28, 18.4 + i * .28)); set($('drow' + i), { opacity: 1 - p, transform: `translateX(${p * 60}px)` }); }
+      $('dban').style.opacity = 1 - eo(prog(t, 19.6, 20.1));
+    } else {
+      set($('Dtxt'), { left: px(W * .08), top: px(H * .07), width: px(W * .84), fontSize: px(FS.phrase * U), opacity: tIn });
+      $('Dwin').style.display = 'none'; $('Dphone').style.display = 'block';
+      const { sw } = phoneAt($('Dphone'), $('Dpf'), H * .27 + (1 - ex(prog(t, 16.85, 17.8))) * H * .6);
+      camera($('Dpcam'), sw, mixv({ x: 0, y: 640, w: 390 }, { x: 0, y: 690, w: 390 }, eio(prog(t, 17.5, 21.3))), PHW);
+      for (let i = 0; i < 5; i++) { const p = eo(prog(t, 18.0 + i * .28, 18.4 + i * .28)); set($('dprow' + i), { opacity: 1 - p, transform: `translateX(${p * 40}px)` }); }
+    }
+    reveal($('Dh'), t, 16.8, .1, .6);
+    fade('D', t, 16.6, 21.35, .3, .3);
+  }
+  // E — ask
+  if (show('E', t, 21.3, 27.45)) {
+    const lib = $('Eimg'); photo(lib, t, 21.3, 27.45, 1.05, 1.12);
+    const Q = 'Why did I choose purposive sampling?', tp = prog(t, 21.75, 23.35), n = Math.round(Q.length * tp);
+    if (!P) {
+      set($('Etxt'), { left: px(LX.tx), top: px(H * .33), width: px(LX.tw), fontSize: px(FS.phrase * U), opacity: ex(prog(t, 21.4, 22.1)) });
+      set($('Esub'), { fontSize: px(2.2 * U) });
+      const fh = LX.fw * .66; placeFrame($('Ewin'), LX.fx, H / 2 - fh / 2 + (1 - ex(prog(t, 21.45, 22.3))) * H * .45, LX.fw, fh);
+      $('Ephone').style.display = 'none'; $('Ecall').style.display = 'none';
+      const v0 = { x: 400, y: 360, w: 960 }, v1 = { x: 400, y: 600, w: 960 }, v2 = { x: 400, y: 1330, w: 900 };
+      const k1 = eio(prog(t, 23.9, 25.0)), k2 = eio(prog(t, 25.6, 26.6));
+      camera($('Ecam'), LX.fw, mixv(mixv(v0, v1, k1), v2, k2), SRCW);
+      // typed text: stepped wipe over the real text, with a caret
+      const cw = 9.15; set(typeCover, { left: px(476 + n * cw), width: px(Math.max(0, 520 - n * cw)) });
+      set(caret, { left: px(477 + n * cw), top: px(551), height: px(22), opacity: t < 23.45 && (Math.floor(t * 2.2) % 2 === 0 || tp < 1) ? 1 : 0 });
+      const a = prog(t, 23.95, 25.2); set(ansCover, { top: px(746 + a * 1650) }); set(ansEdge, { top: px(686 + a * 1650), opacity: a > 0 && a < 1 ? 1 : 0 });
+      const c = eo(prog(t, 26.3, 26.75)); set(cite, { opacity: c, transform: `scale(${1.06 - .06 * c})` });
+      $('Esub').style.opacity = ex(prog(t, 22.0, 22.6));
+    } else {
+      set($('Etxt'), { left: px(W * .08), top: px(H * .06), width: px(W * .84), fontSize: px(FS.phrase * U), opacity: ex(prog(t, 21.4, 22.1)) });
+      set($('Esub'), { fontSize: px(2.1 * U) }); $('Esub').style.opacity = ex(prog(t, 22.0, 22.6));
+      $('Ewin').style.display = 'none'; $('Ephone').style.display = 'block';
+      const { sw, sh } = phoneAt($('Ephone'), $('Epf'), H * .3 + (1 - ex(prog(t, 21.45, 22.3))) * H * .6, .92);
+      const answered = t >= 23.9;
+      if (answered && $('Epshot').src.indexOf('ask_answer.png') < 0) $('Epshot').src = ASK2.src;
+      if (!answered && $('Epshot').src.indexOf('ask_typed.png') < 0) $('Epshot').src = 'shots/phone/ask_typed.png';
+      camera($('Epcam'), sw, { x: 0, y: 0, w: 390 }, PHW);
+      const cw = 8.6; set(ptype, { left: px(32 + n * cw), width: px(Math.max(0, 300 - n * cw)), display: answered ? 'none' : 'block' });
+      set(pcaret, { left: px(34 + n * cw), top: px(476), height: px(20), opacity: !answered && (Math.floor(t * 2.2) % 2 === 0 || tp < 1) ? 1 : 0 });
+      // the cited source pops out of the phone
+      const c = prog(t, 25.7, 26.2), cwid = W * .86;
+      $('Ecall').style.display = 'block';
+      const cs = cwid / 390;
+      set($('Ecall'), { left: px((W - cwid) / 2), top: px(H * .3 + sh * .62), width: px(cwid), height: px(150 * cs), opacity: clamp(c * 3), transform: `scale(${c <= 0 ? .8 : .8 + .2 * back(c)})` });
+      set($('Ecallimg'), { width: px(cwid), transform: `translateY(${-2455 * cs}px)` });
+    }
+    reveal($('Eh'), t, 21.5, .1, .6);
+    fade('E', t, 21.3, 27.45, .25, .3);
+  }
+  // F — drill
+  if (show('F', t, 27.4, 32.65)) {
+    const fl = $('Fflip'), f = eio(prog(t, 28.9, 29.5));
+    if (!P) {
+      set($('Ftxt'), { left: px(LX.tx), top: px(H * .34), width: px(LX.tw), fontSize: px(FS.phrase * U), opacity: ex(prog(t, 27.5, 28.2)) });
+      const cw = LX.fw, ch = cw * .4, z = 1.55;
+      for (const id of ['Ffront', 'Fback']) set($(id), { width: px(cw * z), transform: `translate(${-cw * z * 30 / 2296}px,${-cw * z * 30 / 2296}px)` });
+      const out = eio(prog(t, 30.2, 30.7));
+      set(fl, { left: px(LX.fx), top: px(H * .5 - ch / 2 - out * H * .12 + (1 - ex(prog(t, 27.6, 28.4))) * H * .5), width: px(cw), height: px(ch), opacity: 1 - out });
+      const qw = LX.fw * .9, qh = qw * .26;
+      const qa = ex(prog(t, 30.35, 31.0));
+      set($('Fquiz'), { left: px(LX.fx + LX.fw * .05), top: px(H * .47 + (1 - qa) * H * .4), width: px(qw), height: px(qh), opacity: qa });
+      set($('Fquizimg'), { width: px(qw * 1440 / 1060), transform: `translate(${-qw * 1440 / 1060 * 320 / 1440}px,${-qw * 1440 / 1060 * 650 / 1440}px)` });
+      const ma = prog(t, 31.25, 31.75), mw = LX.fw * .5, mh = mw * .3;
+      set($('Fmem'), { left: px(LX.fx + LX.fw * .3), top: px(H * .19), width: px(mw), height: px(mh), opacity: clamp(ma * 3), transform: `scale(${ma <= 0 ? .7 : .7 + .3 * back(ma)}) rotate(${(1 - ma) * -3}deg)` });
+      set($('Fmemimg'), { width: px(mw * 1440 / 600), transform: `translate(${-mw * 1440 / 600 * 300 / 1440}px,${-mw * 1440 / 600 * 792 / 1440}px)` });
+    } else {
+      set($('Ftxt'), { left: px(W * .08), top: px(H * .07), width: px(W * .84), fontSize: px(FS.phrase * U), opacity: ex(prog(t, 27.5, 28.2)) });
+      const cw = W * .86, ch = cw * 1140 / 1170;
+      for (const id of ['Ffront', 'Fback']) set($(id), { width: px(cw), transform: 'none' });
+      const out = eio(prog(t, 30.2, 30.7));
+      set(fl, { left: px((W - cw) / 2), top: px(H * .3 - out * H * .08 + (1 - ex(prog(t, 27.6, 28.4))) * H * .6), width: px(cw), height: px(ch), transform: `scale(${1 - out * .14})`, opacity: 1 - out });
+      const qa = ex(prog(t, 30.35, 31.0)), qw = W * .86, qh = qw * .62;
+      set($('Fquiz'), { left: px((W - qw) / 2), top: px(H * .52 + (1 - qa) * H * .3), width: px(qw), height: px(qh), opacity: qa });
+      set($('Fquizimg'), { width: px(qw), transform: `translateY(${-qw / 390 * 170}px)` });
+      const ma = prog(t, 31.25, 31.75), mw = W * .8, mh = mw * .42;
+      set($('Fmem'), { left: px((W - mw) / 2), top: px(H * .19), width: px(mw), height: px(mh), opacity: clamp(ma * 3), transform: `scale(${ma <= 0 ? .7 : .7 + .3 * back(ma)})` });
+      set($('Fmemimg'), { width: px(mw * 390 / 360), transform: `translate(${-mw * 390 / 360 * 15 / 390}px,${-mw * 390 / 360 * 805 / 390}px)` });
+    }
+    $('Fcard').style.transform = `rotateY(${f * 180}deg) scale(${1 - Math.sin(f * Math.PI) * .06})`;
+    reveal($('Fh'), t, 27.6, .1, .6);
+    fade('F', t, 27.4, 32.65, .2, .3);
+  }
+  // G — mock defense
+  if (show('G', t, 32.6, 38.85)) {
+    const s2 = eio(prog(t, 34.4, 34.9)), s3 = eio(prog(t, 36.35, 36.85));
+    if (!P) {
+      set($('Gtxt'), { left: px(LX.tx), top: px(H * .34), width: px(LX.tw), fontSize: px(FS.phrase * U), opacity: ex(prog(t, 32.7, 33.4)) });
+      const fh = LX.fw * .62; placeFrame($('Gwin'), LX.fx, H / 2 - fh / 2 + (1 - ex(prog(t, 32.75, 33.6))) * H * .45, LX.fw, fh);
+      $('Gphone').style.display = 'none';
+      camera($('Gcam1'), LX.fw, mixv({ x: 290, y: 300, w: 1120 }, { x: 330, y: 420, w: 1000 }, eio(prog(t, 33.0, 34.6))), SRCW);
+      const z2 = eio(prog(t, 34.6, 36.3)), z3 = eio(prog(t, 36.6, 38.6));
+      camera($('Gcam2'), LX.fw, mixv({ x: 290, y: 300, w: 1120 }, { x: 420, y: 330, w: 840 }, z2), SRCW);
+      camera($('Gcam3'), LX.fw, mixv({ x: 440, y: 330, w: 820 }, { x: 490, y: 340, w: 720 }, z3), SRCW);
+      $('Gcam2').style.opacity = s2; $('Gcam2').style.transform += ` translateY(${(1 - s2) * 120}px)`;
+      set($('Gcam3'), { opacity: s3, clipPath: `inset(0 0 0 ${(1 - s3) * 100}%)` });
+    } else {
+      set($('Gtxt'), { left: px(W * .08), top: px(H * .07), width: px(W * .84), fontSize: px(FS.phrase * U), opacity: ex(prog(t, 32.7, 33.4)) });
+      $('Gwin').style.display = 'none'; $('Gphone').style.display = 'block';
+      const { sw } = phoneAt($('Gphone'), $('Gpf'), H * .27 + (1 - ex(prog(t, 32.75, 33.6))) * H * .6);
+      camera($('Gpc1'), sw, { x: 0, y: 0, w: 390 }, PHW); camera($('Gpc2'), sw, { x: 0, y: 0, w: 390 }, PHW); camera($('Gpc3'), sw, { x: 0, y: 0, w: 390 }, PHW);
+      $('Gpc2').style.opacity = s2; set($('Gpc3'), { opacity: s3, clipPath: `inset(0 0 0 ${(1 - s3) * 100}%)` });
+    }
+    reveal($('Gh'), t, 32.8, .09, .6);
+    fade('G', t, 32.6, 38.85, .2, .25);
+  }
+  // H — payoff
+  if (show('H', t, 39.1, 47.95)) {
+    const img = $('Himg');
+    if (P) photo(img, t, 39.1, 47.95, 1.02, 1.1, 0, -2); else photo(img, t, 39.1, 47.95, 1.03, 1.12, 0, -2);
+    $('H').style.opacity = prog(t, 39.15, 39.7);
+    $('Hwarm').style.opacity = eo(prog(t, 46.9, 47.9));
+    $('Hvig').style.opacity = 1 - .5 * eo(prog(t, 46.9, 47.9));
+    const subY = P ? H * .78 : H * .8;
+    for (const id of ['Hsub1', 'Hsub2', 'Hsub3']) set($(id), { top: px(subY), fontSize: px(FS.sub * U), padding: `0 ${W * .08}px` });
+    subtitle($('Hsub1'), t, 39.45, 2.6, 42.45); $('Hsub1').style.opacity = t < 39.4 ? 0 : $('Hsub1').style.opacity;
+    subtitle($('Hsub2'), t, 42.65, 4.2, 47.1); $('Hsub2').style.opacity = t < 42.6 ? 0 : $('Hsub2').style.opacity;
+    subtitle($('Hsub3'), t, 47.3, .3, 47.85); $('Hsub3').style.opacity = t < 47.25 ? 0 : $('Hsub3').style.opacity;
+  }
+  // I — the question
+  if (show('I', t, 47.9, 50.85)) {
+    set($('Itxt'), { top: px(H * .5 - FS.big * U * 1.15), fontSize: px(FS.big * U), padding: `0 ${W * .06}px` });
+    [...$('Itxt').children].forEach((line, i) => reveal(line, t, 48.1 + i * 1.05, .2, .6)); fade('I', t, 47.9, 50.85, .05, .3);
+  }
+  // J — end card
+  if (show('J', t, 50.8, 99)) {
+    const mh = (P ? 10 : 11) * U;
+    set($('Jmark'), { width: px(mh * .749), height: px(mh) });
+    const m = prog(t, 50.85, 51.35); set($('Jmark'), { opacity: clamp(m * 3), transform: `scale(${m <= 0 ? .6 : .6 + .4 * back(m)})` });
+    set($('Jword'), { fontSize: px((P ? 6.6 : 7.0) * U), marginTop: px(2.4 * U) }); reveal($('Jword'), t, 51.0, .028, .55);
+    set($('Jline'), { fontSize: px((P ? 4.6 : 4.6) * U), marginTop: px(2.6 * U) }); reveal($('Jline'), t, 52.6, .14, .6);
+    [['Jurl', 53.3], ['Jprice', 53.8]].forEach(([id, at]) => { const p = ex(prog(t, at, at + .6)); set($(id), { opacity: p, transform: `translateY(${(1 - p) * 2.5 * U}px)` }); });
+    set($('Jurl'), { marginTop: px(3.6 * U) }); set($('Jprice'), { fontSize: px((P ? 1.6 : 1.8) * U), marginTop: px(3 * U) });
+    const bh = $('Jbox').offsetHeight; $('Jbox').style.top = px(H / 2 - bh / 2);
+    $('J').style.opacity = prog(t, 50.8, 51.0);
+  }
+};
+window.addEventListener('load', () => window.render(0));
+</script></body></html>

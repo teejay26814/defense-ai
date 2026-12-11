@@ -59,7 +59,7 @@ export function QuizRunner({
     const pct = Math.round((right / answers.length) * 100);
 
     return (
-      <div className="animate-scale-in bloom rounded-surface border border-navy-100/70 bg-surface p-8 text-center shadow-lifted">
+      <div className="animate-scale-in rounded-surface border border-navy-100/70 bg-surface p-8 text-center shadow-lifted">
         <p className="font-sans text-5xl font-semibold leading-none tracking-tight text-ink">
           {right}
           <span className="text-2xl font-medium text-ink-muted">/{answers.length}</span>

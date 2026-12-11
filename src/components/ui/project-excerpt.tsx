@@ -25,7 +25,7 @@ export function ProjectExcerpt({
     <div
       className={`rounded-surface bg-navy-050/70 px-4 py-3.5 shadow-hairline ${className}`}
     >
-      <p className="label-eyebrow flex items-center gap-1.5">
+      <p className="label-meta flex items-center gap-1.5">
         <IconBook className="size-3.5 text-navy-500" />
         {label}
       </p>

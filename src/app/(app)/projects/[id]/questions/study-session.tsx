@@ -128,13 +128,13 @@ export function StudySession({
     const solid = rated.filter((r) => r === 3).length;
 
     return (
-      <div className="animate-scale-in bloom rounded-feature border border-navy-100/70 bg-surface p-8 text-center shadow-lifted">
+      <div className="animate-scale-in rounded-feature border border-navy-100/70 bg-surface p-8 text-center shadow-lifted">
         <p className="font-sans text-4xl font-semibold leading-none text-ink">{rated.length}</p>
         <p className="mt-2 font-display text-xl text-ink">
           {rated.length === 1 ? "card reviewed" : "cards reviewed"}
         </p>
         <p className="mx-auto mt-2 max-w-prose text-sm text-ink-muted">
-          {solid} solid · {shaky} shaky
+          {solid} solid, {shaky} shaky
           {shaky > 0 && ". The shaky ones are worth another pass before you stop."}
         </p>
 
@@ -212,7 +212,7 @@ export function StudySession({
                   Say your answer out loud first. That is what the room will ask of you.
                 </p>
                 <p className="mt-4 text-xs font-medium text-navy-500">
-                  Tap the card to reveal · or press{" "}
+                  Tap the card to reveal, or press{" "}
                   <kbd className="rounded bg-navy-050 px-1.5 py-0.5 font-sans text-ink-muted">space</kbd>{" "}
                   or{" "}
                   <kbd className="rounded bg-navy-050 px-1.5 py-0.5 font-sans text-ink-muted">→</kbd>
@@ -222,7 +222,7 @@ export function StudySession({
           }
           back={
             <>
-              <p className="label-eyebrow text-navy-500">From your project</p>
+              <p className="label-meta text-navy-500">From your project</p>
               <p className="mt-3 whitespace-pre-line leading-relaxed text-ink">
                 {current.model_answer}
               </p>

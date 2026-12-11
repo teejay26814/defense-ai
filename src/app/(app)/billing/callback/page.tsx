@@ -29,11 +29,8 @@ export default async function BillingCallbackPage() {
       <div className="animate-scale-in rounded-feature border border-navy-100/70 bg-surface p-8 text-center shadow-lifted">
         {paid ? (
           <>
-            <p className="label-eyebrow text-navy-500">
-              Payment received
-            </p>
-            <h1 className="mt-3 font-display text-3xl text-ink">
-              You are on {PLANS[plan].label}
+            <h1 className="font-display text-3xl text-ink">
+              Payment received. You are on {PLANS[plan].label}.
             </h1>
             <p className="mx-auto mt-2 max-w-prose text-sm leading-relaxed text-ink-muted">
               {PLANS[plan].days} more days of access have been added, with a fresh set of allowances.

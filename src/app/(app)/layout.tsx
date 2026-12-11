@@ -162,7 +162,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       <div className="min-w-0 flex-1">
         <div className="hidden items-center justify-between border-b border-navy-100/70 px-8 py-4 lg:flex">
           <div>
-            <p className="label-eyebrow">Workspace</p>
+            <p className="label-meta">Workspace</p>
             <p className="mt-0.5 font-display text-lg text-ink">
               {greeting}
             </p>

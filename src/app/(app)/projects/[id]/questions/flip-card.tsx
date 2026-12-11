@@ -72,7 +72,7 @@ export function FlipCard({
           ref={backRef}
           tabIndex={revealed ? -1 : undefined}
           aria-hidden={!revealed}
-          className={`absolute inset-0 flex flex-col overflow-y-auto rounded-feature outline-none border border-navy-100/70
+          className={`absolute inset-0 flex flex-col overflow-y-auto rounded-feature border border-navy-100/70 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
             bg-surface p-6 shadow-lifted [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8
             motion-reduce:transform-none motion-reduce:transition-opacity motion-reduce:duration-200
             ${revealed ? "" : "pointer-events-none motion-reduce:opacity-0"}`}

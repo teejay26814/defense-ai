@@ -67,7 +67,7 @@ export function MobileDrawer({
         </button>
 
         <div className="min-w-0 flex-1">
-          <p className="label-eyebrow">Workspace</p>
+          <p className="label-meta">Workspace</p>
           <p className="truncate font-display text-lg leading-snug text-ink">{greeting}</p>
         </div>
 

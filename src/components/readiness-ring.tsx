@@ -94,7 +94,7 @@ export function ReadinessRing({
           className="absolute inset-0 flex flex-col items-center justify-center"
         >
           <span className="figures-display font-sans text-4xl font-semibold text-ink">{pct}%</span>
-          <span className="label-eyebrow mt-1">{label}</span>
+          <span className="label-meta mt-1">{label}</span>
         </div>
       )}
     </div>

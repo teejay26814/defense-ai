@@ -14,7 +14,6 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <AuthTabs active="signin" />
 
       <header className="mb-6 sm:mb-8">
-        <p className="label-eyebrow text-navy-500">Welcome back</p>
         {/*
           text-[1.75rem] on mobile, not text-4xl throughout - at this weight, a flat text-4xl
           (50px) pushed the form below the fold on a phone screen. Desktop keeps the full

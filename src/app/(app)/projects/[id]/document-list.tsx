@@ -56,9 +56,9 @@ export function DocumentList({
               </div>
 
               <p className="mt-1 text-xs text-ink-muted">
-                {d.file_name} · {formatBytes(d.size_bytes)}
-                {d.word_count !== null && ` · ${d.word_count.toLocaleString()} words`}
-                {d.page_count !== null && ` · ${d.page_count} pages`}
+                {d.file_name}, {formatBytes(d.size_bytes)}
+                {d.word_count !== null && `, ${d.word_count.toLocaleString()} words`}
+                {d.page_count !== null && `, ${d.page_count} pages`}
               </p>
 
               {d.status === "failed" && d.error_message && (

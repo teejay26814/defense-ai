@@ -36,7 +36,6 @@ export default async function EditProjectPage({
       </nav>
 
       <header className="mb-8">
-        <p className="label-eyebrow">Project details</p>
         <h1 className="mt-2 font-display text-4xl text-ink">Edit details</h1>
       </header>
 
