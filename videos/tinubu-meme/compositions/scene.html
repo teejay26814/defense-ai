@@ -1,0 +1,409 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #9fd0f5; }
+    #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #world { position: absolute; left: 0; top: 0; overflow: visible; }
+    #flash { position: absolute; inset: 0; background: #e03131; opacity: 0; pointer-events: none; }
+    .big { position: absolute; left: 120px; right: 192px; top: 300px; height: 260px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; }
+    .big span { display: inline-block; font-family: "Archivo Black", sans-serif; color: #ffffff; line-height: 1;
+      -webkit-text-stroke: 18px #10131f; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16, 19, 31, 0.5); }
+    .big.low { top: 1000px; height: 200px; }
+    #hook span { font-size: 64px; -webkit-text-stroke: 14px #10131f; }
+    #say-ehn span { font-size: 120px; color: #ffd166; }
+    #say-1 span { font-size: 108px; }
+    #say-2 span { font-size: 104px; color: #ffd166; }
+    #say-3 span { font-size: 88px; color: #ff6b6b; }
+    #say-hum span { font-size: 60px; -webkit-text-stroke: 12px #10131f; }
+    #endcard { position: absolute; inset: 0; }
+    #end-bg { position: absolute; inset: 0; background: #2b9348; opacity: 0; }
+    #end-text { position: absolute; left: 130px; right: 200px; top: 600px; height: 560px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    #end-line { font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1.0; color: #ffffff; -webkit-text-stroke: 16px #10131f; paint-order: stroke fill; }
+    #end-line em { font-style: normal; color: #ffd166; }
+  </style>
+  <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
+    <div id="cam">
+<svg id="world" data-layout-ignore width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <rect x="-900" y="-600" width="2900" height="1400" fill="#9fd0f5" />
+  <g fill="#cbb594" stroke="#1d1d2b" stroke-width="5">
+    <rect x="-300" y="380" width="260" height="300" /><rect x="-20" y="330" width="220" height="350" />
+    <rect x="760" y="360" width="240" height="320" /><rect x="1010" y="300" width="300" height="380" />
+  </g>
+  <g fill="#7fa6c9">
+    <rect x="0" y="380" width="40" height="50" /><rect x="90" y="380" width="40" height="50" /><rect x="0" y="470" width="40" height="50" /><rect x="90" y="470" width="40" height="50" />
+    <rect x="800" y="410" width="40" height="50" /><rect x="900" y="410" width="40" height="50" /><rect x="800" y="500" width="40" height="50" /><rect x="900" y="500" width="40" height="50" />
+  </g>
+  <rect x="-900" y="700" width="2900" height="600" fill="#c8a77d" />
+  <path d="M-180 640 Q-60 520 60 640 Z" fill="#e03131" stroke="#1d1d2b" stroke-width="5" /><path d="M-60 640 L-60 760" stroke="#1d1d2b" stroke-width="6" /><path d="M30 640 Q150 520 270 640 Z" fill="#ffd166" stroke="#1d1d2b" stroke-width="5" /><path d="M150 640 L150 760" stroke="#1d1d2b" stroke-width="6" /><path d="M240 640 Q360 520 480 640 Z" fill="#2b9348" stroke="#1d1d2b" stroke-width="5" /><path d="M360 640 L360 760" stroke="#1d1d2b" stroke-width="6" /><path d="M480 640 Q600 520 720 640 Z" fill="#2557d6" stroke="#1d1d2b" stroke-width="5" /><path d="M600 640 L600 760" stroke="#1d1d2b" stroke-width="6" /><path d="M700 640 Q820 520 940 640 Z" fill="#e8590c" stroke="#1d1d2b" stroke-width="5" /><path d="M820 640 L820 760" stroke="#1d1d2b" stroke-width="6" /><path d="M920 640 Q1040 520 1160 640 Z" fill="#ffd166" stroke="#1d1d2b" stroke-width="5" /><path d="M1040 640 L1040 760" stroke="#1d1d2b" stroke-width="6" /><path d="M1120 640 Q1240 520 1360 640 Z" fill="#e03131" stroke="#1d1d2b" stroke-width="5" /><path d="M1240 640 L1240 760" stroke="#1d1d2b" stroke-width="6" />
+  <g id="crowd" fill="#4a3426" opacity="0.35">
+    <circle cx="80" cy="760" r="26" /><rect x="54" y="784" width="52" height="90" rx="22" />
+    <circle cx="980" cy="770" r="24" /><rect x="956" y="792" width="48" height="84" rx="20" />
+  </g>
+  <!-- shelf behind Tolu -->
+  <rect x="-200" y="1080" width="1500" height="30" fill="#7a4a2a" stroke="#1d1d2b" stroke-width="5" />
+  <path d="M20.0 980 L280.0 980 L250.0 1090 L50.0 1090 Z" fill="#c98b4a" stroke="#1d1d2b" stroke-width="5" /><path d="M32.0 1016 L268.0 1016 M42.0 1052 L258.0 1052" stroke="#a86f36" stroke-width="5" /><circle cx="90" cy="990" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M82 966 L90 972 L98 966" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="130" cy="984" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M122 960 L130 966 L138 960" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="170" cy="986" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M162 962 L170 968 L178 962" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="210" cy="992" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M202 968 L210 974 L218 968" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="110" cy="952" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M102 928 L110 934 L118 928" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="150" cy="948" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M142 924 L150 930 L158 924" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="190" cy="954" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M182 930 L190 936 L198 930" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" />
+  <path d="M800.0 980 L1060.0 980 L1030.0 1090 L830.0 1090 Z" fill="#c98b4a" stroke="#1d1d2b" stroke-width="5" /><path d="M812.0 1016 L1048.0 1016 M822.0 1052 L1038.0 1052" stroke="#a86f36" stroke-width="5" /><ellipse cx="880" cy="990" rx="17" ry="24" fill="#e8590c" stroke="#1d1d2b" stroke-width="4" transform="rotate(-25 880 990)" /><ellipse cx="916" cy="980" rx="17" ry="24" fill="#e03131" stroke="#1d1d2b" stroke-width="4" transform="rotate(-2 916 980)" /><ellipse cx="952" cy="988" rx="17" ry="24" fill="#ffd166" stroke="#1d1d2b" stroke-width="4" transform="rotate(21 952 988)" /><ellipse cx="986" cy="994" rx="17" ry="24" fill="#e03131" stroke="#1d1d2b" stroke-width="4" transform="rotate(-6 986 994)" /><ellipse cx="900" cy="956" rx="17" ry="24" fill="#e03131" stroke="#1d1d2b" stroke-width="4" transform="rotate(17 900 956)" /><ellipse cx="940" cy="950" rx="17" ry="24" fill="#e8590c" stroke="#1d1d2b" stroke-width="4" transform="rotate(-10 940 950)" /><ellipse cx="974" cy="960" rx="17" ry="24" fill="#e03131" stroke="#1d1d2b" stroke-width="4" transform="rotate(13 974 960)" />
+  <!-- poles -->
+  <rect x="20" y="180" width="34" height="1200" fill="#7a4a2a" stroke="#1d1d2b" stroke-width="5" />
+  <rect x="1026" y="180" width="34" height="1200" fill="#7a4a2a" stroke="#1d1d2b" stroke-width="5" />
+  <!-- canopy -->
+  <g><rect x="-600" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="-555" cy="240" r="45" fill="#2557d6" /><rect x="-510" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="-465" cy="240" r="45" fill="#f5f7fb" /><rect x="-420" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="-375" cy="240" r="45" fill="#2557d6" /><rect x="-330" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="-285" cy="240" r="45" fill="#f5f7fb" /><rect x="-240" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="-195" cy="240" r="45" fill="#2557d6" /><rect x="-150" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="-105" cy="240" r="45" fill="#f5f7fb" /><rect x="-60" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="-15" cy="240" r="45" fill="#2557d6" /><rect x="30" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="75" cy="240" r="45" fill="#f5f7fb" /><rect x="120" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="165" cy="240" r="45" fill="#2557d6" /><rect x="210" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="255" cy="240" r="45" fill="#f5f7fb" /><rect x="300" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="345" cy="240" r="45" fill="#2557d6" /><rect x="390" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="435" cy="240" r="45" fill="#f5f7fb" /><rect x="480" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="525" cy="240" r="45" fill="#2557d6" /><rect x="570" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="615" cy="240" r="45" fill="#f5f7fb" /><rect x="660" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="705" cy="240" r="45" fill="#2557d6" /><rect x="750" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="795" cy="240" r="45" fill="#f5f7fb" /><rect x="840" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="885" cy="240" r="45" fill="#2557d6" /><rect x="930" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="975" cy="240" r="45" fill="#f5f7fb" /><rect x="1020" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="1065" cy="240" r="45" fill="#2557d6" /><rect x="1110" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="1155" cy="240" r="45" fill="#f5f7fb" /><rect x="1200" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="1245" cy="240" r="45" fill="#2557d6" /><rect x="1290" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="1335" cy="240" r="45" fill="#f5f7fb" /><rect x="1380" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="1425" cy="240" r="45" fill="#2557d6" /><rect x="1470" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="1515" cy="240" r="45" fill="#f5f7fb" /><rect x="1560" y="-500" width="90" height="740" fill="#2557d6" /><circle cx="1605" cy="240" r="45" fill="#2557d6" /><rect x="1650" y="-500" width="90" height="740" fill="#f5f7fb" /><circle cx="1695" cy="240" r="45" fill="#f5f7fb" /></g>
+  <rect x="-900" y="-600" width="2900" height="40" fill="#1d1d2b" opacity="0.08" />
+
+  <!-- Tolu -->
+  <g id="tolu-place" transform="translate(470 820) scale(1.6)"></g>
+
+  <!-- counter -->
+  <rect x="-300" y="1236" width="1700" height="56" rx="6" fill="#a56d43" stroke="#1d1d2b" stroke-width="6" />
+  <rect x="-300" y="1290" width="1700" height="1100" fill="#8a5a36" stroke="#1d1d2b" stroke-width="6" />
+  <path d="M-300 1420 L1400 1420 M-300 1560 L1400 1560 M-300 1700 L1400 1700" stroke="#764a2b" stroke-width="6" />
+  <path d="M20.0 1140 L320.0 1140 L290.0 1250 L50.0 1250 Z" fill="#c98b4a" stroke="#1d1d2b" stroke-width="5" /><path d="M32.0 1176 L308.0 1176 M42.0 1212 L298.0 1212" stroke="#a86f36" stroke-width="5" /><circle cx="110" cy="1150" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M102 1126 L110 1132 L118 1126" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="150" cy="1144" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M142 1120 L150 1126 L158 1120" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="190" cy="1146" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M182 1122 L190 1128 L198 1122" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="230" cy="1152" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M222 1128 L230 1134 L238 1128" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="130" cy="1112" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M122 1088 L130 1094 L138 1088" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="170" cy="1108" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M162 1084 L170 1090 L178 1084" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="210" cy="1114" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M202 1090 L210 1096 L218 1090" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="152" cy="1076" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M144 1052 L152 1058 L160 1052" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" /><circle cx="192" cy="1080" r="26" fill="#e03131" stroke="#1d1d2b" stroke-width="4" /><path d="M184 1056 L192 1062 L200 1056" stroke="#2b9348" stroke-width="5" fill="none" stroke-linecap="round" />
+
+  <!-- the rice sack and its price tag -->
+  <g id="sack">
+    <path d="M640 1250 Q610 1080 650 960 Q700 930 760 948 Q800 930 850 948 Q910 930 960 960 Q1000 1080 980 1250 Z"
+      fill="#f2efe6" stroke="#1d1d2b" stroke-width="6" stroke-linejoin="round" />
+    <path d="M700 940 Q780 900 860 920 L850 950 Q780 930 712 960 Z" fill="#e2dccb" stroke="#1d1d2b" stroke-width="5" />
+    <path d="M650 1000 L975 1000 M645 1060 L982 1060 M642 1130 L985 1130 M642 1200 L984 1200" stroke="#ddd6c4" stroke-width="4" />
+    <rect x="672" y="984" width="280" height="64" rx="8" fill="#e03131" stroke="#1d1d2b" stroke-width="4" />
+    <text x="812" y="1028" text-anchor="middle" font-family="Archivo Black" font-size="32" fill="#ffffff">RICE 50KG</text>
+    <g id="tag" transform="rotate(-5 812 1150)">
+      <rect x="682" y="1086" width="260" height="128" rx="10" fill="#ffffff" stroke="#1d1d2b" stroke-width="5" />
+      <circle cx="702" cy="1108" r="7" fill="#1d1d2b" />
+      <text id="price" x="812" y="1176" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#10131f">N25,000</text>
+      <path id="price-strike" d="M700 1150 L924 1150" stroke="#e03131" stroke-width="10" stroke-linecap="round" opacity="0" />
+    </g>
+  </g>
+</svg></div>
+    <div id="flash"></div>
+
+    <div id="hook" class="clip big" data-start="0" data-duration="1.75"><span>POV: you went to buy rice</span></div>
+    <div id="say-hum" class="clip big low" data-start="0.6" data-duration="1.3"><span>mm-hmm-mm</span></div>
+    <div id="say-ehn" class="clip big" data-start="2.61" data-duration="0.74"><span>EHN?!</span></div>
+    <div id="say-1" class="clip big" data-start="3.35" data-duration="2.2"><span>TINUBU!</span></div>
+    <div id="say-2" class="clip big" data-start="5.55" data-duration="1.73"><span>TINUBUUU!!</span></div>
+    <div id="say-3" class="clip big" data-start="7.28" data-duration="3.82" data-layout-allow-overflow><span>TINUBUUUUU!!!</span></div>
+
+    <div id="endcard" class="clip" data-start="12.5" data-duration="2.5">
+      <div id="end-bg"></div>
+      <div id="end-text"><div id="end-line">GET YOUR <em>PVC!!!</em></div></div>
+    </div>
+  </div>
+  <script>
+    // Tolu — presenter character for Defense Coach videos.
+// A 2D rig drawn as SVG: call toluSVG(options) to get the markup.
+// Head is centred on (0,0); the shirt runs down to y≈420. Draw it inside a <g transform> to place it.
+//
+// options:
+//   mouth: "smile" | "talk" | "o" | "smirk" | "flat"   (talk = open grin, scale it for lip-sync)
+//   brows: "up" | "neutral" | "raised" | "worried" | "skeptic"
+//   eyes:  "open" | "happy" | "wide" | "side"
+//   arm:   "rest" | "point" | "palm"
+//   id:    prefix for element ids, so several Tolus can share a page
+(function (root) {
+  const INK = "#1d1d2b";
+  const SKIN = "#6a3e24";
+  const SKIN_DARK = "#56311b";
+  const SKIN_LIGHT = "#8c5634";
+  const HAIR = "#1f1c24";
+  const HAIR_DOT = "#38333f";
+  const SHIRT = "#f5f7fb";
+  const SHIRT_SHADE = "#dde3ee";
+
+  function hair() {
+    // scalloped short hair cap with a clean, straight hairline
+    let bumps = "";
+    for (let i = 0; i <= 16; i++) {
+      const a = Math.PI * (1.05 + (i / 16) * 0.9);
+      const x = Math.cos(a) * 96;
+      const y = -22 + Math.sin(a) * 104;
+      bumps += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${HAIR}" />`;
+    }
+    let dots = "";
+    let s = 11;
+    const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 46; i++) {
+      const x = -80 + r() * 160;
+      const y = -120 + r() * 58;
+      if (Math.abs(x) / 90 + Math.abs(y + 90) / 40 > 1.2) continue;
+      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2 + r() * 2).toFixed(1)}" fill="${HAIR_DOT}" />`;
+    }
+    return `
+      <g class="hair">
+        ${bumps}
+        <path d="M-96 -24 C-99 -88 -60 -122 0 -124 C60 -122 99 -88 96 -24 L89 -28 C87 -46 79 -55 64 -58 L-64 -58 C-79 -55 -87 -46 -89 -28 Z"
+          fill="${HAIR}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" />
+        ${dots}
+      </g>`;
+  }
+
+  function brows(kind) {
+    const k = {
+      neutral: ["M-64 -36 Q-42 -48 -16 -40", "M16 -40 Q42 -48 64 -36"],
+      up: ["M-64 -42 Q-42 -56 -16 -48", "M16 -48 Q42 -56 64 -42"],
+      raised: ["M-64 -36 Q-42 -48 -16 -40", "M16 -50 Q42 -64 64 -48"],
+      worried: ["M-64 -34 Q-40 -38 -18 -50", "M18 -50 Q40 -38 64 -34"],
+      skeptic: ["M-64 -30 Q-42 -36 -16 -32", "M16 -48 Q42 -60 64 -44"],
+    }[kind || "neutral"];
+    return k.map((d) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round" />`).join("");
+  }
+
+  function eyes(kind, id) {
+    const side = kind === "side" ? 6 : 0;
+    if (kind === "squeeze") {
+      // eyes screwed shut: > <
+      return `<g id="${id}-eyes">
+        <path d="M-60 -24 L-24 -12 L-60 0" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M60 -24 L24 -12 L60 0" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>`;
+    }
+    if (kind === "happy") {
+      // smiling, squeezed eyes
+      return `<g id="${id}-eyes">
+        <path d="M-60 -10 Q-38 -26 -16 -10" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />
+        <path d="M16 -10 Q38 -26 60 -10" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />
+      </g>`;
+    }
+    const ry = kind === "wide" ? 17 : 12;
+    const pr = kind === "wide" ? 6 : 8.5;
+    const eye = (cx) => `
+      <ellipse cx="${cx}" cy="-12" rx="22" ry="${ry}" fill="#ffffff" stroke="${INK}" stroke-width="4" />
+      <circle cx="${cx + side}" cy="-11" r="${pr + 2}" fill="#3a2214" />
+      <circle cx="${cx + side}" cy="-11" r="${pr - 3}" fill="${INK}" />
+      <circle cx="${cx + side + 3}" cy="-15" r="2.6" fill="#ffffff" />
+      <path d="M${cx - 23} ${-12 - ry * 0.35} Q${cx} ${-12 - ry * 1.45} ${cx + 23} ${-12 - ry * 0.35}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" />`;
+    return `<g id="${id}-eyes">${eye(-38)}${eye(38)}</g>`;
+  }
+
+  function mouth(kind, id) {
+    const m = {
+      smile: `<path d="M-46 60 Q0 112 46 60 Q0 72 -46 60 Z" fill="#3a1418" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+              <path d="M-39 63 Q0 76 39 63 L34 73 Q0 86 -34 73 Z" fill="#ffffff" />
+              <path d="M-10 66 L-10 78 M10 66 L10 78" stroke="#d9dde6" stroke-width="2" />`,
+      talk: `<path d="M-34 62 Q0 70 34 62 Q30 100 0 104 Q-30 100 -34 62 Z" fill="#3a1418" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+             <path d="M-29 65 Q0 72 29 65 L27 73 Q0 80 -27 73 Z" fill="#ffffff" />
+             <ellipse cx="0" cy="94" rx="14" ry="6" fill="#b5544f" />`,
+      o: `<ellipse cx="0" cy="78" rx="15" ry="19" fill="#3a1418" stroke="${INK}" stroke-width="5" />`,
+      smirk: `<path d="M-26 72 Q6 84 34 62" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />`,
+      flat: `<path d="M-24 74 L24 74" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />`,
+      scream: `<path d="M-40 72 Q-30 46 0 44 Q30 46 40 72 Q36 100 0 102 Q-36 100 -40 72 Z" fill="#3a1418" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+               <path d="M-26 54 Q0 44 26 54 L24 60 Q0 52 -24 60 Z" fill="#ffffff" />
+               <ellipse cx="0" cy="92" rx="18" ry="7" fill="#b5544f" />
+               <path d="M-40 72 L-48 82 M40 72 L48 82" stroke="${INK}" stroke-width="5" stroke-linecap="round" />`,
+    }[kind || "smile"];
+    return `<g id="${id}-mouth">${m}</g>`;
+  }
+
+  function arm(kind) {
+    // right arm (viewer's left) does the gestures; the other rests out of frame
+    const sleeve = (d) => `
+      <path d="${d}" fill="none" stroke="${INK}" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="${d}" fill="none" stroke="${SHIRT}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />`;
+    const hand = (x, y, rot, pose) => {
+      const fingers =
+        pose === "point"
+          ? `<path d="M-8 -10 L-8 -70" stroke="${INK}" stroke-width="22" stroke-linecap="round" />
+             <path d="M-8 -10 L-8 -70" stroke="${SKIN}" stroke-width="11" stroke-linecap="round" />
+             <path d="M6 -14 Q22 -18 22 -2 M10 2 Q26 0 24 16" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" />`
+          : `<g stroke-linecap="round">
+               ${[-18, -6, 6, 18].map((fx) => `<path d="M${fx} -6 L${fx * 1.25} -46" stroke="${INK}" stroke-width="18" /><path d="M${fx} -6 L${fx * 1.25} -46" stroke="${SKIN}" stroke-width="9" />`).join("")}
+             </g>`;
+      return `<g transform="translate(${x} ${y}) rotate(${rot})">
+        ${fingers}
+        <ellipse cx="0" cy="8" rx="27" ry="30" fill="${SKIN}" stroke="${INK}" stroke-width="5" />
+        <path d="M-24 8 Q-40 -6 -34 -24" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" />
+        <path d="M-24 8 Q-40 -6 -34 -24" fill="none" stroke="${SKIN}" stroke-width="7" stroke-linecap="round" />
+      </g>`;
+    };
+    if (kind === "point") return `<g class="arm">${sleeve("M-120 250 Q-190 230 -196 120")}${hand(-196, 92, -14, "point")}</g>`;
+    if (kind === "palm") return `<g class="arm">${sleeve("M-120 250 Q-200 250 -210 150")}${hand(-210, 124, -22, "palm")}</g>`;
+    return "";
+  }
+
+  function toluSVG(o = {}) {
+    const id = o.id || "tolu";
+    return `
+    <g id="${id}">
+      <!-- shirt -->
+      <g id="${id}-body">
+        <path d="M-150 420 L-146 250 Q-140 172 -60 150 L60 150 Q140 172 146 250 L150 420 Z" fill="${SHIRT}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" />
+        <path d="M-120 420 L-118 270 M120 420 L118 270" stroke="${SHIRT_SHADE}" stroke-width="10" stroke-linecap="round" />
+        <path d="M-30 150 L0 210 L30 150 Z" fill="${SKIN_DARK}" />
+        <path d="M-58 146 L-30 150 L-2 214 L-50 196 Z" fill="${SHIRT}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+        <path d="M58 146 L30 150 L2 214 L50 196 Z" fill="${SHIRT}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="0" cy="246" r="5" fill="${SHIRT_SHADE}" stroke="${INK}" stroke-width="3" />
+        <circle cx="0" cy="306" r="5" fill="${SHIRT_SHADE}" stroke="${INK}" stroke-width="3" />
+      </g>
+      ${arm(o.arm)}
+      <!-- neck -->
+      <path d="M-28 96 L-30 154 Q0 172 30 154 L28 96 Z" fill="${SKIN}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" />
+      <path d="M-28 118 Q0 132 28 118" fill="none" stroke="${SKIN_DARK}" stroke-width="8" />
+      <g id="${id}-head">
+        <!-- ears + studs -->
+        <ellipse cx="-95" cy="2" rx="15" ry="22" fill="${SKIN}" stroke="${INK}" stroke-width="5" />
+        <ellipse cx="95" cy="2" rx="15" ry="22" fill="${SKIN}" stroke="${INK}" stroke-width="5" />
+        <circle cx="-97" cy="22" r="5" fill="#e9f3ff" stroke="${INK}" stroke-width="2.5" />
+        <circle cx="97" cy="22" r="5" fill="#e9f3ff" stroke="${INK}" stroke-width="2.5" />
+        <!-- face: long oval, narrower chin -->
+        <path d="M0 -116 C62 -116 94 -72 94 -12 C94 52 60 110 0 116 C-60 110 -94 52 -94 -12 C-94 -72 -62 -116 0 -116 Z"
+          fill="${SKIN}" stroke="${INK}" stroke-width="6" />
+        <ellipse cx="0" cy="-74" rx="44" ry="14" fill="${SKIN_LIGHT}" opacity="0.55" />
+        <ellipse cx="-62" cy="26" rx="16" ry="10" fill="${SKIN_DARK}" opacity="0.35" />
+        <ellipse cx="62" cy="26" rx="16" ry="10" fill="${SKIN_DARK}" opacity="0.35" />
+        ${hair()}
+        ${brows(o.brows)}
+        ${eyes(o.eyes, id)}
+        <!-- broad nose -->
+        <path d="M-7 -4 Q-9 16 -14 22 Q-28 26 -27 38 Q-24 49 -10 46 Q0 51 10 46 Q24 49 27 38 Q28 26 14 22 Q9 16 7 -4"
+          fill="${SKIN}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+        <ellipse cx="0" cy="30" rx="8" ry="6" fill="${SKIN_LIGHT}" opacity="0.8" />
+        <!-- thin mustache -->
+        <path d="M-32 58 Q-16 50 0 54 Q16 50 32 58" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" opacity="0.9" />
+        ${mouth(o.mouth, id)}
+        <!-- short goatee -->
+        <path d="M-15 103 Q0 99 15 103 Q11 114 0 117 Q-11 114 -15 103 Z" fill="${HAIR}" opacity="0.92" />
+        <path d="M-6 92 L6 92" stroke="${HAIR}" stroke-width="5" stroke-linecap="round" />
+      </g>
+    </g>`;
+  }
+
+
+  // Full rig: every brow, eye, mouth and arm variant drawn once, all hidden but the defaults.
+  // Switch them by opacity on a timeline: #<id>-brows-<k>, #<id>-eyes-<k>, #<id>-mouth-<k>, #<id>-arm-<k>.
+  function toluRig(id = "tolu") {
+    const one = toluSVG({ id: id + "-x", mouth: "talk", brows: "neutral", eyes: "open", arm: "rest" });
+    const pick = (re) => (one.match(re) || [""])[0];
+    const body = pick(/<g id="[^"]*-body">[\s\S]*?<\/g>/);
+    const neck = pick(/<!-- neck -->[\s\S]*?(?=<g id="[^"]*-head">)/);
+    const headOpen = pick(/<g id="[^"]*-head">[\s\S]*?(?=<g class="hair">)/);
+    const hairBlock = hair();
+    const nose = pick(/<!-- broad nose -->[\s\S]*?(?=<g id="[^"]*-mouth">)/);
+    const goatee = pick(/<!-- short goatee -->[\s\S]*?(?=<\/g>\s*<\/g>\s*$)/);
+    const vis = (k, d) => (k === d ? 1 : 0);
+    const variants = (name, keys, d, fn) =>
+      keys.map((k) => `<g id="${id}-${name}-${k}" opacity="${vis(k, d)}">${fn(k)}</g>`).join("");
+    return `
+    <g id="${id}">
+      ${body}
+      ${variants("arm", ["point", "palm"], "", (k) => arm(k))}
+      ${neck}
+      <g id="${id}-head">
+        ${headOpen.replace(/<g id="[^"]*-head">/, "")}
+        ${hairBlock}
+        ${variants("brows", ["neutral", "up", "raised", "worried", "skeptic"], "neutral", (k) => brows(k))}
+        ${variants("eyes", ["open", "happy", "wide", "side", "squeeze"], "open", (k) => eyes(k, id + "-e" + k))}
+        <g id="${id}-wet" opacity="0">
+          <path d="M-58 0 Q-38 8 -18 0" fill="none" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round" />
+          <path d="M18 0 Q38 8 58 0" fill="none" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round" />
+        </g>
+        ${nose}
+        ${variants("mouth", ["talk", "smile", "o", "scream"], "talk", (k) => mouth(k, id + "-m" + k))}
+        ${goatee}
+        <g id="${id}-tear" opacity="0">
+          <path d="M-62 -16 Q-50 4 -62 14 Q-74 4 -62 -16 Z" fill="#8fd3ff" stroke="${INK}" stroke-width="4" />
+          <circle cx="-65" cy="4" r="3" fill="#ffffff" />
+        </g>
+      </g>
+    </g>`;
+  }
+  root.toluRig = toluRig;
+
+  root.toluSVG = toluSVG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+    document.getElementById("tolu-place").innerHTML = toluRig("tolu");
+    const MOUTH = [0,0,0,0,0.32,0.61,0.51,0.48,0.47,0.58,0.58,0.44,0.37,0.2,0.31,0.59,0.46,0.46,0.47,0.56,0.45,0.24,0.14,0.14,0.48,0.57,0.53,0.48,0.58,0.6,0.44,0.31,0.08,0,0.46,0.56,0.45,0.42,0.32,0,0,0,0,0,0.35,0.0,0,0.2,0.26,0.14,0,0,0,0.13,0.12,0,0,0,0,0,0,0,0,0.12,0.7,0.55,0.51,0.52,0.38,0.17,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.06,0.64,0.77,1,0.89,0.6,0.17,0.17,0.18,0.21,0.55,0.95,0.93,0.93,0.98,0.39,0.03,0,0,0,0.13,0.75,1,0.94,0.95,1,1,1,1,0.99,0.9,1,1,0.97,0.98,0.94,0.79,0.85,0.93,0.85,0.8,0.74,0.8,0.88,0.72,0.73,0.77,0.79,0.78,0.87,1,1,0.92,0.9,0.81,0.75,0.39,0,0,0.13,0.34,0.35,0.21,0.01,0,0,0.13,0.65,0.59,0.9,0.79,0.43,0.27,0.28,0.31,0.23,0.65,1,1,1,1,1,0.07,0,0,0,0.16,0.85,0.99,1.0,1,0.96,0.94,0.91,1,0.91,0.92,0.87,1,1,1,0.95,0.91,1,1,1,0.72,0.02,0,0,0.21,0.39,0.44,0.38,0.2,0,0,0,0.1,0.66,0.76,0.94,1,1.0,0.83,0.63,0.15,0.24,0.25,0.19,0.14,0.59,0.77,0.76,0.97,0.98,1,0.97,0.51,0,0,0,0,0.09,0.37,0.96,1,1,1,1,1,1,1,1,1,1,0.98,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.96,0.89,0.87,0.84,0.86,0.98,0.98,0.85,0.65,0.97,0.92,0.77,0.72,0.76,0.78,0.71,0.67,0.69,0.74,0.63,0.59,0.58,0.6,0.56,0.53,0.49,0.45,0.47,0.38,0.27,0.26,0.23,0.15,0.12,0.11,0.09,0.05,0.04,0.02,0.02,0.02,0,0,0.01,0,0,0];
+    const tl = gsap.timeline({ paused: true });
+
+    // ---- camera: centre world point (px,py) on screen (540,sy) at scale s
+    function shot(t, px, py, s, sy = 900) { tl.set("#cam", { x: 540 - px * s, y: sy - py * s, scale: s, transformOrigin: "0 0" }, t); }
+    function push(t, d, px, py, s, sy = 900) { tl.to("#cam", { x: 540 - px * s, y: sy - py * s, scale: s, duration: d, ease: "sine.inOut" }, t); }
+    shot(0, 540, 1010, 1.0, 960);  push(0, 1.6, 540, 1010, 1.06, 960);        // the stall
+    shot(1.6, 812, 1150, 2.3);      push(1.6, 0.95, 812, 1150, 2.5);          // the price tag
+    shot(2.55, 470, 820, 1.75, 860); push(2.55, 0.8, 470, 820, 1.9, 860); // his face drops
+    shot(3.35, 470, 880, 1.35, 980); push(3.35, 2.2, 470, 880, 1.5, 980);     // scream 1
+    shot(5.55, 470, 850, 1.9, 940);  push(5.55, 1.73, 470, 850, 2.05, 940);   // scream 2
+    shot(7.28, 470, 830, 2.3, 900);  push(7.28, 3.52, 470, 830, 2.9, 900); // scream 3
+    shot(11.100000000000001, 370.8, 820, 3.6, 860);                                                   // the tear
+    push(11.100000000000001, 1.4, 370.8, 820, 3.8, 860);
+
+    // ---- deterministic shake, strongest on the last scream
+    let seed = 3;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+    function shake(a, b, amp) {
+      for (let t = a; t < b - 0.06; t += 0.05) tl.to("#world", { x: rnd() * amp, y: rnd() * amp, rotation: rnd() * amp * 0.06, duration: 0.05, ease: "none" }, t);
+      tl.to("#world", { x: 0, y: 0, rotation: 0, duration: 0.05 }, b - 0.05);
+    }
+    shake(3.35, 5.25, 14); shake(5.55, 7.1, 20); shake(7.28, 10.8, 28);
+    [4.05, 6.25, 8.15].forEach((t, i) => {
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.18 + i * 0.06, duration: 0.06, immediateRender: false }, t);
+      tl.to("#flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, t + 0.06);
+    });
+
+    // ---- the price climbs
+    const price = { v: 25000 };
+    tl.fromTo(price, { v: 25000 }, { v: 98500, duration: 0.7, ease: "power2.in",
+      onUpdate: () => (document.getElementById("price").textContent = "N" + (Math.round(price.v / 500) * 500).toLocaleString("en-US")) }, 1.75);
+    tl.fromTo("#tag", { scale: 1 }, { scale: 1.12, svgOrigin: "812 1150", duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 2.42);
+
+    // ---- base states
+    tl.set("#tolu-mouth-talk", { opacity: 0 }, 0);
+    tl.set("#tolu-mouth-smile", { opacity: 1 }, 0);
+    tl.set("#tolu-brows-neutral", { opacity: 0 }, 0);
+    tl.set("#tolu-brows-up", { opacity: 1 }, 0);
+    tl.set("#tolu-eyes-open", { opacity: 0 }, 0);
+    tl.set("#tolu-eyes-happy", { opacity: 1 }, 0);
+
+    function swap(part, from, to, t) {
+      tl.set(`#tolu-${part}-${from}`, { opacity: 0 }, t);
+      tl.set(`#tolu-${part}-${to}`, { opacity: 1 }, t);
+    }
+    // humming: happy head bob
+    for (let i = 0; i < 4; i++) tl.to("#tolu-head", { rotation: i % 2 ? -4 : 4, transformOrigin: "50% 100%", duration: 0.35, ease: "sine.inOut" }, 0.5 + i * 0.35);
+    tl.to("#tolu-head", { rotation: 0, duration: 0.2 }, 0.5 + 1.45);
+
+    // he sees the price: smile drops, eyes go wide, brows knot, eyes well up
+    swap("eyes", "happy", "wide", 2.55); swap("mouth", "smile", "o", 2.61); swap("brows", "up", "worried", 2.61);
+    tl.fromTo("#tolu-head", { y: 0 }, { y: -14, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, 2.61);
+    tl.fromTo("#tolu-wet", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 2.86);
+
+    // the screams: mouth wide, eyes screwed shut, head thrown back, arm up
+    swap("mouth", "o", "scream", 3.35); swap("eyes", "wide", "squeeze", 3.35);
+    tl.set("#tolu-arm-palm", { opacity: 1 }, 3.35);
+    tl.fromTo("#tolu-arm-palm", { rotation: 20 }, { rotation: 0, transformOrigin: "100% 100%", duration: 0.2, ease: "back.out(2)", immediateRender: false }, 3.35);
+    [[3.35, 5.25], [5.55, 7.1], [7.28, 10.8]].forEach(([a, b], i) => {
+      tl.to("#tolu-head", { rotation: -6 - i * 2, y: -10 - i * 4, transformOrigin: "50% 100%", duration: 0.18, ease: "power2.out" }, a);
+      tl.to("#tolu-head", { rotation: 0, y: 0, duration: 0.25, ease: "power2.inOut" }, b);
+    });
+    swap("eyes", "squeeze", "wide", 5.25); swap("eyes", "wide", "squeeze", 5.55);
+    swap("eyes", "squeeze", "wide", 7.1); swap("eyes", "wide", "squeeze", 7.28);
+    tl.set("#tolu-mouth-scream", { transformOrigin: "50% 0%" }, 0);
+    MOUTH.forEach((m, i) => {
+      const t = 0.5 + i / 30;
+      if (t >= 3.35 && t < 10.8) tl.set("#tolu-mouth-scream", { scaleY: 0.35 + 0.75 * m, scaleX: 0.9 + 0.15 * m }, t);
+    });
+
+    // after: drained, mouth falls to an "o", the tear peeks out... and goes back in
+    swap("mouth", "scream", "o", 10.8); swap("eyes", "squeeze", "wide", 10.8);
+    tl.set("#tolu-arm-palm", { opacity: 0 }, 10.8);
+    tl.set("#tolu-tear", { opacity: 1, y: -18, scale: 0.6, transformOrigin: "50% 0%" }, 11.0);
+    tl.to("#tolu-tear", { y: 4, scale: 1, duration: 0.45, ease: "power2.out" }, 11.0);
+    tl.to("#tolu-tear", { x: -2, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 11.5);
+    tl.to("#tolu-tear", { y: -18, scale: 0.6, duration: 0.35, ease: "power2.in" }, 12.05);
+    tl.set("#tolu-tear", { opacity: 0 }, 12.4);
+
+    // ---- words
+    function pop(sel, t, s = 0.55) { tl.fromTo(sel, { scale: s, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.16, ease: "back.out(2.6)" }, t); }
+    pop("#say-hum span", 0.6, 0.8); pop("#say-ehn span", 2.61); pop("#say-1 span", 3.35); pop("#say-2 span", 5.55); pop("#say-3 span", 7.28);
+    tl.to("#say-3 span", { scale: 1.1, duration: 2.65, ease: "power1.in" }, 8.15);
+    tl.to("#say-1 span", { scale: 1.06, duration: 1.2, ease: "power1.in" }, 4.05);
+    tl.to("#say-2 span", { scale: 1.06, duration: 0.85, ease: "power1.in" }, 6.25);
+
+    // ---- end card
+    tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 0.94, duration: 0.2 }, 12.5);
+    tl.fromTo("#end-line", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.25, ease: "back.out(2.6)" }, 12.6);
+    for (let i = 0; i < 6; i++) tl.to("#end-line", { x: i % 2 ? -8 : 8, duration: 0.05, ease: "none" }, 12.9 + i * 0.05);
+    tl.to("#end-line", { x: 0, duration: 0.05 }, 13.2);
+
+    window.__timelines["scene"] = tl;
+  </script>
+</template>

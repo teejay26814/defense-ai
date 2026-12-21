@@ -58,6 +58,13 @@
 
   function eyes(kind, id) {
     const side = kind === "side" ? 6 : 0;
+    if (kind === "squeeze") {
+      // eyes screwed shut: > <
+      return `<g id="${id}-eyes">
+        <path d="M-60 -24 L-24 -12 L-60 0" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M60 -24 L24 -12 L60 0" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>`;
+    }
     if (kind === "happy") {
       // smiling, squeezed eyes
       return `<g id="${id}-eyes">
@@ -87,6 +94,10 @@
       o: `<ellipse cx="0" cy="78" rx="15" ry="19" fill="#3a1418" stroke="${INK}" stroke-width="5" />`,
       smirk: `<path d="M-26 72 Q6 84 34 62" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />`,
       flat: `<path d="M-24 74 L24 74" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />`,
+      scream: `<path d="M-40 72 Q-30 46 0 44 Q30 46 40 72 Q36 100 0 102 Q-36 100 -40 72 Z" fill="#3a1418" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+               <path d="M-26 54 Q0 44 26 54 L24 60 Q0 52 -24 60 Z" fill="#ffffff" />
+               <ellipse cx="0" cy="92" rx="18" ry="7" fill="#b5544f" />
+               <path d="M-40 72 L-48 82 M40 72 L48 82" stroke="${INK}" stroke-width="5" stroke-linecap="round" />`,
     }[kind || "smile"];
     return `<g id="${id}-mouth">${m}</g>`;
   }
@@ -188,10 +199,18 @@
         ${headOpen.replace(/<g id="[^"]*-head">/, "")}
         ${hairBlock}
         ${variants("brows", ["neutral", "up", "raised", "worried", "skeptic"], "neutral", (k) => brows(k))}
-        ${variants("eyes", ["open", "happy", "wide", "side"], "open", (k) => eyes(k, id + "-e" + k))}
+        ${variants("eyes", ["open", "happy", "wide", "side", "squeeze"], "open", (k) => eyes(k, id + "-e" + k))}
+        <g id="${id}-wet" opacity="0">
+          <path d="M-58 0 Q-38 8 -18 0" fill="none" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round" />
+          <path d="M18 0 Q38 8 58 0" fill="none" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round" />
+        </g>
         ${nose}
-        ${variants("mouth", ["talk", "smile"], "talk", (k) => mouth(k, id + "-m" + k))}
+        ${variants("mouth", ["talk", "smile", "o", "scream"], "talk", (k) => mouth(k, id + "-m" + k))}
         ${goatee}
+        <g id="${id}-tear" opacity="0">
+          <path d="M-62 -16 Q-50 4 -62 14 Q-74 4 -62 -16 Z" fill="#8fd3ff" stroke="${INK}" stroke-width="4" />
+          <circle cx="-65" cy="4" r="3" fill="#ffffff" />
+        </g>
       </g>
     </g>`;
   }
