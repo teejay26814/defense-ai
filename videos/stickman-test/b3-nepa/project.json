@@ -1,0 +1,2885 @@
+{
+ "version": 1,
+ "style": "B3",
+ "captionProfile": "sample-v2",
+ "languageFallback": true,
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "voice": {
+  "path": "narration.wav",
+  "lead": 0,
+  "tail": 0
+ },
+ "captions": [
+  {
+   "start": 0.25,
+   "end": 0.921,
+   "text": "Tolu saved"
+  },
+  {
+   "start": 0.921,
+   "end": 1.957,
+   "text": "for three months"
+  },
+  {
+   "start": 1.957,
+   "end": 3.36,
+   "text": "to watch the big match."
+  },
+  {
+   "start": 3.59,
+   "end": 4.47,
+   "text": "Snacks ready."
+  },
+  {
+   "start": 4.71,
+   "end": 5.44,
+   "text": "Fan on."
+  },
+  {
+   "start": 5.61,
+   "end": 6.59,
+   "text": "Phone charged."
+  },
+  {
+   "start": 6.94,
+   "end": 8.65,
+   "text": "Kick-off in ten seconds."
+  },
+  {
+   "start": 8.93,
+   "end": 9.36,
+   "text": "Ten."
+  },
+  {
+   "start": 9.73,
+   "end": 10.29,
+   "text": "Nine."
+  },
+  {
+   "start": 10.62,
+   "end": 11.07,
+   "text": "Eight..."
+  },
+  {
+   "start": 11.54,
+   "end": 13.22,
+   "text": "And then, NEPA took light."
+  },
+  {
+   "start": 13.66,
+   "end": 14.863,
+   "text": "Somewhere in Lagos,"
+  },
+  {
+   "start": 14.863,
+   "end": 16.383,
+   "text": "a whole street screamed"
+  },
+  {
+   "start": 16.383,
+   "end": 17.46,
+   "text": "at the same time."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 3.5,
+   "layers": [
+    {
+     "type": "rect",
+     "id": "s0-floor",
+     "x": 0,
+     "y": 1580,
+     "w": 1280,
+     "h": 6,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s0-table",
+     "x": 330,
+     "y": 1400,
+     "w": 620,
+     "h": 40,
+     "radius": 12,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s0-jar",
+     "x": 520,
+     "y": 1080,
+     "w": 240,
+     "h": 320,
+     "radius": 36,
+     "fill": "none",
+     "stroke": "#b9bdc3",
+     "lineWidth": 10
+    },
+    {
+     "type": "group",
+     "id": "s0-jarfill",
+     "x": 532,
+     "y": 1388,
+     "pivotX": 0,
+     "pivotY": 0,
+     "motion": {
+      "role": "information",
+      "reason": "The jar fills as he saves for months"
+     },
+     "keys": [
+      {
+       "t": 0.4,
+       "scaleY": 0.03
+      },
+      {
+       "t": 3.1,
+       "scaleY": 1
+      }
+     ],
+     "children": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": -248,
+       "w": 216,
+       "h": 248,
+       "radius": 18,
+       "fill": "#858990",
+       "id": "s0-jarfill-part0"
+      }
+     ]
+    },
+    {
+     "type": "ellipse",
+     "id": "s0-coin1",
+     "x": 612,
+     "y": 740,
+     "w": 56,
+     "h": 56,
+     "fill": "#e7e9eb",
+     "motion": {
+      "role": "prop",
+      "reason": "A coin drops into the jar"
+     },
+     "keys": [
+      {
+       "t": 0.3,
+       "y": 740,
+       "alpha": 1
+      },
+      {
+       "t": 1.0,
+       "y": 1240,
+       "alpha": 1
+      },
+      {
+       "t": 1.08,
+       "y": 1260,
+       "alpha": 0
+      }
+     ]
+    },
+    {
+     "type": "ellipse",
+     "id": "s0-coin2",
+     "x": 612,
+     "y": 740,
+     "w": 56,
+     "h": 56,
+     "fill": "#e7e9eb",
+     "motion": {
+      "role": "prop",
+      "reason": "Another coin drops in later"
+     },
+     "keys": [
+      {
+       "t": 1.5,
+       "y": 740,
+       "alpha": 0
+      },
+      {
+       "t": 1.55,
+       "y": 760,
+       "alpha": 1
+      },
+      {
+       "t": 2.2,
+       "y": 1180,
+       "alpha": 1
+      },
+      {
+       "t": 2.28,
+       "y": 1200,
+       "alpha": 0
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s0-tolu",
+     "x": 300,
+     "y": 1330,
+     "pivotX": 0,
+     "pivotY": 40.0,
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -46.0,
+       "y": -210.0,
+       "w": 92.0,
+       "h": 92.0,
+       "fill": "#e7e9eb",
+       "id": "s0-tolu-part0"
+      },
+      {
+       "type": "rect",
+       "x": -40.0,
+       "y": -110.0,
+       "w": 80.0,
+       "h": 150.0,
+       "radius": 34.0,
+       "fill": "#e7e9eb",
+       "id": "s0-tolu-part1"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -30.0,
+         -80.0
+        ],
+        [
+         "Q",
+         -70.0,
+         -20.0,
+         -56.0,
+         30.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 26.0,
+       "fill": "none",
+       "id": "s0-tolu-part2"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         30.0,
+         -80.0
+        ],
+        [
+         "Q",
+         70.0,
+         -20.0,
+         56.0,
+         30.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 26.0,
+       "fill": "none",
+       "id": "s0-tolu-part3"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -18.0,
+         30.0
+        ],
+        [
+         "L",
+         -24.0,
+         150.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 28.0,
+       "fill": "none",
+       "id": "s0-tolu-part4"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         18.0,
+         30.0
+        ],
+        [
+         "L",
+         24.0,
+         150.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 28.0,
+       "fill": "none",
+       "id": "s0-tolu-part5"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "s0-label",
+     "text": "MATCH FUND",
+     "x": 510,
+     "y": 1010,
+     "size": 44,
+     "bold": true,
+     "color": "#b9bdc3"
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "save-up",
+      "cue_index": 0,
+      "kind": "state_change",
+      "layer_ids": [
+       "s0-coin1",
+       "s0-coin2",
+       "s0-jarfill"
+      ],
+      "start": 0.3,
+      "end": 3.1,
+      "before": "An empty jar labelled MATCH FUND",
+      "after": "The jar is nearly full of savings",
+      "purpose": "Show months of saving for the match"
+     }
+    ],
+    "graphics": []
+   },
+   "portrait": {
+    "intent": "The filling jar is the focus above the caption band; Tolu stands beside it.",
+    "background_ids": [
+     "s0-floor",
+     "s0-table"
+    ],
+    "regions": [
+     {
+      "id": "s0-jar-region",
+      "role": "prop",
+      "layer_ids": [
+       "s0-jar",
+       "s0-jarfill",
+       "s0-coin1",
+       "s0-coin2"
+      ],
+      "region": {
+       "x": 480,
+       "y": 700,
+       "w": 330,
+       "h": 720
+      },
+      "intent": "Frame the coins' fall and the jar's rising level"
+     },
+     {
+      "id": "s0-tolu-keep",
+      "role": "actor",
+      "layer_ids": [
+       "s0-tolu"
+      ],
+      "region": {
+       "x": 193.0,
+       "y": 1096.0,
+       "w": 214.0,
+       "h": 422.0
+      },
+      "intent": "Keep s0-tolu fully visible inside the portrait stage"
+     },
+     {
+      "id": "s0-label-keep",
+      "role": "information",
+      "layer_ids": [
+       "s0-label"
+      ],
+      "region": {
+       "x": 476.0,
+       "y": 977.2,
+       "w": 420.0,
+       "h": 114.0
+      },
+      "intent": "Keep s0-label fully visible inside the portrait stage"
+     }
+    ]
+   },
+   "id": "shot-0"
+  },
+  {
+   "start": 3.5,
+   "end": 6.85,
+   "layers": [
+    {
+     "type": "rect",
+     "id": "s1-floor",
+     "x": 0,
+     "y": 1580,
+     "w": 1280,
+     "h": 6,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s1-sofa",
+     "x": 120,
+     "y": 1370,
+     "w": 460,
+     "h": 200,
+     "radius": 40,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s1-tvstand",
+     "x": 700,
+     "y": 1390,
+     "w": 340,
+     "h": 190,
+     "radius": 14,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s1-tv",
+     "x": 640,
+     "y": 980,
+     "w": 460,
+     "h": 330,
+     "radius": 22,
+     "fill": "#858990"
+    },
+    {
+     "type": "rect",
+     "id": "s1-screen",
+     "x": 666,
+     "y": 1004,
+     "w": 408,
+     "h": 282,
+     "radius": 10,
+     "fill": "#1c1d21"
+    },
+    {
+     "type": "rect",
+     "id": "s1-tvneck",
+     "x": 845,
+     "y": 1310,
+     "w": 50,
+     "h": 80,
+     "fill": "#858990"
+    },
+    {
+     "type": "rect",
+     "id": "s1-fanpole",
+     "x": 510,
+     "y": 820,
+     "w": 20,
+     "h": 550,
+     "fill": "#858990"
+    },
+    {
+     "type": "ellipse",
+     "id": "s1-fanhub",
+     "x": 495,
+     "y": 795,
+     "w": 50,
+     "h": 50,
+     "fill": "#e7e9eb"
+    },
+    {
+     "type": "group",
+     "id": "s1-fanblades",
+     "x": 520,
+     "y": 820,
+     "pivotX": 0,
+     "pivotY": 0,
+     "motion": {
+      "role": "prop",
+      "reason": "The fan switches on and spins"
+     },
+     "keys": [
+      {
+       "t": 1.2,
+       "angle": 0
+      },
+      {
+       "t": 3.3,
+       "angle": 18.0
+      }
+     ],
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -20,
+       "y": -120,
+       "w": 40,
+       "h": 120,
+       "fill": "#b9bdc3",
+       "id": "s1-fanblades-part0"
+      },
+      {
+       "type": "ellipse",
+       "x": -20,
+       "y": 0,
+       "w": 40,
+       "h": 120,
+       "fill": "#b9bdc3",
+       "id": "s1-fanblades-part1"
+      },
+      {
+       "type": "ellipse",
+       "x": -120,
+       "y": -20,
+       "w": 120,
+       "h": 40,
+       "fill": "#b9bdc3",
+       "id": "s1-fanblades-part2"
+      },
+      {
+       "type": "ellipse",
+       "x": 0,
+       "y": -20,
+       "w": 120,
+       "h": 40,
+       "fill": "#b9bdc3",
+       "id": "s1-fanblades-part3"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s1-tolu",
+     "x": 340,
+     "y": 1310,
+     "pivotX": 0,
+     "pivotY": 40.0,
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -46.0,
+       "y": -210.0,
+       "w": 92.0,
+       "h": 92.0,
+       "fill": "#e7e9eb",
+       "id": "s1-tolu-part0"
+      },
+      {
+       "type": "rect",
+       "x": -40.0,
+       "y": -110.0,
+       "w": 80.0,
+       "h": 150.0,
+       "radius": 34.0,
+       "fill": "#e7e9eb",
+       "id": "s1-tolu-part1"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -30.0,
+         -80.0
+        ],
+        [
+         "Q",
+         -70.0,
+         -20.0,
+         -56.0,
+         30.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 26.0,
+       "fill": "none",
+       "id": "s1-tolu-part2"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         30.0,
+         -80.0
+        ],
+        [
+         "Q",
+         70.0,
+         -20.0,
+         56.0,
+         30.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 26.0,
+       "fill": "none",
+       "id": "s1-tolu-part3"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -22.0,
+         30.0
+        ],
+        [
+         "L",
+         40.0,
+         40.0
+        ],
+        [
+         "L",
+         48.0,
+         120.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 28.0,
+       "fill": "none",
+       "id": "s1-tolu-part4"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         18.0,
+         30.0
+        ],
+        [
+         "L",
+         70.0,
+         40.0
+        ],
+        [
+         "L",
+         78.0,
+         120.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 28.0,
+       "fill": "none",
+       "id": "s1-tolu-part5"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s1-bowl",
+     "x": 560,
+     "y": 1520,
+     "pivotX": 0,
+     "pivotY": 0,
+     "motion": {
+      "role": "prop",
+      "reason": "The snack bowl is set down, ready"
+     },
+     "keys": [
+      {
+       "t": 0.1,
+       "scaleX": 0.2,
+       "scaleY": 0.2,
+       "alpha": 0
+      },
+      {
+       "t": 0.6,
+       "scaleX": 1,
+       "scaleY": 1,
+       "alpha": 1
+      }
+     ],
+     "children": [
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -90,
+         0
+        ],
+        [
+         "Q",
+         0,
+         90,
+         90,
+         0
+        ],
+        [
+         "Z"
+        ]
+       ],
+       "fill": "#858990",
+       "stroke": "none",
+       "lineWidth": 2,
+       "id": "s1-bowl-part0"
+      },
+      {
+       "type": "ellipse",
+       "x": -60,
+       "y": -36,
+       "w": 40,
+       "h": 40,
+       "fill": "#e7e9eb",
+       "id": "s1-bowl-part1"
+      },
+      {
+       "type": "ellipse",
+       "x": -14,
+       "y": -46,
+       "w": 40,
+       "h": 40,
+       "fill": "#b9bdc3",
+       "id": "s1-bowl-part2"
+      },
+      {
+       "type": "ellipse",
+       "x": 30,
+       "y": -34,
+       "w": 40,
+       "h": 40,
+       "fill": "#e7e9eb",
+       "id": "s1-bowl-part3"
+      }
+     ]
+    },
+    {
+     "type": "rect",
+     "id": "s1-phone",
+     "x": 140,
+     "y": 780,
+     "w": 170,
+     "h": 300,
+     "radius": 24,
+     "fill": "#858990"
+    },
+    {
+     "type": "group",
+     "id": "s1-phonebar",
+     "x": 170,
+     "y": 1050,
+     "pivotX": 0,
+     "pivotY": 0,
+     "motion": {
+      "role": "information",
+      "reason": "The phone battery charges to full"
+     },
+     "keys": [
+      {
+       "t": 2.1,
+       "scaleY": 0.13
+      },
+      {
+       "t": 3.0,
+       "scaleY": 1
+      }
+     ],
+     "children": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": -230,
+       "w": 110,
+       "h": 230,
+       "radius": 8,
+       "fill": "#e7e9eb",
+       "id": "s1-phonebar-part0"
+      }
+     ]
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "snacks",
+      "cue_index": 3,
+      "kind": "state_change",
+      "layer_ids": [
+       "s1-bowl"
+      ],
+      "start": 3.6,
+      "end": 4.1,
+      "before": "No snacks on the floor by the sofa",
+      "after": "A full snack bowl sits ready",
+      "purpose": "Snacks are ready"
+     },
+     {
+      "id": "fan",
+      "cue_index": 4,
+      "kind": "action",
+      "layer_ids": [
+       "s1-fanblades"
+      ],
+      "start": 4.7,
+      "end": 6.8,
+      "before": "The fan blades are still",
+      "after": "The fan is spinning",
+      "purpose": "The fan is on"
+     },
+     {
+      "id": "phone",
+      "cue_index": 5,
+      "kind": "state_change",
+      "layer_ids": [
+       "s1-phonebar"
+      ],
+      "start": 5.6,
+      "end": 6.5,
+      "before": "The phone battery is nearly empty",
+      "after": "The battery bar is full",
+      "purpose": "The phone is charged"
+     }
+    ],
+    "graphics": []
+   },
+   "portrait": {
+    "intent": "Three preparations read in order: snacks by the sofa, the standing fan behind the sofa, the phone up on the left.",
+    "background_ids": [
+     "s1-floor",
+     "s1-sofa",
+     "s1-tvstand"
+    ],
+    "regions": [
+     {
+      "id": "s1-bowl-region",
+      "role": "prop",
+      "layer_ids": [
+       "s1-bowl"
+      ],
+      "region": {
+       "x": 440,
+       "y": 1420,
+       "w": 260,
+       "h": 180
+      },
+      "intent": "The bowl lands"
+     },
+     {
+      "id": "s1-fan-region",
+      "role": "prop",
+      "layer_ids": [
+       "s1-fanblades"
+      ],
+      "region": {
+       "x": 380,
+       "y": 680,
+       "w": 280,
+       "h": 280
+      },
+      "intent": "The fan blades start spinning"
+     },
+     {
+      "id": "s1-phone-region",
+      "role": "prop",
+      "layer_ids": [
+       "s1-phone",
+       "s1-phonebar"
+      ],
+      "region": {
+       "x": 120,
+       "y": 760,
+       "w": 220,
+       "h": 340
+      },
+      "intent": "The phone battery fills up"
+     },
+     {
+      "id": "s1-tv-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s1-tv"
+      ],
+      "region": {
+       "x": 616.0,
+       "y": 956.0,
+       "w": 508.0,
+       "h": 378.0
+      },
+      "intent": "Keep s1-tv fully visible inside the portrait stage"
+     },
+     {
+      "id": "s1-screen-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s1-screen"
+      ],
+      "region": {
+       "x": 642.0,
+       "y": 980.0,
+       "w": 456.0,
+       "h": 330.0
+      },
+      "intent": "Keep s1-screen fully visible inside the portrait stage"
+     },
+     {
+      "id": "s1-tvneck-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s1-tvneck"
+      ],
+      "region": {
+       "x": 821.0,
+       "y": 1286.0,
+       "w": 98.0,
+       "h": 128.0
+      },
+      "intent": "Keep s1-tvneck fully visible inside the portrait stage"
+     },
+     {
+      "id": "s1-fanpole-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s1-fanpole"
+      ],
+      "region": {
+       "x": 486.0,
+       "y": 796.0,
+       "w": 68.0,
+       "h": 598.0
+      },
+      "intent": "Keep s1-fanpole fully visible inside the portrait stage"
+     },
+     {
+      "id": "s1-fanhub-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s1-fanhub"
+      ],
+      "region": {
+       "x": 471.0,
+       "y": 771.0,
+       "w": 98.0,
+       "h": 98.0
+      },
+      "intent": "Keep s1-fanhub fully visible inside the portrait stage"
+     },
+     {
+      "id": "s1-tolu-keep",
+      "role": "actor",
+      "layer_ids": [
+       "s1-tolu"
+      ],
+      "region": {
+       "x": 233.0,
+       "y": 1076.0,
+       "w": 223.0,
+       "h": 392.0
+      },
+      "intent": "Keep s1-tolu fully visible inside the portrait stage"
+     }
+    ]
+   },
+   "id": "shot-1"
+  },
+  {
+   "start": 6.85,
+   "end": 11.5,
+   "layers": [
+    {
+     "type": "rect",
+     "id": "s2-floor",
+     "x": 0,
+     "y": 1580,
+     "w": 1280,
+     "h": 6,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s2-sofa",
+     "x": 120,
+     "y": 1370,
+     "w": 460,
+     "h": 200,
+     "radius": 40,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s2-tvstand",
+     "x": 700,
+     "y": 1390,
+     "w": 340,
+     "h": 190,
+     "radius": 14,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s2-tv",
+     "x": 640,
+     "y": 980,
+     "w": 460,
+     "h": 330,
+     "radius": 22,
+     "fill": "#858990"
+    },
+    {
+     "type": "rect",
+     "id": "s2-screen",
+     "x": 666,
+     "y": 1004,
+     "w": 408,
+     "h": 282,
+     "radius": 10,
+     "fill": "#1c1d21"
+    },
+    {
+     "type": "rect",
+     "id": "s2-tvneck",
+     "x": 845,
+     "y": 1310,
+     "w": 50,
+     "h": 80,
+     "fill": "#858990"
+    },
+    {
+     "type": "rect",
+     "id": "s2-glow",
+     "x": 666,
+     "y": 1004,
+     "w": 408,
+     "h": 282,
+     "radius": 10,
+     "fill": "#f2f4f6",
+     "pivotX": 204,
+     "pivotY": 141,
+     "motion": {
+      "role": "information",
+      "reason": "The TV comes on for the match"
+     },
+     "keys": [
+      {
+       "t": 0.1,
+       "alpha": 0.9,
+       "scaleY": 0.04
+      },
+      {
+       "t": 0.5,
+       "alpha": 0.9,
+       "scaleY": 1
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s2-pitch",
+     "x": 870,
+     "y": 1145,
+     "children": [
+      {
+       "type": "rect",
+       "x": -170,
+       "y": -110,
+       "w": 340,
+       "h": 220,
+       "radius": 6,
+       "fill": "none",
+       "stroke": "#858990",
+       "lineWidth": 5,
+       "id": "s2-pitch-part0"
+      },
+      {
+       "type": "rect",
+       "x": -2,
+       "y": -110,
+       "w": 4,
+       "h": 220,
+       "fill": "#858990",
+       "id": "s2-pitch-part1"
+      },
+      {
+       "type": "ellipse",
+       "x": -40,
+       "y": -40,
+       "w": 80,
+       "h": 80,
+       "fill": "none",
+       "stroke": "#858990",
+       "lineWidth": 5,
+       "id": "s2-pitch-part2"
+      }
+     ],
+     "keys": [
+      {
+       "t": 0.1,
+       "alpha": 0
+      },
+      {
+       "t": 0.5,
+       "alpha": 1
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s2-n10",
+     "x": 805,
+     "y": 1088,
+     "motion": {
+      "role": "information",
+      "reason": "The countdown shows ten"
+     },
+     "keys": [
+      {
+       "t": 2.0,
+       "scaleX": 1.5,
+       "scaleY": 1.5
+      },
+      {
+       "t": 2.12,
+       "scaleX": 1,
+       "scaleY": 1
+      }
+     ],
+     "pivotX": 33,
+     "pivotY": 55,
+     "from": 2.0,
+     "to": 2.88,
+     "children": [
+      {
+       "type": "text",
+       "text": "10",
+       "size": 110,
+       "bold": true,
+       "color": "#1c1d21",
+       "x": 0,
+       "y": 0,
+       "id": "s2-n10-word"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s2-n9",
+     "x": 837,
+     "y": 1088,
+     "motion": {
+      "role": "information",
+      "reason": "The countdown shows nine"
+     },
+     "keys": [
+      {
+       "t": 2.88,
+       "scaleX": 1.5,
+       "scaleY": 1.5
+      },
+      {
+       "t": 3.0,
+       "scaleX": 1,
+       "scaleY": 1
+      }
+     ],
+     "pivotX": 33,
+     "pivotY": 55,
+     "from": 2.88,
+     "to": 3.68,
+     "children": [
+      {
+       "type": "text",
+       "text": "9",
+       "size": 110,
+       "bold": true,
+       "color": "#1c1d21",
+       "x": 0,
+       "y": 0,
+       "id": "s2-n9-word"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s2-n8",
+     "x": 837,
+     "y": 1088,
+     "motion": {
+      "role": "information",
+      "reason": "The countdown shows eight"
+     },
+     "keys": [
+      {
+       "t": 3.68,
+       "scaleX": 1.5,
+       "scaleY": 1.5
+      },
+      {
+       "t": 3.8,
+       "scaleX": 1,
+       "scaleY": 1
+      }
+     ],
+     "pivotX": 33,
+     "pivotY": 55,
+     "from": 3.68,
+     "children": [
+      {
+       "type": "text",
+       "text": "8",
+       "size": 110,
+       "bold": true,
+       "color": "#1c1d21",
+       "x": 0,
+       "y": 0,
+       "id": "s2-n8-word"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s2-tolu",
+     "x": 340,
+     "y": 1310,
+     "pivotX": 0,
+     "pivotY": 40.0,
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -46.0,
+       "y": -210.0,
+       "w": 92.0,
+       "h": 92.0,
+       "fill": "#e7e9eb",
+       "id": "s2-tolu-part0"
+      },
+      {
+       "type": "rect",
+       "x": -40.0,
+       "y": -110.0,
+       "w": 80.0,
+       "h": 150.0,
+       "radius": 34.0,
+       "fill": "#e7e9eb",
+       "id": "s2-tolu-part1"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -30.0,
+         -80.0
+        ],
+        [
+         "Q",
+         -70.0,
+         -20.0,
+         -56.0,
+         30.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 26.0,
+       "fill": "none",
+       "id": "s2-tolu-part2"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         30.0,
+         -80.0
+        ],
+        [
+         "Q",
+         70.0,
+         -20.0,
+         56.0,
+         30.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 26.0,
+       "fill": "none",
+       "id": "s2-tolu-part3"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -22.0,
+         30.0
+        ],
+        [
+         "L",
+         40.0,
+         40.0
+        ],
+        [
+         "L",
+         48.0,
+         120.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 28.0,
+       "fill": "none",
+       "id": "s2-tolu-part4"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         18.0,
+         30.0
+        ],
+        [
+         "L",
+         70.0,
+         40.0
+        ],
+        [
+         "L",
+         78.0,
+         120.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 28.0,
+       "fill": "none",
+       "id": "s2-tolu-part5"
+      }
+     ],
+     "keys": [
+      {
+       "t": 2.0,
+       "angle": 0
+      },
+      {
+       "t": 4.3,
+       "angle": 0.22
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "He leans toward the TV as the count drops"
+     }
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "tv-on",
+      "cue_index": 6,
+      "kind": "signal_state",
+      "layer_ids": [
+       "s2-glow",
+       "s2-pitch"
+      ],
+      "start": 6.95,
+      "end": 7.35,
+      "before": "The TV screen is dark",
+      "after": "The TV glows with the football pitch",
+      "purpose": "The match is about to start"
+     },
+     {
+      "id": "count-10",
+      "cue_index": 7,
+      "kind": "signal_state",
+      "layer_ids": [
+       "s2-n10",
+       "s2-tolu"
+      ],
+      "start": 8.85,
+      "end": 9.68,
+      "before": "No number on the screen, Tolu sitting back",
+      "after": "10 on the screen, Tolu starting to lean",
+      "purpose": "Ten seconds to kick-off"
+     },
+     {
+      "id": "count-9",
+      "cue_index": 8,
+      "kind": "signal_state",
+      "layer_ids": [
+       "s2-n9",
+       "s2-tolu"
+      ],
+      "start": 9.7,
+      "end": 10.55,
+      "before": "10 on the screen",
+      "after": "9 on the screen, Tolu leaning further",
+      "purpose": "Nine seconds to kick-off"
+     },
+     {
+      "id": "count-8",
+      "cue_index": 9,
+      "kind": "signal_state",
+      "layer_ids": [
+       "s2-n8",
+       "s2-tolu"
+      ],
+      "start": 10.58,
+      "end": 11.15,
+      "before": "9 on the screen, Tolu upright",
+      "after": "8 on the screen, Tolu leaning in",
+      "purpose": "The tension builds to kick-off"
+     }
+    ],
+    "graphics": []
+   },
+   "portrait": {
+    "intent": "The lit TV and its countdown are the focus; Tolu leans toward it from the sofa.",
+    "background_ids": [
+     "s2-floor",
+     "s2-sofa",
+     "s2-tvstand"
+    ],
+    "regions": [
+     {
+      "id": "s2-tv-region",
+      "role": "information",
+      "layer_ids": [
+       "s2-glow",
+       "s2-pitch",
+       "s2-n10",
+       "s2-n9",
+       "s2-n8"
+      ],
+      "region": {
+       "x": 630,
+       "y": 970,
+       "w": 480,
+       "h": 350
+      },
+      "intent": "The countdown on the screen"
+     },
+     {
+      "id": "s2-tolu-region",
+      "role": "actor",
+      "layer_ids": [
+       "s2-tolu"
+      ],
+      "region": {
+       "x": 200,
+       "y": 1080,
+       "w": 320,
+       "h": 380
+      },
+      "intent": "Tolu leans forward toward the countdown"
+     },
+     {
+      "id": "s2-tv-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s2-tv"
+      ],
+      "region": {
+       "x": 616.0,
+       "y": 956.0,
+       "w": 508.0,
+       "h": 378.0
+      },
+      "intent": "Keep s2-tv fully visible inside the portrait stage"
+     },
+     {
+      "id": "s2-screen-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s2-screen"
+      ],
+      "region": {
+       "x": 642.0,
+       "y": 980.0,
+       "w": 456.0,
+       "h": 330.0
+      },
+      "intent": "Keep s2-screen fully visible inside the portrait stage"
+     },
+     {
+      "id": "s2-tvneck-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s2-tvneck"
+      ],
+      "region": {
+       "x": 821.0,
+       "y": 1286.0,
+       "w": 98.0,
+       "h": 128.0
+      },
+      "intent": "Keep s2-tvneck fully visible inside the portrait stage"
+     }
+    ]
+   },
+   "id": "shot-2"
+  },
+  {
+   "start": 11.5,
+   "end": 13.6,
+   "layers": [
+    {
+     "type": "rect",
+     "id": "s3-floor",
+     "x": 0,
+     "y": 1580,
+     "w": 1280,
+     "h": 6,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s3-sofa",
+     "x": 120,
+     "y": 1370,
+     "w": 460,
+     "h": 200,
+     "radius": 40,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s3-tvstand",
+     "x": 700,
+     "y": 1390,
+     "w": 340,
+     "h": 190,
+     "radius": 14,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s3-tv",
+     "x": 640,
+     "y": 980,
+     "w": 460,
+     "h": 330,
+     "radius": 22,
+     "fill": "#858990"
+    },
+    {
+     "type": "rect",
+     "id": "s3-screen",
+     "x": 666,
+     "y": 1004,
+     "w": 408,
+     "h": 282,
+     "radius": 10,
+     "fill": "#1c1d21"
+    },
+    {
+     "type": "rect",
+     "id": "s3-tvneck",
+     "x": 845,
+     "y": 1310,
+     "w": 50,
+     "h": 80,
+     "fill": "#858990"
+    },
+    {
+     "type": "rect",
+     "id": "s3-glow",
+     "x": 666,
+     "y": 1004,
+     "w": 408,
+     "h": 282,
+     "radius": 10,
+     "fill": "#f2f4f6",
+     "pivotX": 204,
+     "pivotY": 141,
+     "motion": {
+      "role": "information",
+      "reason": "The TV dies when the power goes"
+     },
+     "keys": [
+      {
+       "t": 0,
+       "alpha": 0.9,
+       "scaleY": 1
+      },
+      {
+       "t": 0.88,
+       "alpha": 0.9,
+       "scaleY": 1
+      },
+      {
+       "t": 0.94,
+       "alpha": 0.9,
+       "scaleY": 0.03
+      },
+      {
+       "t": 1.0,
+       "alpha": 0,
+       "scaleY": 0.03
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s3-tolu",
+     "x": 340,
+     "y": 1310,
+     "pivotX": 0,
+     "pivotY": 40.0,
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -46.0,
+       "y": -210.0,
+       "w": 92.0,
+       "h": 92.0,
+       "fill": "#e7e9eb",
+       "id": "s3-tolu-part0"
+      },
+      {
+       "type": "rect",
+       "x": -40.0,
+       "y": -110.0,
+       "w": 80.0,
+       "h": 150.0,
+       "radius": 34.0,
+       "fill": "#e7e9eb",
+       "id": "s3-tolu-part1"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -30.0,
+         -80.0
+        ],
+        [
+         "Q",
+         -70.0,
+         -20.0,
+         -56.0,
+         30.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 26.0,
+       "fill": "none",
+       "id": "s3-tolu-part2"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         30.0,
+         -80.0
+        ],
+        [
+         "Q",
+         70.0,
+         -20.0,
+         56.0,
+         30.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 26.0,
+       "fill": "none",
+       "id": "s3-tolu-part3"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -22.0,
+         30.0
+        ],
+        [
+         "L",
+         40.0,
+         40.0
+        ],
+        [
+         "L",
+         48.0,
+         120.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 28.0,
+       "fill": "none",
+       "id": "s3-tolu-part4"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         18.0,
+         30.0
+        ],
+        [
+         "L",
+         70.0,
+         40.0
+        ],
+        [
+         "L",
+         78.0,
+         120.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 28.0,
+       "fill": "none",
+       "id": "s3-tolu-part5"
+      }
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "angle": 0.22,
+       "y": 1310
+      },
+      {
+       "t": 0.9,
+       "angle": 0.22,
+       "y": 1310
+      },
+      {
+       "t": 1.05,
+       "angle": -0.12,
+       "y": 1270
+      },
+      {
+       "t": 1.4,
+       "angle": -0.05,
+       "y": 1290
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "He jolts back as the light goes"
+     }
+    },
+    {
+     "type": "rect",
+     "id": "s3-dark",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 2276,
+     "fill": "#050506",
+     "keys": [
+      {
+       "t": 0,
+       "alpha": 0
+      },
+      {
+       "t": 0.88,
+       "alpha": 0
+      },
+      {
+       "t": 0.95,
+       "alpha": 0.82
+      }
+     ]
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "blackout",
+      "cue_index": 10,
+      "kind": "state_change",
+      "layer_ids": [
+       "s3-glow",
+       "s3-dark",
+       "s3-tolu"
+      ],
+      "start": 12.38,
+      "end": 12.9,
+      "before": "The TV is lit and the room is visible",
+      "after": "The TV is dead and the room is dark; Tolu has jolted back",
+      "purpose": "The power cut ruins the moment"
+     }
+    ],
+    "graphics": []
+   },
+   "portrait": {
+    "intent": "The lit TV going dead is the turning point; Tolu's jolt reads against it.",
+    "background_ids": [
+     "s3-floor",
+     "s3-sofa",
+     "s3-tvstand",
+     "s3-dark"
+    ],
+    "regions": [
+     {
+      "id": "s3-tv-region",
+      "role": "information",
+      "layer_ids": [
+       "s3-glow"
+      ],
+      "region": {
+       "x": 630,
+       "y": 970,
+       "w": 480,
+       "h": 350
+      },
+      "intent": "The screen dies"
+     },
+     {
+      "id": "s3-tolu-region",
+      "role": "actor",
+      "layer_ids": [
+       "s3-tolu"
+      ],
+      "region": {
+       "x": 200,
+       "y": 1040,
+       "w": 320,
+       "h": 420
+      },
+      "intent": "Tolu jolts up as the screen dies"
+     },
+     {
+      "id": "s3-tv-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s3-tv"
+      ],
+      "region": {
+       "x": 616.0,
+       "y": 956.0,
+       "w": 508.0,
+       "h": 378.0
+      },
+      "intent": "Keep s3-tv fully visible inside the portrait stage"
+     },
+     {
+      "id": "s3-screen-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s3-screen"
+      ],
+      "region": {
+       "x": 642.0,
+       "y": 980.0,
+       "w": 456.0,
+       "h": 330.0
+      },
+      "intent": "Keep s3-screen fully visible inside the portrait stage"
+     },
+     {
+      "id": "s3-tvneck-keep",
+      "role": "prop",
+      "layer_ids": [
+       "s3-tvneck"
+      ],
+      "region": {
+       "x": 821.0,
+       "y": 1286.0,
+       "w": 98.0,
+       "h": 128.0
+      },
+      "intent": "Keep s3-tvneck fully visible inside the portrait stage"
+     }
+    ]
+   },
+   "id": "shot-3"
+  },
+  {
+   "start": 13.6,
+   "end": 17.61,
+   "layers": [
+    {
+     "type": "rect",
+     "id": "s4-road",
+     "x": 0,
+     "y": 1580,
+     "w": 1280,
+     "h": 8,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s4-house0",
+     "x": 84,
+     "y": 1160,
+     "w": 230,
+     "h": 420,
+     "radius": 8,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s4-house1",
+     "x": 354,
+     "y": 1060,
+     "w": 230,
+     "h": 520,
+     "radius": 8,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s4-house2",
+     "x": 624,
+     "y": 1120,
+     "w": 230,
+     "h": 460,
+     "radius": 8,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s4-house3",
+     "x": 894,
+     "y": 1080,
+     "w": 230,
+     "h": 500,
+     "radius": 8,
+     "fill": "#55585e"
+    },
+    {
+     "type": "rect",
+     "id": "s4-win0",
+     "x": 144,
+     "y": 1240,
+     "w": 110,
+     "h": 90,
+     "radius": 6,
+     "fill": "#f2f4f6",
+     "pivotX": 55,
+     "pivotY": 45,
+     "motion": {
+      "role": "information",
+      "reason": "This house's light goes out"
+     },
+     "keys": [
+      {
+       "t": 0,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 0.3,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 0.38,
+       "alpha": 0,
+       "scaleX": 0.6,
+       "scaleY": 0.6
+      }
+     ]
+    },
+    {
+     "type": "rect",
+     "id": "s4-win1",
+     "x": 414,
+     "y": 1140,
+     "w": 110,
+     "h": 90,
+     "radius": 6,
+     "fill": "#f2f4f6",
+     "pivotX": 55,
+     "pivotY": 45,
+     "motion": {
+      "role": "information",
+      "reason": "This house's light goes out"
+     },
+     "keys": [
+      {
+       "t": 0,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 0.55,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 0.63,
+       "alpha": 0,
+       "scaleX": 0.6,
+       "scaleY": 0.6
+      }
+     ]
+    },
+    {
+     "type": "rect",
+     "id": "s4-win2",
+     "x": 684,
+     "y": 1200,
+     "w": 110,
+     "h": 90,
+     "radius": 6,
+     "fill": "#f2f4f6",
+     "pivotX": 55,
+     "pivotY": 45,
+     "motion": {
+      "role": "information",
+      "reason": "This house's light goes out"
+     },
+     "keys": [
+      {
+       "t": 0,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 0.8,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 0.88,
+       "alpha": 0,
+       "scaleX": 0.6,
+       "scaleY": 0.6
+      }
+     ]
+    },
+    {
+     "type": "rect",
+     "id": "s4-win3",
+     "x": 954,
+     "y": 1160,
+     "w": 110,
+     "h": 90,
+     "radius": 6,
+     "fill": "#f2f4f6",
+     "pivotX": 55,
+     "pivotY": 45,
+     "motion": {
+      "role": "information",
+      "reason": "This house's light goes out"
+     },
+     "keys": [
+      {
+       "t": 0,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 1.05,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 1.1300000000000001,
+       "alpha": 0,
+       "scaleX": 0.6,
+       "scaleY": 0.6
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "id": "s4-p0",
+     "x": 199,
+     "y": 1490,
+     "pivotX": 0,
+     "pivotY": 16.8,
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -19.32,
+       "y": -88.2,
+       "w": 38.64,
+       "h": 38.64,
+       "fill": "#e7e9eb",
+       "id": "s4-p0-part0"
+      },
+      {
+       "type": "rect",
+       "x": -16.8,
+       "y": -46.199999999999996,
+       "w": 33.6,
+       "h": 63.0,
+       "radius": 14.28,
+       "fill": "#e7e9eb",
+       "id": "s4-p0-part1"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -12.6,
+         -33.6
+        ],
+        [
+         "Q",
+         -29.4,
+         -8.4,
+         -23.52,
+         12.6
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 10.92,
+       "fill": "none",
+       "id": "s4-p0-part2"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         12.6,
+         -33.6
+        ],
+        [
+         "Q",
+         29.4,
+         -8.4,
+         23.52,
+         12.6
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 10.92,
+       "fill": "none",
+       "id": "s4-p0-part3"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -7.56,
+         12.6
+        ],
+        [
+         "L",
+         -10.08,
+         63.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 11.76,
+       "fill": "none",
+       "id": "s4-p0-part4"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         7.56,
+         12.6
+        ],
+        [
+         "L",
+         10.08,
+         63.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 11.76,
+       "fill": "none",
+       "id": "s4-p0-part5"
+      }
+     ],
+     "keys": [
+      {
+       "t": 1.6,
+       "y": 1490,
+       "alpha": 0
+      },
+      {
+       "t": 1.7,
+       "y": 1490,
+       "alpha": 1
+      },
+      {
+       "t": 1.95,
+       "y": 1420,
+       "alpha": 1
+      },
+      {
+       "t": 2.2,
+       "y": 1490,
+       "alpha": 1
+      },
+      {
+       "t": 2.45,
+       "y": 1425,
+       "alpha": 1
+      },
+      {
+       "t": 2.7,
+       "y": 1490,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Neighbours burst out and jump in frustration"
+     }
+    },
+    {
+     "type": "group",
+     "id": "s4-p1",
+     "x": 469,
+     "y": 1490,
+     "pivotX": 0,
+     "pivotY": 16.8,
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -19.32,
+       "y": -88.2,
+       "w": 38.64,
+       "h": 38.64,
+       "fill": "#e7e9eb",
+       "id": "s4-p1-part0"
+      },
+      {
+       "type": "rect",
+       "x": -16.8,
+       "y": -46.199999999999996,
+       "w": 33.6,
+       "h": 63.0,
+       "radius": 14.28,
+       "fill": "#e7e9eb",
+       "id": "s4-p1-part1"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -12.6,
+         -33.6
+        ],
+        [
+         "Q",
+         -29.4,
+         -8.4,
+         -23.52,
+         12.6
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 10.92,
+       "fill": "none",
+       "id": "s4-p1-part2"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         12.6,
+         -33.6
+        ],
+        [
+         "Q",
+         29.4,
+         -8.4,
+         23.52,
+         12.6
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 10.92,
+       "fill": "none",
+       "id": "s4-p1-part3"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -7.56,
+         12.6
+        ],
+        [
+         "L",
+         -10.08,
+         63.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 11.76,
+       "fill": "none",
+       "id": "s4-p1-part4"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         7.56,
+         12.6
+        ],
+        [
+         "L",
+         10.08,
+         63.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 11.76,
+       "fill": "none",
+       "id": "s4-p1-part5"
+      }
+     ],
+     "keys": [
+      {
+       "t": 1.7200000000000002,
+       "y": 1490,
+       "alpha": 0
+      },
+      {
+       "t": 1.8199999999999998,
+       "y": 1490,
+       "alpha": 1
+      },
+      {
+       "t": 2.07,
+       "y": 1420,
+       "alpha": 1
+      },
+      {
+       "t": 2.3200000000000003,
+       "y": 1490,
+       "alpha": 1
+      },
+      {
+       "t": 2.5700000000000003,
+       "y": 1425,
+       "alpha": 1
+      },
+      {
+       "t": 2.8200000000000003,
+       "y": 1490,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Neighbours burst out and jump in frustration"
+     }
+    },
+    {
+     "type": "group",
+     "id": "s4-p2",
+     "x": 739,
+     "y": 1490,
+     "pivotX": 0,
+     "pivotY": 16.8,
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -19.32,
+       "y": -88.2,
+       "w": 38.64,
+       "h": 38.64,
+       "fill": "#e7e9eb",
+       "id": "s4-p2-part0"
+      },
+      {
+       "type": "rect",
+       "x": -16.8,
+       "y": -46.199999999999996,
+       "w": 33.6,
+       "h": 63.0,
+       "radius": 14.28,
+       "fill": "#e7e9eb",
+       "id": "s4-p2-part1"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -12.6,
+         -33.6
+        ],
+        [
+         "Q",
+         -29.4,
+         -8.4,
+         -23.52,
+         12.6
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 10.92,
+       "fill": "none",
+       "id": "s4-p2-part2"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         12.6,
+         -33.6
+        ],
+        [
+         "Q",
+         29.4,
+         -8.4,
+         23.52,
+         12.6
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 10.92,
+       "fill": "none",
+       "id": "s4-p2-part3"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -7.56,
+         12.6
+        ],
+        [
+         "L",
+         -10.08,
+         63.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 11.76,
+       "fill": "none",
+       "id": "s4-p2-part4"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         7.56,
+         12.6
+        ],
+        [
+         "L",
+         10.08,
+         63.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 11.76,
+       "fill": "none",
+       "id": "s4-p2-part5"
+      }
+     ],
+     "keys": [
+      {
+       "t": 1.84,
+       "y": 1490,
+       "alpha": 0
+      },
+      {
+       "t": 1.94,
+       "y": 1490,
+       "alpha": 1
+      },
+      {
+       "t": 2.19,
+       "y": 1420,
+       "alpha": 1
+      },
+      {
+       "t": 2.4400000000000004,
+       "y": 1490,
+       "alpha": 1
+      },
+      {
+       "t": 2.6900000000000004,
+       "y": 1425,
+       "alpha": 1
+      },
+      {
+       "t": 2.9400000000000004,
+       "y": 1490,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Neighbours burst out and jump in frustration"
+     }
+    },
+    {
+     "type": "group",
+     "id": "s4-p3",
+     "x": 1009,
+     "y": 1490,
+     "pivotX": 0,
+     "pivotY": 16.8,
+     "children": [
+      {
+       "type": "ellipse",
+       "x": -19.32,
+       "y": -88.2,
+       "w": 38.64,
+       "h": 38.64,
+       "fill": "#e7e9eb",
+       "id": "s4-p3-part0"
+      },
+      {
+       "type": "rect",
+       "x": -16.8,
+       "y": -46.199999999999996,
+       "w": 33.6,
+       "h": 63.0,
+       "radius": 14.28,
+       "fill": "#e7e9eb",
+       "id": "s4-p3-part1"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -12.6,
+         -33.6
+        ],
+        [
+         "Q",
+         -29.4,
+         -8.4,
+         -23.52,
+         12.6
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 10.92,
+       "fill": "none",
+       "id": "s4-p3-part2"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         12.6,
+         -33.6
+        ],
+        [
+         "Q",
+         29.4,
+         -8.4,
+         23.52,
+         12.6
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 10.92,
+       "fill": "none",
+       "id": "s4-p3-part3"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -7.56,
+         12.6
+        ],
+        [
+         "L",
+         -10.08,
+         63.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 11.76,
+       "fill": "none",
+       "id": "s4-p3-part4"
+      },
+      {
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         7.56,
+         12.6
+        ],
+        [
+         "L",
+         10.08,
+         63.0
+        ]
+       ],
+       "stroke": "#e7e9eb",
+       "lineWidth": 11.76,
+       "fill": "none",
+       "id": "s4-p3-part5"
+      }
+     ],
+     "keys": [
+      {
+       "t": 1.96,
+       "y": 1490,
+       "alpha": 0
+      },
+      {
+       "t": 2.06,
+       "y": 1490,
+       "alpha": 1
+      },
+      {
+       "t": 2.31,
+       "y": 1420,
+       "alpha": 1
+      },
+      {
+       "t": 2.56,
+       "y": 1490,
+       "alpha": 1
+      },
+      {
+       "t": 2.81,
+       "y": 1425,
+       "alpha": 1
+      },
+      {
+       "t": 3.06,
+       "y": 1490,
+       "alpha": 1
+      }
+     ],
+     "motion": {
+      "role": "actor",
+      "reason": "Neighbours burst out and jump in frustration"
+     }
+    },
+    {
+     "type": "group",
+     "id": "s4-scream",
+     "x": 300,
+     "y": 920,
+     "motion": {
+      "role": "information",
+      "reason": "The street's shout appears"
+     },
+     "keys": [
+      {
+       "t": 1.7,
+       "alpha": 0,
+       "scaleX": 0.6,
+       "scaleY": 0.6
+      },
+      {
+       "t": 2.0,
+       "alpha": 1,
+       "scaleX": 1,
+       "scaleY": 1
+      }
+     ],
+     "children": [
+      {
+       "type": "text",
+       "text": "AAAAAAH!",
+       "size": 120,
+       "bold": true,
+       "color": "#e7e9eb",
+       "x": 0,
+       "y": 0,
+       "id": "s4-scream-word"
+      }
+     ]
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "street-dark",
+      "cue_index": 11,
+      "kind": "state_change",
+      "layer_ids": [
+       "s4-win0",
+       "s4-win1",
+       "s4-win2",
+       "s4-win3"
+      ],
+      "start": 13.9,
+      "end": 14.71,
+      "before": "Every house on the street has a lit window",
+      "after": "Every window is dark",
+      "purpose": "The power cut hits the whole street"
+     },
+     {
+      "id": "street-scream",
+      "cue_index": 12,
+      "kind": "action",
+      "layer_ids": [
+       "s4-p0",
+       "s4-p1",
+       "s4-p2",
+       "s4-p3",
+       "s4-scream"
+      ],
+      "start": 15.2,
+      "end": 16.66,
+      "before": "Empty dark doorways",
+      "after": "Neighbours outside every house, jumping and shouting",
+      "purpose": "Everyone screams at the same moment"
+     }
+    ],
+    "graphics": []
+   },
+   "portrait": {
+    "intent": "A row of four houses fills the frame; their lights go out left to right, then neighbours appear in front.",
+    "background_ids": [
+     "s4-road",
+     "s4-house0",
+     "s4-house1",
+     "s4-house2",
+     "s4-house3"
+    ],
+    "regions": [
+     {
+      "id": "s4-windows",
+      "role": "information",
+      "layer_ids": [
+       "s4-win0",
+       "s4-win1",
+       "s4-win2",
+       "s4-win3"
+      ],
+      "region": {
+       "x": 100,
+       "y": 1120,
+       "w": 1020,
+       "h": 260
+      },
+      "intent": "Lights out in order"
+     },
+     {
+      "id": "s4-people",
+      "role": "actor",
+      "layer_ids": [
+       "s4-p0",
+       "s4-p1",
+       "s4-p2",
+       "s4-p3",
+       "s4-scream"
+      ],
+      "region": {
+       "x": 100,
+       "y": 840,
+       "w": 1020,
+       "h": 720
+      },
+      "intent": "Neighbours jump and shout"
+     }
+    ]
+   },
+   "id": "shot-4"
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "file",
+   "path": "sfx/pop.wav",
+   "time": 3.62,
+   "gain": 0.35
+  },
+  {
+   "kind": "file",
+   "path": "sfx/click.wav",
+   "time": 4.72,
+   "gain": 0.4
+  },
+  {
+   "kind": "file",
+   "path": "sfx/ping.wav",
+   "time": 6.45,
+   "gain": 0.25
+  },
+  {
+   "kind": "file",
+   "path": "sfx/impact-bass-1.wav",
+   "time": 12.36,
+   "gain": 0.5
+  }
+ ],
+ "reference_review": {
+  "author_id": "claude-code-session",
+  "capability": {
+   "mode": "limited",
+   "environment": "Claude Code cloud container: headless, no audio playback, no forced aligner",
+   "limitations": [
+    {
+     "capability": "listen to the encoded sound",
+     "observed": "this environment has no audio playback; only levels can be measured",
+     "impact": "sound and voice review stays pending"
+    },
+    {
+     "capability": "forced word alignment",
+     "observed": "Whisper models cannot download here and Gemini transcription returned 503",
+     "impact": "word times are estimated from pauses inside each phrase"
+    },
+    {
+     "capability": "private B3 original for comparison",
+     "observed": "not available",
+     "impact": "compared only against the bundled public samples"
+    }
+   ]
+  }
+ },
+ "television": {
+  "enabled": true,
+  "intensity": 0.37
+ },
+ "test_only": true,
+ "script": "Tolu saved for three months to watch the big match. Snacks ready. Fan on. Phone charged. Kick-off in ten seconds. Ten. Nine. Eight... And then, NEPA took light. Somewhere in Lagos, a whole street screamed at the same time.",
+ "portrait": {
+  "safe_area": {
+   "left": 0.06,
+   "right": 0.12,
+   "top": 0.08,
+   "bottom": 0.18
+  }
+ },
+ "metadata": {
+  "working_note": "Test-only simulation. Narration: Gemini TTS gemini-2.5-flash-preview-tts, voice Fenrir, exact script, no direction. Word times estimated from pauses."
+ },
+ "ambience": [
+  {
+   "path": "room-bed.wav",
+   "start": 0.0,
+   "end": 12.38,
+   "gain": 0.05,
+   "loop": false,
+   "fadeIn": 0.3
+  },
+  {
+   "path": "street-bed.wav",
+   "start": 13.6,
+   "end": 17.61,
+   "gain": 0.05,
+   "loop": false,
+   "fadeIn": 0.2,
+   "fadeOut": 0.4
+  }
+ ],
+ "audio_cuts": [
+  {
+   "start": 12.38,
+   "end": 13.6,
+   "reason": "The power cut kills the fan and TV hum: the room falls silent",
+   "return_trigger": "Cut to the street outside, where the night air returns"
+  }
+ ]
+}

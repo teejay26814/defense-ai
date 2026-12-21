@@ -1,0 +1,16 @@
+{
+  "schema": "b-simulation-v1",
+  "test_only": true,
+  "style": "B3",
+  "ratio": "9:16",
+  "request": "A man saves for months to watch the big match, then the power goes out at kick-off",
+  "script_sha256": "d14c40f12f6eaae46f3d530b688ff948d526c38a3997056bd74547344ad7ff4a",
+  "script_choice": "test_only",
+  "paid": false,
+  "publish": false,
+  "production_authorized": false,
+  "narration": "local_or_free_only",
+  "subtitles": "match_story_language",
+  "decisions": "Simulate routine choices. Keep art, timing and review checks. Never claim actual user approval.",
+  "next": "Author native scenes and check the encoded local preview against the style references."
+}

@@ -1,0 +1,200 @@
+{
+"words": [
+{
+"word": "Tolu",
+"start": 0.25,
+"end": 0.555
+},
+{
+"word": "saved",
+"start": 0.555,
+"end": 0.921
+},
+{
+"word": "for",
+"start": 0.921,
+"end": 1.165
+},
+{
+"word": "three",
+"start": 1.165,
+"end": 1.531
+},
+{
+"word": "months",
+"start": 1.531,
+"end": 1.957
+},
+{
+"word": "to",
+"start": 1.957,
+"end": 2.14
+},
+{
+"word": "watch",
+"start": 2.14,
+"end": 2.506
+},
+{
+"word": "the",
+"start": 2.506,
+"end": 2.75
+},
+{
+"word": "big",
+"start": 2.75,
+"end": 2.994
+},
+{
+"word": "match.",
+"start": 2.994,
+"end": 3.36
+},
+{
+"word": "Snacks",
+"start": 3.59,
+"end": 4.064
+},
+{
+"word": "ready.",
+"start": 4.064,
+"end": 4.47
+},
+{
+"word": "Fan",
+"start": 4.71,
+"end": 5.127
+},
+{
+"word": "on.",
+"start": 5.127,
+"end": 5.44
+},
+{
+"word": "Phone",
+"start": 5.61,
+"end": 6.03
+},
+{
+"word": "charged.",
+"start": 6.03,
+"end": 6.59
+},
+{
+"word": "Kick-off",
+"start": 6.94,
+"end": 7.581
+},
+{
+"word": "in",
+"start": 7.581,
+"end": 7.795
+},
+{
+"word": "ten",
+"start": 7.795,
+"end": 8.08
+},
+{
+"word": "seconds.",
+"start": 8.08,
+"end": 8.65
+},
+{
+"word": "Ten.",
+"start": 8.93,
+"end": 9.36
+},
+{
+"word": "Nine.",
+"start": 9.73,
+"end": 10.29
+},
+{
+"word": "Eight...",
+"start": 10.62,
+"end": 11.07
+},
+{
+"word": "And",
+"start": 11.54,
+"end": 11.758
+},
+{
+"word": "then,",
+"start": 11.758,
+"end": 12.03
+},
+{
+"word": "NEPA",
+"start": 12.39,
+"end": 12.649
+},
+{
+"word": "took",
+"start": 12.649,
+"end": 12.909
+},
+{
+"word": "light.",
+"start": 12.909,
+"end": 13.22
+},
+{
+"word": "Somewhere",
+"start": 13.66,
+"end": 14.293
+},
+{
+"word": "in",
+"start": 14.293,
+"end": 14.483
+},
+{
+"word": "Lagos,",
+"start": 14.483,
+"end": 14.863
+},
+{
+"word": "a",
+"start": 14.863,
+"end": 14.99
+},
+{
+"word": "whole",
+"start": 14.99,
+"end": 15.37
+},
+{
+"word": "street",
+"start": 15.37,
+"end": 15.813
+},
+{
+"word": "screamed",
+"start": 15.813,
+"end": 16.383
+},
+{
+"word": "at",
+"start": 16.383,
+"end": 16.573
+},
+{
+"word": "the",
+"start": 16.573,
+"end": 16.827
+},
+{
+"word": "same",
+"start": 16.827,
+"end": 17.143
+},
+{
+"word": "time.",
+"start": 17.143,
+"end": 17.46
+}
+],
+"alignment": "estimated from pauses; no forced aligner available"
+}

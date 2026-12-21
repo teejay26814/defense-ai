@@ -1,0 +1,3757 @@
+{
+  "fingerprint": "a20fe10df08a7e4a3bd745d9a54643a6d4d585f1e12202701f7a6dcacf8c9b0a",
+  "preview_seconds": 17.61,
+  "output": "/home/user/defense-ai/videos/stickman-test/b3-nepa/output/preview.mp4",
+  "output_sha256": "99e82b3ee01c4ac1298b612b189821d191aac6c4dd437867224f6884afe3f4d4",
+  "original_voice_sha256": "5311ada8e5201fd48e55c06b712ae8a16be69948334e97b64bc67ddc106e78fe",
+  "original_voice_duration": 17.610958,
+  "voice_rate": "unchanged; leading/trailing padding only",
+  "frames": 529,
+  "duration": 17.633333,
+  "cache_hits": 0,
+  "shot_count": 5,
+  "full_decode": "pass",
+  "caption_count": 14,
+  "human_review": "required; technical checks are not acceptance",
+  "inputs": [
+    {
+      "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/narration.wav",
+      "sha256": "5311ada8e5201fd48e55c06b712ae8a16be69948334e97b64bc67ddc106e78fe"
+    },
+    {
+      "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/room-bed.wav",
+      "sha256": "89c599598b10aef2b673cb272881fcbcceb8d675d6f73597be94353b9cabed01"
+    },
+    {
+      "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/sfx/click.wav",
+      "sha256": "cd6aa3ee07f6f7ef5933f5a1f407d84d42be836525202111eedf8098004fef61"
+    },
+    {
+      "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/sfx/impact-bass-1.wav",
+      "sha256": "4e90bdb265d528fb474b4e586a77d54881055d399cc8a9e906c74c70d3e70b31"
+    },
+    {
+      "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/sfx/ping.wav",
+      "sha256": "4186ce392dfec2897bdce5203ab21001bc33c40e182742f223e74cc33626b502"
+    },
+    {
+      "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/sfx/pop.wav",
+      "sha256": "f483946baac154623b090ddc2a81868830bf93c3e4735d0a79cea15cd50446f2"
+    },
+    {
+      "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/street-bed.wav",
+      "sha256": "e07da58b032c73c85c07b5d2e5d2d4050a1e19f1dbce398de1320f0b6d13efd6"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-chair-motion.mp4",
+      "sha256": "5db2b68e1d0797131211ebdd46a907cc362bd65bb2011f7e9056bcf6b3ebbdb4"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-chair.png",
+      "sha256": "d100839c20d61e85716fc0f4e749a157850763ea354114e02dd310af1d0e59ae"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-dog-motion.mp4",
+      "sha256": "d1896ec3b8d13fcce3174b01fbce6446c69c8c978d636506d96278055f2addba"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-dog.png",
+      "sha256": "1129f82587e0b65ed510ac62b471bdb71ce9074fcc056f8fcbda6684d2c78072"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-implementation-board.jpg",
+      "sha256": "59cd4b8d268bed8b38d50180680bb40396c717f6432175006954e3e9fff490ff"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.jpg",
+      "sha256": "91f1c4b4d0ce2976c69093c615aa1c88ed781034dc69ee3bc75ca426d39e0998"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.json",
+      "sha256": "7497540839149321bdbb9cee7f62d579f4a37298a757e26e9ed1480872ce8e74"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.mp4",
+      "sha256": "b0f54650e2c05137269d5e177447e1e0394c81945b5643da5c8c3ffcb2ec10ea"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcase.json",
+      "sha256": "1a0b7d071d0bbf3523e0a4c1e21f6986fc0b06794260559feb19cdfdc8add261"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcases/b3-tv-dog.mp4",
+      "sha256": "66c1c49ded3fc6e37d05e9d6e4d4c3aad3a77e117e36f23ee24bc3da14f7d1be"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcases/b3-tv-night-signal.mp4",
+      "sha256": "d9718e1c3d9c2322639cb4e4804abad0a8dac8ab73d30d4e2177e3cf7e34c178"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/reference-manifest.json",
+      "sha256": "a5150d31d42ab5769b8b8dabe323a41a5db83fe64f1ab016af7d46d1b5cd9fe0"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/fonts/ComicNeue-Bold.ttf",
+      "sha256": "c5949dd254b2b71894f2278368c63378b7fbbdc589df18e64164305135014f38"
+    },
+    {
+      "path": "/root/.claude/skills/directing-stickman-videos/assets/fonts/Poppins-ExtraBold.ttf",
+      "sha256": "5e8a5c3c2a56c3bc1b135645ca9637b9b64dc3fed5fbf85cb5ed144e06bb6d48"
+    }
+  ],
+  "local_motion": {
+    "intervals": [
+      {
+        "id": "s0-jarfill",
+        "start": 0.4,
+        "end": 3.1,
+        "reason": "The jar fills as he saves for months",
+        "changed_pixels": 15867
+      },
+      {
+        "id": "s1-fanblades",
+        "start": 4.7,
+        "end": 6.8,
+        "reason": "The fan switches on and spins",
+        "changed_pixels": 7792
+      },
+      {
+        "id": "s2-glow",
+        "start": 6.95,
+        "end": 7.35,
+        "reason": "The TV comes on for the match",
+        "changed_pixels": 34139
+      },
+      {
+        "id": "s2-tolu",
+        "start": 8.85,
+        "end": 9.68,
+        "reason": "He leans toward the TV as the count drops",
+        "changed_pixels": 2383
+      },
+      {
+        "id": "s2-tolu",
+        "start": 9.7,
+        "end": 10.55,
+        "reason": "He leans toward the TV as the count drops",
+        "changed_pixels": 3415
+      },
+      {
+        "id": "s2-tolu",
+        "start": 10.58,
+        "end": 11.149999999999999,
+        "reason": "He leans toward the TV as the count drops",
+        "changed_pixels": 1122
+      },
+      {
+        "id": "s3-glow",
+        "start": 12.38,
+        "end": 12.44,
+        "reason": "The TV dies when the power goes",
+        "changed_pixels": 35987
+      },
+      {
+        "id": "s3-tolu",
+        "start": 12.4,
+        "end": 12.55,
+        "reason": "He jolts back as the light goes",
+        "changed_pixels": 3515
+      },
+      {
+        "id": "s3-tolu",
+        "start": 12.55,
+        "end": 12.9,
+        "reason": "He jolts back as the light goes",
+        "changed_pixels": 2285
+      },
+      {
+        "id": "s4-win0",
+        "start": 13.9,
+        "end": 13.98,
+        "reason": "This house's light goes out",
+        "changed_pixels": 3217
+      },
+      {
+        "id": "s4-win1",
+        "start": 14.15,
+        "end": 14.23,
+        "reason": "This house's light goes out",
+        "changed_pixels": 3203
+      },
+      {
+        "id": "s4-win2",
+        "start": 14.4,
+        "end": 14.48,
+        "reason": "This house's light goes out",
+        "changed_pixels": 3205
+      },
+      {
+        "id": "s4-win3",
+        "start": 14.65,
+        "end": 14.71,
+        "reason": "This house's light goes out",
+        "changed_pixels": 3262
+      },
+      {
+        "id": "s4-p0",
+        "start": 15.299999999999999,
+        "end": 15.549999999999999,
+        "reason": "Neighbours burst out and jump in frustration",
+        "changed_pixels": 2352
+      }
+    ],
+    "windows": [
+      {
+        "start": 0,
+        "end": 2.25,
+        "id": "s0-jarfill",
+        "changed_pixels": 12704
+      },
+      {
+        "start": 0.25,
+        "end": 2.5,
+        "id": "s0-jarfill",
+        "changed_pixels": 14522
+      },
+      {
+        "start": 0.5,
+        "end": 2.75,
+        "id": "s0-jarfill",
+        "changed_pixels": 15740
+      },
+      {
+        "start": 0.75,
+        "end": 3,
+        "id": "s0-jarfill",
+        "changed_pixels": 15867
+      },
+      {
+        "start": 1,
+        "end": 3.25,
+        "id": "s0-jarfill",
+        "changed_pixels": 14541
+      },
+      {
+        "start": 1.25,
+        "end": 3.5,
+        "id": "s0-jarfill",
+        "changed_pixels": 12715
+      },
+      {
+        "start": 1.5,
+        "end": 3.75,
+        "id": "s0-jarfill",
+        "changed_pixels": 10635
+      },
+      {
+        "start": 1.75,
+        "end": 4,
+        "id": "s0-jarfill",
+        "changed_pixels": 8337
+      },
+      {
+        "start": 2,
+        "end": 4.25,
+        "id": "s0-jarfill",
+        "changed_pixels": 6126
+      },
+      {
+        "start": 2.25,
+        "end": 4.5,
+        "id": "s0-jarfill",
+        "changed_pixels": 3945
+      },
+      {
+        "start": 2.5,
+        "end": 4.75,
+        "id": "s0-jarfill",
+        "changed_pixels": 2223
+      },
+      {
+        "start": 2.75,
+        "end": 5,
+        "id": "s0-jarfill",
+        "changed_pixels": 868
+      },
+      {
+        "start": 3,
+        "end": 5.25,
+        "id": "s0-jarfill",
+        "changed_pixels": 134
+      },
+      {
+        "start": 3.25,
+        "end": 5.5,
+        "id": "s1-fanblades",
+        "changed_pixels": 6504
+      },
+      {
+        "start": 3.5,
+        "end": 5.75,
+        "id": "s1-fanblades",
+        "changed_pixels": 6402
+      },
+      {
+        "start": 3.75,
+        "end": 6,
+        "id": "s1-fanblades",
+        "changed_pixels": 7469
+      },
+      {
+        "start": 4,
+        "end": 6.25,
+        "id": "s1-fanblades",
+        "changed_pixels": 7775
+      },
+      {
+        "start": 4.25,
+        "end": 6.5,
+        "id": "s1-fanblades",
+        "changed_pixels": 7774
+      },
+      {
+        "start": 4.5,
+        "end": 6.75,
+        "id": "s1-fanblades",
+        "changed_pixels": 7772
+      },
+      {
+        "start": 4.75,
+        "end": 7,
+        "id": "s1-fanblades",
+        "changed_pixels": 7694
+      },
+      {
+        "start": 5,
+        "end": 7.25,
+        "id": "s1-fanblades",
+        "changed_pixels": 6894
+      },
+      {
+        "start": 5.25,
+        "end": 7.5,
+        "id": "s1-fanblades",
+        "changed_pixels": 7792
+      },
+      {
+        "start": 5.5,
+        "end": 7.75,
+        "id": "s1-fanblades",
+        "changed_pixels": 6303
+      },
+      {
+        "start": 5.75,
+        "end": 8,
+        "id": "s1-fanblades",
+        "changed_pixels": 6411
+      },
+      {
+        "start": 6,
+        "end": 8.25,
+        "id": "s1-fanblades",
+        "changed_pixels": 7349
+      },
+      {
+        "start": 6.25,
+        "end": 8.5,
+        "id": "s1-fanblades",
+        "changed_pixels": 7582
+      },
+      {
+        "start": 6.5,
+        "end": 8.75,
+        "id": "s1-fanblades",
+        "changed_pixels": 7774
+      },
+      {
+        "start": 6.75,
+        "end": 9,
+        "id": "s1-fanblades",
+        "changed_pixels": 966
+      },
+      {
+        "start": 7,
+        "end": 9.25,
+        "id": "s2-glow",
+        "changed_pixels": 34139
+      },
+      {
+        "start": 7.25,
+        "end": 9.5,
+        "id": "s2-glow",
+        "changed_pixels": 5997
+      },
+      {
+        "start": 7.5,
+        "end": 9.75,
+        "id": "s2-tolu",
+        "changed_pixels": 2383
+      },
+      {
+        "start": 7.75,
+        "end": 10,
+        "id": "s2-tolu",
+        "changed_pixels": 2383
+      },
+      {
+        "start": 8,
+        "end": 10.25,
+        "id": "s2-tolu",
+        "changed_pixels": 2383
+      },
+      {
+        "start": 8.25,
+        "end": 10.5,
+        "id": "s2-tolu",
+        "changed_pixels": 2383
+      },
+      {
+        "start": 8.5,
+        "end": 10.75,
+        "id": "s2-tolu",
+        "changed_pixels": 2383
+      },
+      {
+        "start": 8.75,
+        "end": 11,
+        "id": "s2-tolu",
+        "changed_pixels": 2383
+      },
+      {
+        "start": 9,
+        "end": 11.25,
+        "id": "s2-tolu",
+        "changed_pixels": 2320
+      },
+      {
+        "start": 9.25,
+        "end": 11.5,
+        "id": "s2-tolu",
+        "changed_pixels": 1938
+      },
+      {
+        "start": 9.5,
+        "end": 11.75,
+        "id": "s2-tolu",
+        "changed_pixels": 1273
+      },
+      {
+        "start": 9.75,
+        "end": 12,
+        "id": "s2-tolu",
+        "changed_pixels": 3415
+      },
+      {
+        "start": 10,
+        "end": 12.25,
+        "id": "s2-tolu",
+        "changed_pixels": 2583
+      },
+      {
+        "start": 10.25,
+        "end": 12.5,
+        "id": "s2-tolu",
+        "changed_pixels": 1678
+      },
+      {
+        "start": 10.5,
+        "end": 12.75,
+        "id": "s2-tolu",
+        "changed_pixels": 770
+      },
+      {
+        "start": 10.75,
+        "end": 13,
+        "id": "s2-tolu",
+        "changed_pixels": 1122
+      },
+      {
+        "start": 11,
+        "end": 13.25,
+        "id": "s2-tolu",
+        "changed_pixels": 489
+      },
+      {
+        "start": 11.25,
+        "end": 13.5,
+        "id": "s3-glow",
+        "changed_pixels": 35987
+      },
+      {
+        "start": 11.5,
+        "end": 13.75,
+        "id": "s3-glow",
+        "changed_pixels": 35987
+      },
+      {
+        "start": 11.75,
+        "end": 14,
+        "id": "s3-glow",
+        "changed_pixels": 35987
+      },
+      {
+        "start": 12,
+        "end": 14.25,
+        "id": "s3-glow",
+        "changed_pixels": 35987
+      },
+      {
+        "start": 12.25,
+        "end": 14.5,
+        "id": "s3-glow",
+        "changed_pixels": 35987
+      },
+      {
+        "start": 12.5,
+        "end": 14.75,
+        "id": "s3-tolu",
+        "changed_pixels": 3515
+      },
+      {
+        "start": 12.75,
+        "end": 15,
+        "id": "s3-tolu",
+        "changed_pixels": 2285
+      },
+      {
+        "start": 13,
+        "end": 15.25,
+        "id": "s4-win0",
+        "changed_pixels": 3217
+      },
+      {
+        "start": 13.25,
+        "end": 15.5,
+        "id": "s4-win0",
+        "changed_pixels": 3217
+      },
+      {
+        "start": 13.5,
+        "end": 15.75,
+        "id": "s4-win0",
+        "changed_pixels": 3217
+      },
+      {
+        "start": 13.75,
+        "end": 16,
+        "id": "s4-win0",
+        "changed_pixels": 3217
+      },
+      {
+        "start": 14,
+        "end": 16.25,
+        "id": "s4-win1",
+        "changed_pixels": 3203
+      },
+      {
+        "start": 14.25,
+        "end": 16.5,
+        "id": "s4-win2",
+        "changed_pixels": 3205
+      },
+      {
+        "start": 14.5,
+        "end": 16.75,
+        "id": "s4-win3",
+        "changed_pixels": 3262
+      },
+      {
+        "start": 14.75,
+        "end": 17,
+        "id": "s4-p0",
+        "changed_pixels": 2352
+      },
+      {
+        "start": 15,
+        "end": 17.25,
+        "id": "s4-p0",
+        "changed_pixels": 2352
+      },
+      {
+        "start": 15.25,
+        "end": 17.5,
+        "id": "s4-p0",
+        "changed_pixels": 2352
+      },
+      {
+        "start": 15.36,
+        "end": 17.61,
+        "id": "s4-p0",
+        "changed_pixels": 2163
+      }
+    ],
+    "sample_step": 0.25,
+    "max_window": 2.25,
+    "limits": "Bounded isolated-layer pixel change, with text/shadows excluded and ancestors frozen; geometry is conservative. Causal action, final visibility/occlusion, semantic captions and sound still require playback review"
+  },
+  "portrait": {
+    "status": "bounded_diagnostic_pass",
+    "preset": "b123-native-portrait-v1",
+    "sample_step": 0.25,
+    "pixel_difference_threshold": 3,
+    "raster_boundary_tolerance_px": 1,
+    "transparent_alpha_threshold": 0.02,
+    "shots": [
+      {
+        "id": "shot-0",
+        "sample_count": 40,
+        "samples": [
+          0.008333333333333333,
+          0.25,
+          0.26666666666666666,
+          0.3,
+          0.3333333333333333,
+          0.3666666666666667,
+          0.4,
+          0.43333333333333335,
+          0.5,
+          0.75,
+          0.9666666666666667,
+          1,
+          1.0333333333333334,
+          1.0466666666666666,
+          1.08,
+          1.1133333333333335,
+          1.25,
+          1.4666666666666666,
+          1.5,
+          1.5166666666666666,
+          1.5333333333333334,
+          1.55,
+          1.5833333333333335,
+          1.75,
+          2,
+          2.166666666666667,
+          2.2,
+          2.2333333333333334,
+          2.2466666666666666,
+          2.25,
+          2.28,
+          2.313333333333333,
+          2.5,
+          2.75,
+          3,
+          3.066666666666667,
+          3.1,
+          3.1333333333333333,
+          3.25,
+          3.4916666666666667
+        ],
+        "members": [
+          {
+            "id": "s0-jar",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 4101,
+            "regions": [
+              "s0-jar-region"
+            ]
+          },
+          {
+            "id": "s0-jarfill-part0",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 610,
+            "regions": [
+              "s0-jar-region"
+            ]
+          },
+          {
+            "id": "s0-coin1",
+            "eligible_samples": 14,
+            "observed_samples": 14,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 1.0466666666666666,
+            "minimum_composition_pixels": 828,
+            "regions": [
+              "s0-jar-region"
+            ]
+          },
+          {
+            "id": "s0-coin2",
+            "eligible_samples": 11,
+            "observed_samples": 11,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 1.5166666666666666,
+            "last_visible": 2.25,
+            "minimum_composition_pixels": 816,
+            "regions": [
+              "s0-jar-region"
+            ]
+          },
+          {
+            "id": "s0-tolu-part0",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 2175,
+            "regions": [
+              "s0-tolu-keep"
+            ]
+          },
+          {
+            "id": "s0-tolu-part1",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 2826,
+            "regions": [
+              "s0-tolu-keep"
+            ]
+          },
+          {
+            "id": "s0-tolu-part2",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 972,
+            "regions": [
+              "s0-tolu-keep"
+            ]
+          },
+          {
+            "id": "s0-tolu-part3",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 965,
+            "regions": [
+              "s0-tolu-keep"
+            ]
+          },
+          {
+            "id": "s0-tolu-part4",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 1191,
+            "regions": [
+              "s0-tolu-keep"
+            ]
+          },
+          {
+            "id": "s0-tolu-part5",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 1189,
+            "regions": [
+              "s0-tolu-keep"
+            ]
+          },
+          {
+            "id": "s0-label",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 0.008333333333333333,
+            "last_visible": 3.4916666666666667,
+            "minimum_composition_pixels": 1925,
+            "regions": [
+              "s0-label-keep"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shot-1",
+        "sample_count": 32,
+        "samples": [
+          3.5083333333333333,
+          3.566666666666667,
+          3.6,
+          3.6333333333333333,
+          3.75,
+          4,
+          4.066666666666666,
+          4.1,
+          4.133333333333333,
+          4.25,
+          4.5,
+          4.666666666666667,
+          4.7,
+          4.733333333333333,
+          4.75,
+          5,
+          5.25,
+          5.5,
+          5.566666666666666,
+          5.6,
+          5.633333333333333,
+          5.75,
+          6,
+          6.25,
+          6.466666666666667,
+          6.5,
+          6.533333333333333,
+          6.75,
+          6.766666666666667,
+          6.8,
+          6.833333333333333,
+          6.841666666666666
+        ],
+        "members": [
+          {
+            "id": "s1-bowl-part0",
+            "eligible_samples": 28,
+            "observed_samples": 28,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.75,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 243,
+            "regions": [
+              "s1-bowl-region"
+            ]
+          },
+          {
+            "id": "s1-bowl-part1",
+            "eligible_samples": 28,
+            "observed_samples": 28,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.75,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 67,
+            "regions": [
+              "s1-bowl-region"
+            ]
+          },
+          {
+            "id": "s1-bowl-part2",
+            "eligible_samples": 28,
+            "observed_samples": 28,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.75,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 65,
+            "regions": [
+              "s1-bowl-region"
+            ]
+          },
+          {
+            "id": "s1-bowl-part3",
+            "eligible_samples": 28,
+            "observed_samples": 28,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.75,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 65,
+            "regions": [
+              "s1-bowl-region"
+            ]
+          },
+          {
+            "id": "s1-fanblades-part0",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 1223,
+            "regions": [
+              "s1-fan-region"
+            ]
+          },
+          {
+            "id": "s1-fanblades-part1",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 1221,
+            "regions": [
+              "s1-fan-region"
+            ]
+          },
+          {
+            "id": "s1-fanblades-part2",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 1220,
+            "regions": [
+              "s1-fan-region"
+            ]
+          },
+          {
+            "id": "s1-fanblades-part3",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 1221,
+            "regions": [
+              "s1-fan-region"
+            ]
+          },
+          {
+            "id": "s1-phone",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 8512,
+            "regions": [
+              "s1-phone-region"
+            ]
+          },
+          {
+            "id": "s1-phonebar-part0",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 1130,
+            "regions": [
+              "s1-phone-region"
+            ]
+          },
+          {
+            "id": "s1-tv",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 11914,
+            "regions": [
+              "s1-tv-keep"
+            ]
+          },
+          {
+            "id": "s1-screen",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 36917,
+            "regions": [
+              "s1-screen-keep"
+            ]
+          },
+          {
+            "id": "s1-tvneck",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 1305,
+            "regions": [
+              "s1-tvneck-keep"
+            ]
+          },
+          {
+            "id": "s1-fanpole",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 3183,
+            "regions": [
+              "s1-fanpole-keep"
+            ]
+          },
+          {
+            "id": "s1-fanhub",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 68,
+            "regions": [
+              "s1-fanhub-keep"
+            ]
+          },
+          {
+            "id": "s1-tolu-part0",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 2182,
+            "regions": [
+              "s1-tolu-keep"
+            ]
+          },
+          {
+            "id": "s1-tolu-part1",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 2707,
+            "regions": [
+              "s1-tolu-keep"
+            ]
+          },
+          {
+            "id": "s1-tolu-part2",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 963,
+            "regions": [
+              "s1-tolu-keep"
+            ]
+          },
+          {
+            "id": "s1-tolu-part3",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 821,
+            "regions": [
+              "s1-tolu-keep"
+            ]
+          },
+          {
+            "id": "s1-tolu-part4",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 980,
+            "regions": [
+              "s1-tolu-keep"
+            ]
+          },
+          {
+            "id": "s1-tolu-part5",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 3.5083333333333333,
+            "last_visible": 6.841666666666666,
+            "minimum_composition_pixels": 957,
+            "regions": [
+              "s1-tolu-keep"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shot-2",
+        "sample_count": 44,
+        "samples": [
+          6.858333333333333,
+          6.916666666666666,
+          6.949999999999999,
+          6.9833333333333325,
+          7.1,
+          7.316666666666666,
+          7.35,
+          7.383333333333333,
+          7.6,
+          7.85,
+          8.1,
+          8.35,
+          8.6,
+          8.816666666666666,
+          8.85,
+          8.883333333333333,
+          8.936666666666666,
+          8.969999999999999,
+          9.003333333333332,
+          9.1,
+          9.35,
+          9.6,
+          9.696666666666667,
+          9.73,
+          9.763333333333334,
+          9.816666666666666,
+          9.85,
+          9.883333333333333,
+          10.1,
+          10.35,
+          10.496666666666666,
+          10.53,
+          10.563333333333333,
+          10.6,
+          10.616666666666665,
+          10.649999999999999,
+          10.683333333333332,
+          10.85,
+          11.1,
+          11.116666666666665,
+          11.149999999999999,
+          11.183333333333332,
+          11.35,
+          11.491666666666667
+        ],
+        "members": [
+          {
+            "id": "s2-glow",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 1615,
+            "regions": [
+              "s2-tv-region"
+            ]
+          },
+          {
+            "id": "s2-pitch-part0",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 7.1,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 2488,
+            "regions": [
+              "s2-tv-region"
+            ]
+          },
+          {
+            "id": "s2-pitch-part1",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 7.1,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 216,
+            "regions": [
+              "s2-tv-region"
+            ]
+          },
+          {
+            "id": "s2-pitch-part2",
+            "eligible_samples": 40,
+            "observed_samples": 40,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 7.1,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 114,
+            "regions": [
+              "s2-tv-region"
+            ]
+          },
+          {
+            "id": "s2-n10-word",
+            "eligible_samples": 9,
+            "observed_samples": 9,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 8.85,
+            "last_visible": 9.696666666666667,
+            "minimum_composition_pixels": 1894,
+            "regions": [
+              "s2-tv-region"
+            ]
+          },
+          {
+            "id": "s2-n9-word",
+            "eligible_samples": 9,
+            "observed_samples": 9,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 9.73,
+            "last_visible": 10.53,
+            "minimum_composition_pixels": 1164,
+            "regions": [
+              "s2-tv-region"
+            ]
+          },
+          {
+            "id": "s2-n8-word",
+            "eligible_samples": 12,
+            "observed_samples": 12,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 10.563333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 1261,
+            "regions": [
+              "s2-tv-region"
+            ]
+          },
+          {
+            "id": "s2-tolu-part0",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 2170,
+            "regions": [
+              "s2-tolu-region"
+            ]
+          },
+          {
+            "id": "s2-tolu-part1",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 2702,
+            "regions": [
+              "s2-tolu-region"
+            ]
+          },
+          {
+            "id": "s2-tolu-part2",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 957,
+            "regions": [
+              "s2-tolu-region"
+            ]
+          },
+          {
+            "id": "s2-tolu-part3",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 810,
+            "regions": [
+              "s2-tolu-region"
+            ]
+          },
+          {
+            "id": "s2-tolu-part4",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 971,
+            "regions": [
+              "s2-tolu-region"
+            ]
+          },
+          {
+            "id": "s2-tolu-part5",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 954,
+            "regions": [
+              "s2-tolu-region"
+            ]
+          },
+          {
+            "id": "s2-tv",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 11910,
+            "regions": [
+              "s2-tv-keep"
+            ]
+          },
+          {
+            "id": "s2-screen",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 31508,
+            "regions": [
+              "s2-screen-keep"
+            ]
+          },
+          {
+            "id": "s2-tvneck",
+            "eligible_samples": 44,
+            "observed_samples": 44,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 6.858333333333333,
+            "last_visible": 11.491666666666667,
+            "minimum_composition_pixels": 1305,
+            "regions": [
+              "s2-tvneck-keep"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shot-3",
+        "sample_count": 32,
+        "samples": [
+          11.5,
+          11.508333333333333,
+          11.533333333333333,
+          11.75,
+          12,
+          12.25,
+          12.346666666666668,
+          12.366666666666667,
+          12.38,
+          12.4,
+          12.406666666666666,
+          12.413333333333334,
+          12.416666666666666,
+          12.433333333333334,
+          12.44,
+          12.45,
+          12.466666666666667,
+          12.473333333333333,
+          12.483333333333333,
+          12.5,
+          12.516666666666667,
+          12.533333333333333,
+          12.55,
+          12.583333333333334,
+          12.75,
+          12.866666666666667,
+          12.9,
+          12.933333333333334,
+          13,
+          13.25,
+          13.5,
+          13.591666666666667
+        ],
+        "members": [
+          {
+            "id": "s3-glow",
+            "eligible_samples": 19,
+            "observed_samples": 19,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 12.483333333333333,
+            "minimum_composition_pixels": 916,
+            "regions": [
+              "s3-tv-region"
+            ]
+          },
+          {
+            "id": "s3-tolu-part0",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 2149,
+            "regions": [
+              "s3-tolu-region"
+            ]
+          },
+          {
+            "id": "s3-tolu-part1",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 2681,
+            "regions": [
+              "s3-tolu-region"
+            ]
+          },
+          {
+            "id": "s3-tolu-part2",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 939,
+            "regions": [
+              "s3-tolu-region"
+            ]
+          },
+          {
+            "id": "s3-tolu-part3",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 794,
+            "regions": [
+              "s3-tolu-region"
+            ]
+          },
+          {
+            "id": "s3-tolu-part4",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 962,
+            "regions": [
+              "s3-tolu-region"
+            ]
+          },
+          {
+            "id": "s3-tolu-part5",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 939,
+            "regions": [
+              "s3-tolu-region"
+            ]
+          },
+          {
+            "id": "s3-tv",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 11896,
+            "regions": [
+              "s3-tv-keep"
+            ]
+          },
+          {
+            "id": "s3-screen",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 34627,
+            "regions": [
+              "s3-screen-keep"
+            ]
+          },
+          {
+            "id": "s3-tvneck",
+            "eligible_samples": 32,
+            "observed_samples": 32,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 11.5,
+            "last_visible": 13.591666666666667,
+            "minimum_composition_pixels": 1305,
+            "regions": [
+              "s3-tvneck-keep"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shot-4",
+        "sample_count": 118,
+        "samples": [
+          13.6,
+          13.608333333333333,
+          13.633333333333333,
+          13.85,
+          13.866666666666667,
+          13.9,
+          13.933333333333334,
+          13.946666666666667,
+          13.98,
+          14.013333333333334,
+          14.1,
+          14.116666666666667,
+          14.15,
+          14.183333333333334,
+          14.196666666666667,
+          14.23,
+          14.263333333333334,
+          14.35,
+          14.366666666666667,
+          14.4,
+          14.433333333333334,
+          14.446666666666667,
+          14.48,
+          14.513333333333334,
+          14.6,
+          14.616666666666667,
+          14.65,
+          14.683333333333334,
+          14.696666666666667,
+          14.73,
+          14.763333333333334,
+          14.85,
+          15.1,
+          15.166666666666666,
+          15.2,
+          15.233333333333333,
+          15.266666666666666,
+          15.286666666666667,
+          15.299999999999999,
+          15.32,
+          15.333333333333332,
+          15.35,
+          15.353333333333333,
+          15.386666666666667,
+          15.406666666666666,
+          15.42,
+          15.44,
+          15.453333333333333,
+          15.473333333333333,
+          15.506666666666666,
+          15.516666666666666,
+          15.526666666666666,
+          15.54,
+          15.549999999999999,
+          15.559999999999999,
+          15.566666666666666,
+          15.573333333333332,
+          15.583333333333332,
+          15.593333333333332,
+          15.6,
+          15.626666666666667,
+          15.633333333333333,
+          15.636666666666667,
+          15.66,
+          15.67,
+          15.693333333333333,
+          15.703333333333333,
+          15.756666666666666,
+          15.766666666666667,
+          15.79,
+          15.8,
+          15.823333333333332,
+          15.833333333333334,
+          15.85,
+          15.876666666666667,
+          15.886666666666667,
+          15.91,
+          15.92,
+          15.943333333333333,
+          15.953333333333333,
+          16.006666666666664,
+          16.016666666666666,
+          16.04,
+          16.05,
+          16.073333333333334,
+          16.083333333333336,
+          16.1,
+          16.126666666666665,
+          16.136666666666667,
+          16.16,
+          16.17,
+          16.193333333333335,
+          16.203333333333337,
+          16.256666666666664,
+          16.266666666666666,
+          16.29,
+          16.3,
+          16.323333333333334,
+          16.333333333333336,
+          16.35,
+          16.376666666666665,
+          16.386666666666667,
+          16.41,
+          16.42,
+          16.443333333333335,
+          16.453333333333337,
+          16.506666666666664,
+          16.54,
+          16.573333333333334,
+          16.6,
+          16.626666666666665,
+          16.66,
+          16.693333333333335,
+          16.85,
+          17.1,
+          17.35,
+          17.6,
+          17.601666666666667
+        ],
+        "members": [
+          {
+            "id": "s4-win0",
+            "eligible_samples": 8,
+            "observed_samples": 8,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 13.6,
+            "last_visible": 13.946666666666667,
+            "minimum_composition_pixels": 1861,
+            "regions": [
+              "s4-windows"
+            ]
+          },
+          {
+            "id": "s4-win1",
+            "eligible_samples": 15,
+            "observed_samples": 15,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 13.6,
+            "last_visible": 14.196666666666667,
+            "minimum_composition_pixels": 1827,
+            "regions": [
+              "s4-windows"
+            ]
+          },
+          {
+            "id": "s4-win2",
+            "eligible_samples": 22,
+            "observed_samples": 22,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 13.6,
+            "last_visible": 14.446666666666667,
+            "minimum_composition_pixels": 1829,
+            "regions": [
+              "s4-windows"
+            ]
+          },
+          {
+            "id": "s4-win3",
+            "eligible_samples": 29,
+            "observed_samples": 29,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 13.6,
+            "last_visible": 14.696666666666667,
+            "minimum_composition_pixels": 1827,
+            "regions": [
+              "s4-windows"
+            ]
+          },
+          {
+            "id": "s4-p0-part0",
+            "eligible_samples": 83,
+            "observed_samples": 83,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.233333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 400,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p0-part1",
+            "eligible_samples": 83,
+            "observed_samples": 83,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.233333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 525,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p0-part2",
+            "eligible_samples": 83,
+            "observed_samples": 83,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.233333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 186,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p0-part3",
+            "eligible_samples": 83,
+            "observed_samples": 83,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.233333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 185,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p0-part4",
+            "eligible_samples": 83,
+            "observed_samples": 83,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.233333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 227,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p0-part5",
+            "eligible_samples": 83,
+            "observed_samples": 83,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.233333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 226,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p1-part0",
+            "eligible_samples": 78,
+            "observed_samples": 78,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.333333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 373,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p1-part1",
+            "eligible_samples": 78,
+            "observed_samples": 78,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.333333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 527,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p1-part2",
+            "eligible_samples": 78,
+            "observed_samples": 78,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.333333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 189,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p1-part3",
+            "eligible_samples": 78,
+            "observed_samples": 78,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.333333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 184,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p1-part4",
+            "eligible_samples": 78,
+            "observed_samples": 78,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.333333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 229,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p1-part5",
+            "eligible_samples": 78,
+            "observed_samples": 78,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.333333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 226,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p2-part0",
+            "eligible_samples": 71,
+            "observed_samples": 71,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.453333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 370,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p2-part1",
+            "eligible_samples": 71,
+            "observed_samples": 71,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.453333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 524,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p2-part2",
+            "eligible_samples": 71,
+            "observed_samples": 71,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.453333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 190,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p2-part3",
+            "eligible_samples": 71,
+            "observed_samples": 71,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.453333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 182,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p2-part4",
+            "eligible_samples": 71,
+            "observed_samples": 71,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.453333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 225,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p2-part5",
+            "eligible_samples": 71,
+            "observed_samples": 71,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.453333333333333,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 225,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p3-part0",
+            "eligible_samples": 62,
+            "observed_samples": 62,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.573333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 373,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p3-part1",
+            "eligible_samples": 62,
+            "observed_samples": 62,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.573333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 513,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p3-part2",
+            "eligible_samples": 62,
+            "observed_samples": 62,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.573333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 191,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p3-part3",
+            "eligible_samples": 62,
+            "observed_samples": 62,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.573333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 182,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p3-part4",
+            "eligible_samples": 62,
+            "observed_samples": 62,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.573333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 224,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-p3-part5",
+            "eligible_samples": 62,
+            "observed_samples": 62,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.573333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 223,
+            "regions": [
+              "s4-people"
+            ]
+          },
+          {
+            "id": "s4-scream-word",
+            "eligible_samples": 78,
+            "observed_samples": 78,
+            "occluded_samples": 0,
+            "occlusion_intervals": [],
+            "first_visible": 15.333333333333332,
+            "last_visible": 17.601666666666667,
+            "minimum_composition_pixels": 4096,
+            "regions": [
+              "s4-people"
+            ]
+          }
+        ]
+      }
+    ],
+    "limits": "Bounded authored-key/visibility and 0.25s paint sampling, not every encoded frame. Occlusion intervals join consecutive occluded eligible samples; their start/end are sample times, not verified continuous or exact occlusion boundaries. Actual isolated ink fit and at least one nonzero full-composition contribution per eligible member do not prove readable partial occlusion, causal contact, natural acting or aesthetic/sample equivalence. Review the complete final video at its intended phone size and actual sound."
+  },
+  "audio_tracks": {
+    "ambience": 2,
+    "dialogue": 0,
+    "file_sfx": 4,
+    "cuts": 1
+  },
+  "reference_review": {
+    "schema": 1,
+    "status": "pending_independent_review",
+    "style": "B3",
+    "output": "/home/user/defense-ai/videos/stickman-test/b3-nepa/output/preview.mp4",
+    "output_sha256": "99e82b3ee01c4ac1298b612b189821d191aac6c4dd437867224f6884afe3f4d4",
+    "project_fingerprint": "a20fe10df08a7e4a3bd745d9a54643a6d4d585f1e12202701f7a6dcacf8c9b0a",
+    "project_inputs": {
+      "file": "/home/user/defense-ai/videos/stickman-test/b3-nepa/project.json",
+      "inputs": [
+        {
+          "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/narration.wav",
+          "sha256": "5311ada8e5201fd48e55c06b712ae8a16be69948334e97b64bc67ddc106e78fe"
+        },
+        {
+          "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/room-bed.wav",
+          "sha256": "89c599598b10aef2b673cb272881fcbcceb8d675d6f73597be94353b9cabed01"
+        },
+        {
+          "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/sfx/click.wav",
+          "sha256": "cd6aa3ee07f6f7ef5933f5a1f407d84d42be836525202111eedf8098004fef61"
+        },
+        {
+          "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/sfx/impact-bass-1.wav",
+          "sha256": "4e90bdb265d528fb474b4e586a77d54881055d399cc8a9e906c74c70d3e70b31"
+        },
+        {
+          "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/sfx/ping.wav",
+          "sha256": "4186ce392dfec2897bdce5203ab21001bc33c40e182742f223e74cc33626b502"
+        },
+        {
+          "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/sfx/pop.wav",
+          "sha256": "f483946baac154623b090ddc2a81868830bf93c3e4735d0a79cea15cd50446f2"
+        },
+        {
+          "path": "/home/user/defense-ai/videos/stickman-test/b3-nepa/street-bed.wav",
+          "sha256": "e07da58b032c73c85c07b5d2e5d2d4050a1e19f1dbce398de1320f0b6d13efd6"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-chair-motion.mp4",
+          "sha256": "5db2b68e1d0797131211ebdd46a907cc362bd65bb2011f7e9056bcf6b3ebbdb4"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-chair.png",
+          "sha256": "d100839c20d61e85716fc0f4e749a157850763ea354114e02dd310af1d0e59ae"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-dog-motion.mp4",
+          "sha256": "d1896ec3b8d13fcce3174b01fbce6446c69c8c978d636506d96278055f2addba"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-dog.png",
+          "sha256": "1129f82587e0b65ed510ac62b471bdb71ce9074fcc056f8fcbda6684d2c78072"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-implementation-board.jpg",
+          "sha256": "59cd4b8d268bed8b38d50180680bb40396c717f6432175006954e3e9fff490ff"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.jpg",
+          "sha256": "91f1c4b4d0ce2976c69093c615aa1c88ed781034dc69ee3bc75ca426d39e0998"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.json",
+          "sha256": "7497540839149321bdbb9cee7f62d579f4a37298a757e26e9ed1480872ce8e74"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.mp4",
+          "sha256": "b0f54650e2c05137269d5e177447e1e0394c81945b5643da5c8c3ffcb2ec10ea"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcase.json",
+          "sha256": "1a0b7d071d0bbf3523e0a4c1e21f6986fc0b06794260559feb19cdfdc8add261"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcases/b3-tv-dog.mp4",
+          "sha256": "66c1c49ded3fc6e37d05e9d6e4d4c3aad3a77e117e36f23ee24bc3da14f7d1be"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcases/b3-tv-night-signal.mp4",
+          "sha256": "d9718e1c3d9c2322639cb4e4804abad0a8dac8ab73d30d4e2177e3cf7e34c178"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/reference-manifest.json",
+          "sha256": "a5150d31d42ab5769b8b8dabe323a41a5db83fe64f1ab016af7d46d1b5cd9fe0"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/fonts/ComicNeue-Bold.ttf",
+          "sha256": "c5949dd254b2b71894f2278368c63378b7fbbdc589df18e64164305135014f38"
+        },
+        {
+          "path": "/root/.claude/skills/directing-stickman-videos/assets/fonts/Poppins-ExtraBold.ttf",
+          "sha256": "5e8a5c3c2a56c3bc1b135645ca9637b9b64dc3fed5fbf85cb5ed144e06bb6d48"
+        }
+      ]
+    },
+    "plan_sha256": "7fd4a3f1b5411c8c717431028727e843332e138800e3d89679b7fcef99027132",
+    "scope": {
+      "start": 0,
+      "end": 17.61
+    },
+    "metadata": {
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "average_fps": 30,
+      "duration": 17.633333,
+      "frames": 529,
+      "frame_timing_sha256": "5c9ad0c613a8b656f15ab7bfa4d650afa9906e79a1849a797422d70fca937484",
+      "max_step_error": 6.666666701946045e-7,
+      "video_codec": "h264",
+      "audio": [
+        {
+          "codec": "aac",
+          "sample_rate": 24000,
+          "channels": 1
+        }
+      ]
+    },
+    "plan": {
+      "schema": 1,
+      "style": "B3",
+      "author_id": "claude-code-session",
+      "capability": {
+        "environment": "Claude Code cloud container: headless, no audio playback, no forced aligner",
+        "limitations": [
+          {
+            "capability": "listen to the encoded sound",
+            "impact": "sound and voice review stays pending",
+            "observed": "this environment has no audio playback; only levels can be measured"
+          },
+          {
+            "capability": "forced word alignment",
+            "impact": "word times are estimated from pauses inside each phrase",
+            "observed": "Whisper models cannot download here and Gemini transcription returned 503"
+          },
+          {
+            "capability": "private B3 original for comparison",
+            "impact": "compared only against the bundled public samples",
+            "observed": "not available"
+          }
+        ],
+        "mode": "limited"
+      },
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "scope_start": 0,
+      "scope_end": 17.61,
+      "frame_count": 529,
+      "shots": [
+        {
+          "id": "shot-0",
+          "index": 0,
+          "source_id": "shot-0",
+          "start": 0,
+          "end": 3.5,
+          "start_frame": 0,
+          "end_frame": 105,
+          "phases": {
+            "start": 0,
+            "mid": 52,
+            "end": 104
+          },
+          "shot_sha256": "7fbb5a772566ac9073d79a99977b424547e8fdfd28f19a633db10b50e5ed69d5"
+        },
+        {
+          "id": "shot-1",
+          "index": 1,
+          "source_id": "shot-1",
+          "start": 3.5,
+          "end": 6.85,
+          "start_frame": 105,
+          "end_frame": 206,
+          "phases": {
+            "start": 105,
+            "mid": 155,
+            "end": 205
+          },
+          "shot_sha256": "f3fd01863b15fc93e8f93e4538be3d440a65d93e339b2b70e0eb8a480716af6e"
+        },
+        {
+          "id": "shot-2",
+          "index": 2,
+          "source_id": "shot-2",
+          "start": 6.85,
+          "end": 11.5,
+          "start_frame": 206,
+          "end_frame": 345,
+          "phases": {
+            "start": 206,
+            "mid": 275,
+            "end": 344
+          },
+          "shot_sha256": "cc81d74e1b8579a603b7aa21150409e326cad1421edde756e79160b08cc05fdc"
+        },
+        {
+          "id": "shot-3",
+          "index": 3,
+          "source_id": "shot-3",
+          "start": 11.5,
+          "end": 13.6,
+          "start_frame": 345,
+          "end_frame": 408,
+          "phases": {
+            "start": 345,
+            "mid": 376,
+            "end": 407
+          },
+          "shot_sha256": "7244614b5a20407687e02d0fe5338d4693dc683b53a472d75a1d1a5e30f916ce"
+        },
+        {
+          "id": "shot-4",
+          "index": 4,
+          "source_id": "shot-4",
+          "start": 13.6,
+          "end": 17.61,
+          "start_frame": 408,
+          "end_frame": 529,
+          "phases": {
+            "start": 408,
+            "mid": 468,
+            "end": 528
+          },
+          "shot_sha256": "0222718270913cbba165e4ab6eb2bdc87d8bf8c3648e2088c7de5437235d494b"
+        }
+      ],
+      "caption_sha256": "c5242f9a606772677ea1653c0d56138702508621458396456b2e7ea3cde6ff58",
+      "reference_ids": [
+        "b3-accepted-dog",
+        "b3-accepted-dog-motion",
+        "b3-accepted-chair",
+        "b3-accepted-chair-motion",
+        "b3-implementation-board-0",
+        "b3-tv-night-signal",
+        "b3-tv-dog",
+        "b3-native-portrait-2026-11-13",
+        "b3-native-portrait-2026-11-13-poster"
+      ],
+      "checks": [
+        "silhouette_design",
+        "semantic_action",
+        "graphic_inventory",
+        "contact_occlusion",
+        "composition_editing",
+        "television_finish",
+        "typography_captions",
+        "timing_pacing",
+        "sound"
+      ],
+      "portrait": {
+        "preset": "b123-native-portrait-v1",
+        "design_width": 1280,
+        "design_height": 2275.5555555555557,
+        "safe_area": {
+          "x": 76.8,
+          "y": 182.04444444444445,
+          "w": 1049.6,
+          "h": 1683.9111111111113
+        },
+        "caption": {
+          "font_size": 64,
+          "x": 601.5999999999999,
+          "y": 1801.9555555555557,
+          "max_width": 1033.6,
+          "band_top": 1703.9555555555557,
+          "padding_x": 8,
+          "box_height": 100
+        },
+        "shots": [
+          {
+            "id": "shot-0",
+            "intent": "The filling jar is the focus above the caption band; Tolu stands beside it.",
+            "background_ids": [
+              "s0-floor",
+              "s0-table"
+            ],
+            "regions": [
+              {
+                "id": "s0-jar-region",
+                "role": "prop",
+                "layer_ids": [
+                  "s0-jar",
+                  "s0-jarfill",
+                  "s0-coin1",
+                  "s0-coin2"
+                ],
+                "region": {
+                  "x": 480,
+                  "y": 700,
+                  "w": 330,
+                  "h": 720
+                },
+                "intent": "Frame the coins' fall and the jar's rising level"
+              },
+              {
+                "id": "s0-tolu-keep",
+                "role": "actor",
+                "layer_ids": [
+                  "s0-tolu"
+                ],
+                "region": {
+                  "x": 193,
+                  "y": 1096,
+                  "w": 214,
+                  "h": 422
+                },
+                "intent": "Keep s0-tolu fully visible inside the portrait stage"
+              },
+              {
+                "id": "s0-label-keep",
+                "role": "information",
+                "layer_ids": [
+                  "s0-label"
+                ],
+                "region": {
+                  "x": 476,
+                  "y": 977.2,
+                  "w": 420,
+                  "h": 114
+                },
+                "intent": "Keep s0-label fully visible inside the portrait stage"
+              }
+            ]
+          },
+          {
+            "id": "shot-1",
+            "intent": "Three preparations read in order: snacks by the sofa, the standing fan behind the sofa, the phone up on the left.",
+            "background_ids": [
+              "s1-floor",
+              "s1-sofa",
+              "s1-tvstand"
+            ],
+            "regions": [
+              {
+                "id": "s1-bowl-region",
+                "role": "prop",
+                "layer_ids": [
+                  "s1-bowl"
+                ],
+                "region": {
+                  "x": 440,
+                  "y": 1420,
+                  "w": 260,
+                  "h": 180
+                },
+                "intent": "The bowl lands"
+              },
+              {
+                "id": "s1-fan-region",
+                "role": "prop",
+                "layer_ids": [
+                  "s1-fanblades"
+                ],
+                "region": {
+                  "x": 380,
+                  "y": 680,
+                  "w": 280,
+                  "h": 280
+                },
+                "intent": "The fan blades start spinning"
+              },
+              {
+                "id": "s1-phone-region",
+                "role": "prop",
+                "layer_ids": [
+                  "s1-phone",
+                  "s1-phonebar"
+                ],
+                "region": {
+                  "x": 120,
+                  "y": 760,
+                  "w": 220,
+                  "h": 340
+                },
+                "intent": "The phone battery fills up"
+              },
+              {
+                "id": "s1-tv-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s1-tv"
+                ],
+                "region": {
+                  "x": 616,
+                  "y": 956,
+                  "w": 508,
+                  "h": 378
+                },
+                "intent": "Keep s1-tv fully visible inside the portrait stage"
+              },
+              {
+                "id": "s1-screen-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s1-screen"
+                ],
+                "region": {
+                  "x": 642,
+                  "y": 980,
+                  "w": 456,
+                  "h": 330
+                },
+                "intent": "Keep s1-screen fully visible inside the portrait stage"
+              },
+              {
+                "id": "s1-tvneck-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s1-tvneck"
+                ],
+                "region": {
+                  "x": 821,
+                  "y": 1286,
+                  "w": 98,
+                  "h": 128
+                },
+                "intent": "Keep s1-tvneck fully visible inside the portrait stage"
+              },
+              {
+                "id": "s1-fanpole-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s1-fanpole"
+                ],
+                "region": {
+                  "x": 486,
+                  "y": 796,
+                  "w": 68,
+                  "h": 598
+                },
+                "intent": "Keep s1-fanpole fully visible inside the portrait stage"
+              },
+              {
+                "id": "s1-fanhub-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s1-fanhub"
+                ],
+                "region": {
+                  "x": 471,
+                  "y": 771,
+                  "w": 98,
+                  "h": 98
+                },
+                "intent": "Keep s1-fanhub fully visible inside the portrait stage"
+              },
+              {
+                "id": "s1-tolu-keep",
+                "role": "actor",
+                "layer_ids": [
+                  "s1-tolu"
+                ],
+                "region": {
+                  "x": 233,
+                  "y": 1076,
+                  "w": 223,
+                  "h": 392
+                },
+                "intent": "Keep s1-tolu fully visible inside the portrait stage"
+              }
+            ]
+          },
+          {
+            "id": "shot-2",
+            "intent": "The lit TV and its countdown are the focus; Tolu leans toward it from the sofa.",
+            "background_ids": [
+              "s2-floor",
+              "s2-sofa",
+              "s2-tvstand"
+            ],
+            "regions": [
+              {
+                "id": "s2-tv-region",
+                "role": "information",
+                "layer_ids": [
+                  "s2-glow",
+                  "s2-pitch",
+                  "s2-n10",
+                  "s2-n9",
+                  "s2-n8"
+                ],
+                "region": {
+                  "x": 630,
+                  "y": 970,
+                  "w": 480,
+                  "h": 350
+                },
+                "intent": "The countdown on the screen"
+              },
+              {
+                "id": "s2-tolu-region",
+                "role": "actor",
+                "layer_ids": [
+                  "s2-tolu"
+                ],
+                "region": {
+                  "x": 200,
+                  "y": 1080,
+                  "w": 320,
+                  "h": 380
+                },
+                "intent": "Tolu leans forward toward the countdown"
+              },
+              {
+                "id": "s2-tv-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s2-tv"
+                ],
+                "region": {
+                  "x": 616,
+                  "y": 956,
+                  "w": 508,
+                  "h": 378
+                },
+                "intent": "Keep s2-tv fully visible inside the portrait stage"
+              },
+              {
+                "id": "s2-screen-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s2-screen"
+                ],
+                "region": {
+                  "x": 642,
+                  "y": 980,
+                  "w": 456,
+                  "h": 330
+                },
+                "intent": "Keep s2-screen fully visible inside the portrait stage"
+              },
+              {
+                "id": "s2-tvneck-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s2-tvneck"
+                ],
+                "region": {
+                  "x": 821,
+                  "y": 1286,
+                  "w": 98,
+                  "h": 128
+                },
+                "intent": "Keep s2-tvneck fully visible inside the portrait stage"
+              }
+            ]
+          },
+          {
+            "id": "shot-3",
+            "intent": "The lit TV going dead is the turning point; Tolu's jolt reads against it.",
+            "background_ids": [
+              "s3-floor",
+              "s3-sofa",
+              "s3-tvstand",
+              "s3-dark"
+            ],
+            "regions": [
+              {
+                "id": "s3-tv-region",
+                "role": "information",
+                "layer_ids": [
+                  "s3-glow"
+                ],
+                "region": {
+                  "x": 630,
+                  "y": 970,
+                  "w": 480,
+                  "h": 350
+                },
+                "intent": "The screen dies"
+              },
+              {
+                "id": "s3-tolu-region",
+                "role": "actor",
+                "layer_ids": [
+                  "s3-tolu"
+                ],
+                "region": {
+                  "x": 200,
+                  "y": 1040,
+                  "w": 320,
+                  "h": 420
+                },
+                "intent": "Tolu jolts up as the screen dies"
+              },
+              {
+                "id": "s3-tv-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s3-tv"
+                ],
+                "region": {
+                  "x": 616,
+                  "y": 956,
+                  "w": 508,
+                  "h": 378
+                },
+                "intent": "Keep s3-tv fully visible inside the portrait stage"
+              },
+              {
+                "id": "s3-screen-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s3-screen"
+                ],
+                "region": {
+                  "x": 642,
+                  "y": 980,
+                  "w": 456,
+                  "h": 330
+                },
+                "intent": "Keep s3-screen fully visible inside the portrait stage"
+              },
+              {
+                "id": "s3-tvneck-keep",
+                "role": "prop",
+                "layer_ids": [
+                  "s3-tvneck"
+                ],
+                "region": {
+                  "x": 821,
+                  "y": 1286,
+                  "w": 98,
+                  "h": 128
+                },
+                "intent": "Keep s3-tvneck fully visible inside the portrait stage"
+              }
+            ]
+          },
+          {
+            "id": "shot-4",
+            "intent": "A row of four houses fills the frame; their lights go out left to right, then neighbours appear in front.",
+            "background_ids": [
+              "s4-road",
+              "s4-house0",
+              "s4-house1",
+              "s4-house2",
+              "s4-house3"
+            ],
+            "regions": [
+              {
+                "id": "s4-windows",
+                "role": "information",
+                "layer_ids": [
+                  "s4-win0",
+                  "s4-win1",
+                  "s4-win2",
+                  "s4-win3"
+                ],
+                "region": {
+                  "x": 100,
+                  "y": 1120,
+                  "w": 1020,
+                  "h": 260
+                },
+                "intent": "Lights out in order"
+              },
+              {
+                "id": "s4-people",
+                "role": "actor",
+                "layer_ids": [
+                  "s4-p0",
+                  "s4-p1",
+                  "s4-p2",
+                  "s4-p3",
+                  "s4-scream"
+                ],
+                "region": {
+                  "x": 100,
+                  "y": 840,
+                  "w": 1020,
+                  "h": 720
+                },
+                "intent": "Neighbours jump and shout"
+              }
+            ]
+          }
+        ]
+      },
+      "b3_semantics": {
+        "schema": 1,
+        "status": "planned_not_reviewed",
+        "scope_end": 17.61,
+        "shots": [
+          {
+            "id": "shot-0",
+            "index": 0,
+            "events": [
+              {
+                "after": "The jar is nearly full of savings",
+                "before": "An empty jar labelled MATCH FUND",
+                "cue_index": 0,
+                "end": 3.1,
+                "id": "save-up",
+                "kind": "state_change",
+                "layer_ids": [
+                  "s0-coin1",
+                  "s0-coin2",
+                  "s0-jarfill"
+                ],
+                "purpose": "Show months of saving for the match",
+                "start": 0.3,
+                "reviewed_end": 3.1,
+                "complete": true
+              }
+            ],
+            "graphics": [],
+            "animated_layer_ids": [
+              "s0-jarfill",
+              "s0-coin1",
+              "s0-coin2"
+            ],
+            "eligible_motion_ids": [
+              "s0-jarfill",
+              "s0-coin1",
+              "s0-coin2"
+            ],
+            "eligible_motion_windows": [
+              {
+                "id": "s0-jarfill",
+                "start": 0.4,
+                "end": 3.1,
+                "event_id": "save-up"
+              },
+              {
+                "id": "s0-coin1",
+                "start": 0.3,
+                "end": 1,
+                "event_id": "save-up"
+              },
+              {
+                "id": "s0-coin1",
+                "start": 1,
+                "end": 1.08,
+                "event_id": "save-up"
+              },
+              {
+                "id": "s0-coin2",
+                "start": 1.5,
+                "end": 1.55,
+                "event_id": "save-up"
+              },
+              {
+                "id": "s0-coin2",
+                "start": 1.55,
+                "end": 2.2,
+                "event_id": "save-up"
+              },
+              {
+                "id": "s0-coin2",
+                "start": 2.2,
+                "end": 2.28,
+                "event_id": "save-up"
+              }
+            ]
+          },
+          {
+            "id": "shot-1",
+            "index": 1,
+            "events": [
+              {
+                "after": "A full snack bowl sits ready",
+                "before": "No snacks on the floor by the sofa",
+                "cue_index": 3,
+                "end": 4.1,
+                "id": "snacks",
+                "kind": "state_change",
+                "layer_ids": [
+                  "s1-bowl"
+                ],
+                "purpose": "Snacks are ready",
+                "start": 3.6,
+                "reviewed_end": 4.1,
+                "complete": true
+              },
+              {
+                "after": "The fan is spinning",
+                "before": "The fan blades are still",
+                "cue_index": 4,
+                "end": 6.8,
+                "id": "fan",
+                "kind": "action",
+                "layer_ids": [
+                  "s1-fanblades"
+                ],
+                "purpose": "The fan is on",
+                "start": 4.7,
+                "reviewed_end": 6.8,
+                "complete": true
+              },
+              {
+                "after": "The battery bar is full",
+                "before": "The phone battery is nearly empty",
+                "cue_index": 5,
+                "end": 6.5,
+                "id": "phone",
+                "kind": "state_change",
+                "layer_ids": [
+                  "s1-phonebar"
+                ],
+                "purpose": "The phone is charged",
+                "start": 5.6,
+                "reviewed_end": 6.5,
+                "complete": true
+              }
+            ],
+            "graphics": [],
+            "animated_layer_ids": [
+              "s1-fanblades",
+              "s1-bowl",
+              "s1-phonebar"
+            ],
+            "eligible_motion_ids": [
+              "s1-bowl",
+              "s1-fanblades",
+              "s1-phonebar"
+            ],
+            "eligible_motion_windows": [
+              {
+                "id": "s1-bowl",
+                "start": 3.6,
+                "end": 4.1,
+                "event_id": "snacks"
+              },
+              {
+                "id": "s1-fanblades",
+                "start": 4.7,
+                "end": 6.8,
+                "event_id": "fan"
+              },
+              {
+                "id": "s1-phonebar",
+                "start": 5.6,
+                "end": 6.5,
+                "event_id": "phone"
+              }
+            ]
+          },
+          {
+            "id": "shot-2",
+            "index": 2,
+            "events": [
+              {
+                "after": "The TV glows with the football pitch",
+                "before": "The TV screen is dark",
+                "cue_index": 6,
+                "end": 7.35,
+                "id": "tv-on",
+                "kind": "signal_state",
+                "layer_ids": [
+                  "s2-glow",
+                  "s2-pitch"
+                ],
+                "purpose": "The match is about to start",
+                "start": 6.95,
+                "reviewed_end": 7.35,
+                "complete": true
+              },
+              {
+                "after": "10 on the screen, Tolu starting to lean",
+                "before": "No number on the screen, Tolu sitting back",
+                "cue_index": 7,
+                "end": 9.68,
+                "id": "count-10",
+                "kind": "signal_state",
+                "layer_ids": [
+                  "s2-n10",
+                  "s2-tolu"
+                ],
+                "purpose": "Ten seconds to kick-off",
+                "start": 8.85,
+                "reviewed_end": 9.68,
+                "complete": true
+              },
+              {
+                "after": "9 on the screen, Tolu leaning further",
+                "before": "10 on the screen",
+                "cue_index": 8,
+                "end": 10.55,
+                "id": "count-9",
+                "kind": "signal_state",
+                "layer_ids": [
+                  "s2-n9",
+                  "s2-tolu"
+                ],
+                "purpose": "Nine seconds to kick-off",
+                "start": 9.7,
+                "reviewed_end": 10.55,
+                "complete": true
+              },
+              {
+                "after": "8 on the screen, Tolu leaning in",
+                "before": "9 on the screen, Tolu upright",
+                "cue_index": 9,
+                "end": 11.15,
+                "id": "count-8",
+                "kind": "signal_state",
+                "layer_ids": [
+                  "s2-n8",
+                  "s2-tolu"
+                ],
+                "purpose": "The tension builds to kick-off",
+                "start": 10.58,
+                "reviewed_end": 11.15,
+                "complete": true
+              }
+            ],
+            "graphics": [],
+            "animated_layer_ids": [
+              "s2-glow",
+              "s2-pitch",
+              "s2-tolu"
+            ],
+            "eligible_motion_ids": [
+              "s2-glow",
+              "s2-tolu"
+            ],
+            "eligible_motion_windows": [
+              {
+                "id": "s2-glow",
+                "start": 6.95,
+                "end": 7.35,
+                "event_id": "tv-on"
+              },
+              {
+                "id": "s2-tolu",
+                "start": 8.85,
+                "end": 9.68,
+                "event_id": "count-10"
+              },
+              {
+                "id": "s2-tolu",
+                "start": 9.7,
+                "end": 10.55,
+                "event_id": "count-9"
+              },
+              {
+                "id": "s2-tolu",
+                "start": 10.58,
+                "end": 11.149999999999999,
+                "event_id": "count-8"
+              }
+            ]
+          },
+          {
+            "id": "shot-3",
+            "index": 3,
+            "events": [
+              {
+                "after": "The TV is dead and the room is dark; Tolu has jolted back",
+                "before": "The TV is lit and the room is visible",
+                "cue_index": 10,
+                "end": 12.9,
+                "id": "blackout",
+                "kind": "state_change",
+                "layer_ids": [
+                  "s3-glow",
+                  "s3-dark",
+                  "s3-tolu"
+                ],
+                "purpose": "The power cut ruins the moment",
+                "start": 12.38,
+                "reviewed_end": 12.9,
+                "complete": true
+              }
+            ],
+            "graphics": [],
+            "animated_layer_ids": [
+              "s3-glow",
+              "s3-tolu",
+              "s3-dark"
+            ],
+            "eligible_motion_ids": [
+              "s3-glow",
+              "s3-tolu"
+            ],
+            "eligible_motion_windows": [
+              {
+                "id": "s3-glow",
+                "start": 12.38,
+                "end": 12.44,
+                "event_id": "blackout"
+              },
+              {
+                "id": "s3-tolu",
+                "start": 12.4,
+                "end": 12.55,
+                "event_id": "blackout"
+              },
+              {
+                "id": "s3-tolu",
+                "start": 12.55,
+                "end": 12.9,
+                "event_id": "blackout"
+              }
+            ]
+          },
+          {
+            "id": "shot-4",
+            "index": 4,
+            "events": [
+              {
+                "after": "Every window is dark",
+                "before": "Every house on the street has a lit window",
+                "cue_index": 11,
+                "end": 14.71,
+                "id": "street-dark",
+                "kind": "state_change",
+                "layer_ids": [
+                  "s4-win0",
+                  "s4-win1",
+                  "s4-win2",
+                  "s4-win3"
+                ],
+                "purpose": "The power cut hits the whole street",
+                "start": 13.9,
+                "reviewed_end": 14.71,
+                "complete": true
+              },
+              {
+                "after": "Neighbours outside every house, jumping and shouting",
+                "before": "Empty dark doorways",
+                "cue_index": 12,
+                "end": 16.66,
+                "id": "street-scream",
+                "kind": "action",
+                "layer_ids": [
+                  "s4-p0",
+                  "s4-p1",
+                  "s4-p2",
+                  "s4-p3",
+                  "s4-scream"
+                ],
+                "purpose": "Everyone screams at the same moment",
+                "start": 15.2,
+                "reviewed_end": 16.66,
+                "complete": true
+              }
+            ],
+            "graphics": [],
+            "animated_layer_ids": [
+              "s4-win0",
+              "s4-win1",
+              "s4-win2",
+              "s4-win3",
+              "s4-p0",
+              "s4-p1",
+              "s4-p2",
+              "s4-p3"
+            ],
+            "eligible_motion_ids": [
+              "s4-win0",
+              "s4-win1",
+              "s4-win2",
+              "s4-win3",
+              "s4-p0",
+              "s4-p1",
+              "s4-p2",
+              "s4-p3"
+            ],
+            "eligible_motion_windows": [
+              {
+                "id": "s4-win0",
+                "start": 13.9,
+                "end": 13.98,
+                "event_id": "street-dark"
+              },
+              {
+                "id": "s4-win1",
+                "start": 14.15,
+                "end": 14.23,
+                "event_id": "street-dark"
+              },
+              {
+                "id": "s4-win2",
+                "start": 14.4,
+                "end": 14.48,
+                "event_id": "street-dark"
+              },
+              {
+                "id": "s4-win3",
+                "start": 14.65,
+                "end": 14.71,
+                "event_id": "street-dark"
+              },
+              {
+                "id": "s4-p0",
+                "start": 15.299999999999999,
+                "end": 15.549999999999999,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p0",
+                "start": 15.549999999999999,
+                "end": 15.8,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p0",
+                "start": 15.8,
+                "end": 16.05,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p0",
+                "start": 16.05,
+                "end": 16.3,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p1",
+                "start": 15.42,
+                "end": 15.67,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p1",
+                "start": 15.67,
+                "end": 15.92,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p1",
+                "start": 15.92,
+                "end": 16.17,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p1",
+                "start": 16.17,
+                "end": 16.42,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p2",
+                "start": 15.54,
+                "end": 15.79,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p2",
+                "start": 15.79,
+                "end": 16.04,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p2",
+                "start": 16.04,
+                "end": 16.29,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p2",
+                "start": 16.29,
+                "end": 16.54,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p3",
+                "start": 15.66,
+                "end": 15.91,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p3",
+                "start": 15.91,
+                "end": 16.16,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p3",
+                "start": 16.16,
+                "end": 16.41,
+                "event_id": "street-scream"
+              },
+              {
+                "id": "s4-p3",
+                "start": 16.41,
+                "end": 16.66,
+                "event_id": "street-scream"
+              }
+            ]
+          }
+        ],
+        "missing_shots": [],
+        "limits": [
+          "Production declarations and finite geometric/keyframe checks are not semantic or actual-MP4 acceptance.",
+          "A connector anchor inside an authored artwork box does not establish the correct real-world object, visible raster ink, alpha visibility after compositing, occlusion, or a truthful relationship.",
+          "Every encoded frame plus authored key/visibility boundaries is checked; source/target alignment uses a fixed 16-design-unit tolerance. Bounds for paths/groups are conservative, and images used as connector objects require explicit width and height.",
+          "Decoration, emphasis, captions, camera movement and television finish cannot supply principal-picture animation. Signal motion is eligible only within a declared signal_state event with changed information.",
+          "Actual before/intermediate/after/result, useful motion, correct targets, causal meaning, readability and final visibility still require independent continuous MP4 review."
+        ]
+      },
+      "limits": [
+        "Hashes, decoded artifacts and complete coverage establish current-media provenance, not aesthetic equivalence.",
+        "Reviewer identity, independence, actual viewing/listening and capability limitations are declarations, not authenticated facts.",
+        "Independent agent review does not imply human approval or user acceptance.",
+        "Sample-target review compares the available approved examples, not identical plots, voices, pixels or unavailable originals.",
+        "B3 endpoint geometry and authored intentions are diagnostics. Each graphic and motion event still needs actual-MP4 independent review; wrong relationships and meaningless motion cannot receive a limited-capability waiver.",
+        "The primary private study video is not bundled; public implementations do not establish exact original-source replication."
+      ]
+    },
+    "references": [
+      {
+        "id": "b3-accepted-dog",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-dog.png",
+        "sha256": "1129f82587e0b65ed510ac62b471bdb71ce9074fcc056f8fcbda6684d2c78072",
+        "kind": "image",
+        "role": "accepted_implementation",
+        "duration": null,
+        "has_audio": false,
+        "required_comparison": false,
+        "limitations": [
+          "Secondary implementation example; not a frame from the private original study video."
+        ]
+      },
+      {
+        "id": "b3-accepted-dog-motion",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-dog-motion.mp4",
+        "sha256": "d1896ec3b8d13fcce3174b01fbce6446c69c8c978d636506d96278055f2addba",
+        "kind": "video",
+        "role": "accepted_implementation",
+        "duration": 3.6,
+        "has_audio": false,
+        "required_comparison": false,
+        "limitations": [
+          "Silent implementation excerpt; cannot establish sound or exact original-source fidelity."
+        ]
+      },
+      {
+        "id": "b3-accepted-chair",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-chair.png",
+        "sha256": "d100839c20d61e85716fc0f4e749a157850763ea354114e02dd310af1d0e59ae",
+        "kind": "image",
+        "role": "accepted_implementation",
+        "duration": null,
+        "has_audio": false,
+        "required_comparison": false,
+        "limitations": [
+          "Secondary implementation example; not a frame from the private original study video."
+        ]
+      },
+      {
+        "id": "b3-accepted-chair-motion",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-chair-motion.mp4",
+        "sha256": "5db2b68e1d0797131211ebdd46a907cc362bd65bb2011f7e9056bcf6b3ebbdb4",
+        "kind": "video",
+        "role": "accepted_implementation",
+        "duration": 3.2,
+        "has_audio": false,
+        "required_comparison": false,
+        "limitations": [
+          "Silent implementation excerpt; cannot establish sound or exact original-source fidelity."
+        ]
+      },
+      {
+        "id": "b3-implementation-board-0",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/accepted-implementation-board.jpg",
+        "sha256": "59cd4b8d268bed8b38d50180680bb40396c717f6432175006954e3e9fff490ff",
+        "kind": "image",
+        "role": "browsing_board",
+        "duration": null,
+        "has_audio": false,
+        "required_comparison": false,
+        "limitations": [
+          "Labeled static browsing board, not a clean artwork or movement reference."
+        ]
+      },
+      {
+        "id": "b3-tv-night-signal",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcases/b3-tv-night-signal.mp4",
+        "sha256": "d9718e1c3d9c2322639cb4e4804abad0a8dac8ab73d30d4e2177e3cf7e34c178",
+        "kind": "video",
+        "role": "public_showcase",
+        "duration": 22.3,
+        "has_audio": true,
+        "required_comparison": true,
+        "limitations": [
+          "The private original television reference remains unbundled; source-exact replication cannot be certified from these accepted implementations.",
+          "Public sample availability does permit direct review of their actual picture, timing, captions and sound. Missing private-original access does not waive that comparison.",
+          "Packaging an existing public sample does not grant a new license to redistribute third-party source footage or reuse its narration, story, music or scene sequence in a new production.",
+          "Fingerprints and media metadata establish identity and portability, not the aesthetic quality of a new film or proof that a reviewer played/listened to it.",
+          "A complete accepted public implementation is an effect target, not the private original channel reference or an executable production project.",
+          "This full sample has a different fingerprint from B3-After-Dark-Preview-v1.mp4 in reference-manifest.json; do not claim the legacy chair excerpt was decoded from this file."
+        ]
+      },
+      {
+        "id": "b3-tv-dog",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcases/b3-tv-dog.mp4",
+        "sha256": "66c1c49ded3fc6e37d05e9d6e4d4c3aad3a77e117e36f23ee24bc3da14f7d1be",
+        "kind": "video",
+        "role": "public_showcase",
+        "duration": 27.833333,
+        "has_audio": true,
+        "required_comparison": true,
+        "limitations": [
+          "The private original television reference remains unbundled; source-exact replication cannot be certified from these accepted implementations.",
+          "Public sample availability does permit direct review of their actual picture, timing, captions and sound. Missing private-original access does not waive that comparison.",
+          "Packaging an existing public sample does not grant a new license to redistribute third-party source footage or reuse its narration, story, music or scene sequence in a new production.",
+          "Fingerprints and media metadata establish identity and portability, not the aesthetic quality of a new film or proof that a reviewer played/listened to it.",
+          "A complete accepted public implementation is an effect target, not the private original channel reference or an executable production project.",
+          "Its fingerprint matches B3-Dog-Motion-Polish-v6.mp4 recorded in reference-manifest.json; the legacy dog excerpt is a silent detail extracted from that accepted implementation."
+        ]
+      },
+      {
+        "id": "b3-native-portrait-2026-11-13",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.mp4",
+        "sha256": "b0f54650e2c05137269d5e177447e1e0394c81945b5643da5c8c3ffcb2ec10ea",
+        "kind": "video",
+        "role": "approved_native_portrait_effect",
+        "duration": 10,
+        "has_audio": true,
+        "required_comparison": true,
+        "limitations": [
+          "User approval covers this exact ten-second effect sample, not unseen full films or future outputs.",
+          "Approval is limited to this exact10-second effect sample.",
+          "A static poster does not establish motion quality.",
+          "User approval is recorded separately from independent full-playback, listening and real-device review; no missing review is inferred.",
+          "Future productions must independently satisfy the complete production and portrait acceptance gates; sample approval does not waive them.",
+          "No font files or source renderer are added by this encoded-reference manifest."
+        ]
+      },
+      {
+        "id": "b3-native-portrait-2026-11-13-poster",
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.jpg",
+        "sha256": "91f1c4b4d0ce2976c69093c615aa1c88ed781034dc69ee3bc75ca426d39e0998",
+        "kind": "image",
+        "role": "approved_native_portrait_poster",
+        "duration": null,
+        "has_audio": false,
+        "required_comparison": false,
+        "limitations": [
+          "Static poster supports appearance only; it cannot replace continuous portrait playback.",
+          "User approval covers this exact ten-second effect sample, not unseen full films or future outputs.",
+          "Approval is limited to this exact10-second effect sample.",
+          "A static poster does not establish motion quality.",
+          "User approval is recorded separately from independent full-playback, listening and real-device review; no missing review is inferred.",
+          "Future productions must independently satisfy the complete production and portrait acceptance gates; sample approval does not waive them.",
+          "No font files or source renderer are added by this encoded-reference manifest."
+        ]
+      }
+    ],
+    "reference_manifests": [
+      {
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/reference-manifest.json",
+        "sha256": "a5150d31d42ab5769b8b8dabe323a41a5db83fe64f1ab016af7d46d1b5cd9fe0"
+      },
+      {
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/public-showcase.json",
+        "sha256": "1a0b7d071d0bbf3523e0a4c1e21f6986fc0b06794260559feb19cdfdc8add261"
+      },
+      {
+        "path": "/root/.claude/skills/directing-stickman-videos/assets/b3/portrait-approved-2026-11-13.json",
+        "sha256": "7497540839149321bdbb9cee7f62d579f4a37298a757e26e9ed1480872ce8e74"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "shot-0-start",
+        "shot": "shot-0",
+        "type": "png",
+        "phase": "start",
+        "frame_index": 0,
+        "source_time": 0,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-0-start.png",
+        "sha256": "6655cdb88dc0297343060587a6b543764e510058fd10b62d5a675876233127f6"
+      },
+      {
+        "id": "shot-0-mid",
+        "shot": "shot-0",
+        "type": "png",
+        "phase": "mid",
+        "frame_index": 52,
+        "source_time": 1.733333,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-0-mid.png",
+        "sha256": "933e8b4053ac325c6048eafed88f6f063c1686f8f3999d8654d1c8d983e99330"
+      },
+      {
+        "id": "shot-0-end",
+        "shot": "shot-0",
+        "type": "png",
+        "phase": "end",
+        "frame_index": 104,
+        "source_time": 3.466667,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-0-end.png",
+        "sha256": "bf7945b1dbd5d10b9c2a65b4a294d880e13c62274d3cfce4295dedd0bd41d309"
+      },
+      {
+        "id": "shot-0-continuous",
+        "shot": "shot-0",
+        "type": "clip",
+        "start_frame": 0,
+        "end_frame": 105,
+        "source_start": 0,
+        "source_end": 3.5,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "audio": "source",
+        "file": "shot-0-continuous.mp4",
+        "sha256": "4d02b0200cba4e7f99225793795cbb8f3cf32dd6960315b621ad0eedddfcb7d1"
+      },
+      {
+        "id": "shot-1-start",
+        "shot": "shot-1",
+        "type": "png",
+        "phase": "start",
+        "frame_index": 105,
+        "source_time": 3.5,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-1-start.png",
+        "sha256": "14013fa09ced5fcd5dcfd205a92d8ae8a511515742d3ef7ba697cf0913e22bdb"
+      },
+      {
+        "id": "shot-1-mid",
+        "shot": "shot-1",
+        "type": "png",
+        "phase": "mid",
+        "frame_index": 155,
+        "source_time": 5.166667,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-1-mid.png",
+        "sha256": "0f2e4c459f7d92e75910d05f96a1f992660b3f13cf1ab0170e4d39b70d6dad65"
+      },
+      {
+        "id": "shot-1-end",
+        "shot": "shot-1",
+        "type": "png",
+        "phase": "end",
+        "frame_index": 205,
+        "source_time": 6.833333,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-1-end.png",
+        "sha256": "c2916593e2f03be2a844604e19b453e4c7f9ed3148bf5edfcc4bdc32001fc41e"
+      },
+      {
+        "id": "shot-1-continuous",
+        "shot": "shot-1",
+        "type": "clip",
+        "start_frame": 105,
+        "end_frame": 206,
+        "source_start": 3.5,
+        "source_end": 6.866667,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "audio": "source",
+        "file": "shot-1-continuous.mp4",
+        "sha256": "80dd6dd62be8bb70b7ca64f2e61fdca6d73b77686ce5404adf4de93dd0881f55"
+      },
+      {
+        "id": "shot-2-start",
+        "shot": "shot-2",
+        "type": "png",
+        "phase": "start",
+        "frame_index": 206,
+        "source_time": 6.866667,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-2-start.png",
+        "sha256": "5d97a29e1fce2666fe60cf5f0574616cb5072e54761f1f93edb870fbe046a375"
+      },
+      {
+        "id": "shot-2-mid",
+        "shot": "shot-2",
+        "type": "png",
+        "phase": "mid",
+        "frame_index": 275,
+        "source_time": 9.166667,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-2-mid.png",
+        "sha256": "24d08c82d3237ee5f6c40eac2690659a685d5572fb902da6ad6634a9b2f780bc"
+      },
+      {
+        "id": "shot-2-end",
+        "shot": "shot-2",
+        "type": "png",
+        "phase": "end",
+        "frame_index": 344,
+        "source_time": 11.466667,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-2-end.png",
+        "sha256": "204ff1ccd1aabe71436f4c00dbec9c5133f55b4351bad90a259147bcb36da61f"
+      },
+      {
+        "id": "shot-2-continuous",
+        "shot": "shot-2",
+        "type": "clip",
+        "start_frame": 206,
+        "end_frame": 345,
+        "source_start": 6.866667,
+        "source_end": 11.5,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "audio": "source",
+        "file": "shot-2-continuous.mp4",
+        "sha256": "45fef23a8d823ad08f496b217672d0d43923ab891319729845659e06337e7deb"
+      },
+      {
+        "id": "shot-3-start",
+        "shot": "shot-3",
+        "type": "png",
+        "phase": "start",
+        "frame_index": 345,
+        "source_time": 11.5,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-3-start.png",
+        "sha256": "33274679990266400d14a23a4a0e2203a9c9ebd7a31ebeebab0fdc8ec29d1c19"
+      },
+      {
+        "id": "shot-3-mid",
+        "shot": "shot-3",
+        "type": "png",
+        "phase": "mid",
+        "frame_index": 376,
+        "source_time": 12.533333,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-3-mid.png",
+        "sha256": "9523bf8b7724fce633e953ee4d5207c8d3678b11ce998c3f0555b881bc727662"
+      },
+      {
+        "id": "shot-3-end",
+        "shot": "shot-3",
+        "type": "png",
+        "phase": "end",
+        "frame_index": 407,
+        "source_time": 13.566667,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-3-end.png",
+        "sha256": "1c2730cba49befa2cac168590955b9e459c12ac3af0488825fa6748c037b8611"
+      },
+      {
+        "id": "shot-3-continuous",
+        "shot": "shot-3",
+        "type": "clip",
+        "start_frame": 345,
+        "end_frame": 408,
+        "source_start": 11.5,
+        "source_end": 13.6,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "audio": "source",
+        "file": "shot-3-continuous.mp4",
+        "sha256": "73cad4f3cd24908353a3c4e8331bdeceb8c0f0bc803bf6a69682e6403686826c"
+      },
+      {
+        "id": "shot-4-start",
+        "shot": "shot-4",
+        "type": "png",
+        "phase": "start",
+        "frame_index": 408,
+        "source_time": 13.6,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-4-start.png",
+        "sha256": "59628aeb665bfb68c7923dc5094cad64206b5f903204797111a1a4c513d82bc3"
+      },
+      {
+        "id": "shot-4-mid",
+        "shot": "shot-4",
+        "type": "png",
+        "phase": "mid",
+        "frame_index": 468,
+        "source_time": 15.6,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-4-mid.png",
+        "sha256": "3f626a3c5a9c90f2721955867a8bd1277da9dd352f62c8325f8f0733b57f027a"
+      },
+      {
+        "id": "shot-4-end",
+        "shot": "shot-4",
+        "type": "png",
+        "phase": "end",
+        "frame_index": 528,
+        "source_time": 17.6,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "file": "shot-4-end.png",
+        "sha256": "06106e731c941e1537c0dc603c4aace01f05d4dbe23b283f43b00dfd2ff7bb67"
+      },
+      {
+        "id": "shot-4-continuous",
+        "shot": "shot-4",
+        "type": "clip",
+        "start_frame": 408,
+        "end_frame": 529,
+        "source_start": 13.6,
+        "source_end": 17.633333,
+        "crop": [
+          0,
+          0,
+          720,
+          1280
+        ],
+        "audio": "source",
+        "file": "shot-4-continuous.mp4",
+        "sha256": "55339c607eaf1b92bffc679f67e8b3634edfc1742b00fe46e22e20b9ea4e1dac"
+      }
+    ],
+    "evidence_dir": "/home/user/defense-ai/videos/stickman-test/b3-nepa/output/preview-reference",
+    "ledger_file": "/home/user/defense-ai/videos/stickman-test/b3-nepa/output/preview-reference/evidence.json",
+    "template_file": "/home/user/defense-ai/videos/stickman-test/b3-nepa/output/preview-reference/review-template.json",
+    "limits": [
+      "Hashes, decoded artifacts and complete coverage establish current-media provenance, not aesthetic equivalence.",
+      "Reviewer identity, independence, actual viewing/listening and capability limitations are declarations, not authenticated facts.",
+      "Independent agent review does not imply human approval or user acceptance.",
+      "Sample-target review compares the available approved examples, not identical plots, voices, pixels or unavailable originals.",
+      "B3 endpoint geometry and authored intentions are diagnostics. Each graphic and motion event still needs actual-MP4 independent review; wrong relationships and meaningless motion cannot receive a limited-capability waiver.",
+      "The primary private study video is not bundled; public implementations do not establish exact original-source replication."
+    ]
+  },
+  "visual_acceptance": "pending_independent_review",
+  "delivery_ready": false,
+  "compare_command": [
+    "/opt/node22/bin/node",
+    "/root/.claude/skills/directing-stickman-videos/scripts/autopilot.mjs",
+    "style-check",
+    "--style",
+    "B3",
+    "--ratio",
+    "9:16",
+    "--media",
+    "/home/user/defense-ai/videos/stickman-test/b3-nepa/output/preview.mp4",
+    "--output",
+    "<NEW_EXTERNAL_DIRECTORY>"
+  ]
+}
