@@ -29,7 +29,7 @@ S.render.resolution_x, S.render.resolution_y = W, H
 S.render.fps = FPS
 S.view_settings.view_transform = "Standard"
 if hasattr(S, "eevee"):
-    S.eevee.taa_render_samples = 8
+    S.eevee.taa_render_samples = 4
 
 
 def hexc(h, k=1.0):
@@ -106,12 +106,12 @@ box("counter", (2.8, 0.8, 1.0), (0, 0, 0.5), "#8a5a36")
 box("counter-top", (3.0, 0.95, 0.08), (0, 0, 1.04), "#a56d43")
 for x in (-1.35, 1.35):
     for y in (-0.38, 0.9):
-        cyl(f"pole{x}{y}", 0.05, 2.6, (x, y, 1.3), "#7a4a2a", outline=0.012)
+        cyl(f"pole{x}{y}", 0.05, 3.3, (x, y, 1.65), "#7a4a2a", outline=0.012)
 for i in range(12):
     x = -1.5 + 0.25 + i * 0.25
     col = "#2557d6" if i % 2 == 0 else "#f5f7fb"
-    box(f"roof{i}", (0.25, 1.7, 0.05), (x, 0.26, 2.62), col, outline=0.012)
-    cyl(f"scallop{i}", 0.125, 0.04, (x, -0.59, 2.6), col, outline=0.01, rot=(math.pi / 2, 0, 0))
+    box(f"roof{i}", (0.25, 1.7, 0.05), (x, 0.26, 3.32), col, outline=0.012)
+    cyl(f"scallop{i}", 0.125, 0.04, (x, -0.59, 3.3), col, outline=0.01, rot=(math.pi / 2, 0, 0))
 ball("sack", 0.36, (0.78, 0.05, 1.5), "#efe9db", scale=(1, 0.8, 1.25))
 cyl("sack-top", 0.16, 0.16, (0.78, 0.05, 1.98), "#e2dccb", outline=0.012)
 box("band", (0.62, 0.02, 0.13), (0.78, -0.24, 1.66), "#e03131", outline=0.008)
@@ -152,16 +152,24 @@ for k in range(14):
 for k in range(30):
     bpy.ops.mesh.primitive_circle_add(radius=0.05 + (k % 3) * 0.02, fill_type="NGON", location=(SX - 1.0 + (k * 0.71) % 2.0, (k * 1.37) % 20, 0.012))
     finish(bpy.context.object, toon(f"pebble{k}", "#a8835a"), outline=0)
-# legs and trainers for the feet shot (3D toon shapes)
+# his legs: 3D toon trousers and trainers under the flat upper body, swinging from the hips
+HIP = 0.95
 legs = {}
 for side in (-1, 1):
-    bpy.ops.object.empty_add(location=(SX + side * 0.16, 9.5, 0.0)); root = bpy.context.object; root.name = f"foot{side}"
-    tr = cyl(f"trouser{side}", 0.11, 0.9, (SX + side * 0.16, 9.5, 0.6), "#24304f", outline=0.012)
-    sh = ball(f"shoe{side}", 0.12, (SX + side * 0.16, 9.42, 0.08), "#f5f7fb", scale=(0.85, 1.5, 0.55), outline=0.01)
-    so = box(f"sole{side}", (0.2, 0.36, 0.035), (SX + side * 0.16, 9.42, 0.02), "#2557d6", outline=0.006)
+    bpy.ops.object.empty_add(location=(0, 0, 0)); hip = bpy.context.object; hip.name = f"hip{side}"
+    tr = cyl(f"trouser{side}", 0.115, 0.95, (0, 0, -0.47), "#24304f", outline=0.012)
+    sh = ball(f"shoe{side}", 0.12, (0, -0.07, -0.9), "#f5f7fb", scale=(0.9, 1.55, 0.55), outline=0.01)
+    so = box(f"sole{side}", (0.21, 0.37, 0.035), (0, -0.07, -0.94), "#2557d6", outline=0.006)
     for o in (tr, sh, so):
-        o.parent = root; o.matrix_parent_inverse = root.matrix_world.inverted()
-    legs[side] = root
+        o.parent = hip
+    legs[side] = hip
+
+
+def place_legs(x, y, swing):
+    for side in (-1, 1):
+        legs[side].location = (x + side * 0.14, y, HIP)
+        legs[side].rotation_euler = (swing * side, 0, 0)
+
 
 # ================= Tolu: one flat cut-out whose picture is swapped per frame =================
 POSES = {f[:-4]: bpy.data.images.load(os.path.join(HERE, "poses", f)) for f in os.listdir(os.path.join(HERE, "poses")) if f.endswith(".png")}
@@ -191,6 +199,7 @@ bpy.ops.object.camera_add(location=(0, -5, 1.6)); cam = bpy.context.object; S.ca
 lt = tolu.constraints.new("LOCKED_TRACK"); lt.target = cam; lt.track_axis = "TRACK_NEGATIVE_Y"; lt.lock_axis = "LOCK_Z"
 bpy.ops.object.light_add(type="SUN", rotation=(math.radians(48), 0, math.radians(-35)))
 sun = bpy.context.object; sun.data.energy = 3.6; sun.data.color = (1.0, 0.92, 0.8); sun.data.angle = math.radians(4)
+sun.data.use_shadow = False   # the toon steps come from the sun direction; soft shadows cost too much on software GL
 world = bpy.data.worlds.new("sky"); S.world = world; world.use_nodes = True
 bg = world.node_tree.nodes["Background"]; bg.inputs["Color"].default_value = hexc("#9fd0f5"); bg.inputs["Strength"].default_value = 1.0
 
@@ -249,39 +258,46 @@ def walking_phase(t):
     return math.pi * (t - 0.25) / 0.46
 
 
+CANOPY = [o for o in bpy.data.objects if o.name.startswith(("roof", "scallop"))]
+
+
 def set_frame(t):
     TEX.image = POSES[pose_at(t)]
+    # in his face close-ups the canopy would be overhead, out of shot
+    for o in CANOPY:
+        o.hide_render = t >= T["FACE"]
     amp = 0.0
     # ---- the feet: trainers stepping along the street toward us
     if t < T["WALK_A_END"]:
         y = lerp(11.5, 9.6, t / T["WALK_A_END"])
         ph = walking_phase(t)
-        for side in (-1, 1):
-            lift = max(0.0, math.sin(ph + (0 if side < 0 else math.pi)))
-            legs[side].location = (SX + side * 0.16, y - lift * 0.18, lift * 0.12)
-        tolu.location = (SX, 30, -10)               # off stage
-        look_at((SX + 0.55, y - 2.4, 0.5), (SX, y, 0.28))
-        cam.data.lens = 32
+        place_legs(SX, y, math.sin(ph) * 0.38)
+        tolu.location = (SX, y, 0.9 + abs(math.cos(ph)) * 0.04)
+        look_at((SX + 0.7, y - 2.9, 0.55), (SX, y, 0.72))
+        cam.data.lens = 30
         return 0.0
-    for side in (-1, 1):
-        legs[side].location = (0, -40, 0)
     cam.data.lens = 36
     if t < T["WALK_END"]:
         # ---- walking toward us down the market street, camera tracking back ahead of him
         y = lerp(9.4, 5.2, (t - T["WALK_A_END"]) / (T["WALK_END"] - T["WALK_A_END"]))
-        bob = abs(math.cos(walking_phase(t))) * 0.05
-        tolu.location = (SX, y, -0.45 + bob)
-        look_at((SX + 0.5, y - 3.9, 1.75), (SX + 0.05, y, 1.45))
+        ph = walking_phase(t)
+        place_legs(SX, y, math.sin(ph) * 0.38)
+        tolu.location = (SX, y, 0.9 + abs(math.cos(ph)) * 0.04)
+        look_at((SX + 0.6, y - 4.6, 1.7), (SX + 0.05, y, 1.5))
         return 0.0
     if t < T["RICE"]:
         # ---- he walks into the stall shot and stops at the counter
         k = smooth((t - T["WALK_END"]) / (T["STOP"] - T["WALK_END"]))
-        bob = abs(math.cos(walking_phase(t))) * 0.04 * (1 - k)
-        tolu.location = (lerp(-2.6, -0.2, k), 0.55, 0.32 + bob)
+        ph = walking_phase(t)
+        bob = abs(math.cos(ph)) * 0.04 * (1 - k)
+        tx = lerp(-2.6, -0.2, k)
+        tolu.location = (tx, 0.55, 0.9 + bob)
+        place_legs(tx, 0.55, math.sin(ph) * 0.38 * (1 - k))
         kk = (t - T["WALK_END"]) / (T["RICE"] - T["WALK_END"])
-        look_at((lerp(0.55, 0.45, kk), lerp(-5.4, -5.0, kk), 1.55), (0.1, 0.3, 1.25))
+        look_at((lerp(0.55, 0.45, kk), lerp(-6.2, -5.8, kk), 1.9), (0.1, 0.3, 1.7))
         return 0.0
-    tolu.location = (-0.2, 0.55, 0.32)
+    tolu.location = (-0.2, 0.55, 0.9)
+    place_legs(-0.2, 0.55, 0.0)
     if t < T["FACE"]:
         # ---- his point of view: the rice and its tag, the price climbing tick by tick
         k = 0
@@ -301,7 +317,7 @@ def set_frame(t):
         return 0.0
     tag.location.z = 0.0
     # ---- his face, closer with every scream; hands-on-head shot wider; the tear up close
-    hx, hy, hz = -0.2, 0.55, 0.32 + HEAD_Z
+    hx, hy, hz = -0.2, 0.55, 0.9 + HEAD_Z
     d, aim_dz, aim_dx = 1.75, -0.05, 0.0
     d = lerp(1.9, 1.6, smooth((t - T["FACE"]) / (T["T1"] - T["FACE"])))
     if t >= T["HAA"] and t < T["HAA"] + 0.25:
@@ -336,11 +352,26 @@ def render(t, path):
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "tinubu-25d.blend"))
 
+STILLS = [float(x) for x in args[1:]] if MODE == "stills" and len(args) > 1 else [0.7, 3.0, 5.0, 6.5, 9.6, 10.4, 13.3, 15.6, 17.4, 19.6, 22.0]
 if MODE == "stills":
     os.makedirs(os.path.join(HERE, "stills"), exist_ok=True)
-    for t in [0.7, 3.0, 5.0, 6.5, 9.6, 10.4, 13.3, 15.6, 17.4, 19.6, 22.0]:
+    for t in (STILLS if "STILLS" in globals() else [0.7, 3.0, 5.0, 6.5, 9.6, 10.4, 13.3, 15.6, 17.4, 19.6, 22.0]):
         render(t, os.path.join(HERE, "stills", f"s_{t:05.2f}.png"))
         print("still", t, flush=True)
+elif MODE == "anim":
+    # Blender's own animation render, with each frame set up by a frame-change handler
+    a = int(args[1]) if len(args) > 1 else 0
+    b = int(args[2]) if len(args) > 2 else LAST
+    S.frame_start, S.frame_end = a, b
+    def _on_frame(scene, *_):
+        set_frame(scene.frame_current / FPS)
+    bpy.app.handlers.frame_change_pre.append(_on_frame)
+    os.makedirs(os.path.join(HERE, "frames"), exist_ok=True)
+    S.render.filepath = os.path.join(HERE, "frames", "f_")
+    S.render.use_overwrite = False
+    S.render.image_settings.file_format = "PNG"
+    bpy.ops.render.render(animation=True)
+    print("frames done", a, b)
 else:
     a = int(args[1]) if len(args) > 1 else 0
     b = int(args[2]) if len(args) > 2 else LAST
