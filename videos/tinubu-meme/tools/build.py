@@ -206,17 +206,6 @@ scene = f'''<template>
     <div id="cam">{WORLD}</div>
     {walk_layers()}
     <div id="flash"></div>
-    <!-- Manim cutaway: the price line jumps with each tick (manim/price_chart.py) -->
-    <video id="chart" class="clip" src="assets/price_chart.mp4" muted playsinline data-start="{round(RISE + 0.35, 3)}" data-duration="1.37"
-      style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
-    <!-- Tolu watches the chart from below: eyes follow the line up, brows knot, sweat, mouth drops -->
-    <div id="watcher" class="clip" data-start="{round(RISE + 0.35, 3)}" data-duration="1.37" style="position: absolute; inset: 0;">
-      <svg data-layout-ignore width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;overflow:visible">
-        <g transform="translate(770 1600) scale(1.8)"><g id="rx-bob"><g id="rx-place"></g>
-          <path id="rx-sweat" d="M100 -70 Q114 -46 100 -36 Q86 -46 100 -70 Z" fill="#8fd3ff" stroke="#1d1d2b" stroke-width="4" opacity="0" />
-        </g></g>
-      </svg>
-    </div>
 
     <div id="hook" class="clip big" data-start="0" data-duration="2.6"><span>POV: you have N28,000 for rice</span></div>
     <div id="say-budget" class="clip big" data-start="{RICE + 0.3}" data-duration="1.8"><span>Exactly my budget!</span></div>
@@ -237,7 +226,6 @@ scene = f'''<template>
   <script>
     {TOLU}
     document.getElementById("tolu-place").innerHTML = toluRig("tolu");
-    document.getElementById("rx-place").innerHTML = toluRig("rx");
     const MOUTH = {json.dumps(MOUTH, separators=(",", ":"))};
     const STEPS = {json.dumps(STEPS)};
     const tl = gsap.timeline({{ paused: true }});
@@ -281,18 +269,6 @@ scene = f'''<template>
     }} }}, {RISE});
     RT.slice(1).forEach((t, k) => tl.fromTo("#tag", {{ y: 0 }}, {{ y: -10 - k * 2, duration: 0.05, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {RISE} + t));
     tl.fromTo("#tag", {{ scale: 1 }}, {{ scale: 1.15, svgOrigin: "812 1150", duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }}, {RISE_END});
-
-    // ---- Tolu watching the chart
-    const C0 = {round(RISE + 0.35, 3)}, C1 = {round(RISE + 0.35 + 1.37, 3)};
-    tl.set(["#rx-mouth-talk", "#rx-eyes-open", "#rx-brows-neutral"], {{ opacity: 0 }}, 0);
-    tl.set(["#rx-mouth-flat", "#rx-eyes-wide", "#rx-brows-up"], {{ opacity: 1 }}, 0);
-    tl.fromTo("#rx-bob", {{ y: 160 }}, {{ y: 0, duration: 0.22, ease: "power3.out" }}, C0);
-    tl.fromTo("#rx-eyes-wide circle", {{ x: -4, y: -2 }}, {{ x: -7, y: -9, duration: C1 - C0 - 0.1, ease: "power1.in" }}, C0);
-    tl.set("#rx-brows-up", {{ opacity: 0 }}, C0 + 0.55); tl.set("#rx-brows-worried", {{ opacity: 1 }}, C0 + 0.55);
-    tl.fromTo("#rx-sweat", {{ opacity: 0, y: 0 }}, {{ opacity: 1, y: 0, duration: 0.1 }}, C0 + 0.6);
-    tl.to("#rx-sweat", {{ y: 60, duration: 0.7, ease: "power1.in" }}, C0 + 0.7);
-    tl.set("#rx-mouth-flat", {{ opacity: 0 }}, C1 - 0.3); tl.set("#rx-mouth-o", {{ opacity: 1 }}, C1 - 0.3);
-    tl.fromTo("#rx-head", {{ y: 0 }}, {{ y: -14, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }}, C1 - 0.3);
 
     // ---- the walk: feet first, then Tolu walking toward us, humming
     tl.fromTo("#road-a", {{ y: 0 }}, {{ y: 520, duration: {WALK_A_END}, ease: "none" }}, 0);
