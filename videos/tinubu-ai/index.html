@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #10131f; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #10131f; }
+      #world { position: absolute; inset: 0; overflow: hidden; }
+      .shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; overflow: hidden; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      .cam img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .tag { position: absolute; width: 176px; height: 148px; display: flex; align-items: center; justify-content: center;
+        font-family: "Archivo Black", sans-serif; font-size: 31px; letter-spacing: -1px; color: #10131f; }
+      #tag-still { left: 836px; top: 1079px; transform: rotate(4.5deg); }
+      #tag-shock { left: 848px; top: 1088px; transform: rotate(4deg); color: #d62828; }
+      #flash { position: absolute; inset: 0; background: #e03131; opacity: 0; pointer-events: none; }
+      #bubble { position: absolute; left: 560px; top: 690px; width: 380px; height: 190px; border-radius: 95px; background: #ffffff;
+        border: 6px solid #1d1d2b; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
+        box-shadow: 0 8px 0 rgba(16, 19, 31, 0.35); }
+      #bubble b { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 40px; color: #5b6785; line-height: 1.1; }
+      #bubble i { font-style: normal; font-family: "Archivo Black", sans-serif; font-size: 62px; color: #2b9348; line-height: 1.1; }
+      .big { position: absolute; left: 120px; right: 192px; top: 300px; height: 260px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; }
+      .big span { display: inline-block; font-family: "Archivo Black", sans-serif; color: #ffffff; line-height: 1;
+        -webkit-text-stroke: 18px #10131f; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16, 19, 31, 0.5); }
+      .big.low { top: 1180px; height: 200px; }
+      #hook { top: 140px; }
+      #hook span { font-size: 64px; -webkit-text-stroke: 14px #10131f; }
+      #say-budget span { font-size: 76px; color: #b5e48c; }
+      #say-wait span { font-size: 96px; }
+      #say-ehn span { font-size: 120px; color: #ffd166; }
+      #say-haa span { font-size: 130px; }
+      #say-egba span { font-size: 100px; color: #ffd166; }
+      #say-egba small { display: block; margin-top: 14px; font-family: "Nunito", sans-serif; font-weight: 800; font-size: 40px; color: #ffffff; -webkit-text-stroke: 10px #10131f; paint-order: stroke fill; }
+      #say-1 span { font-size: 108px; }
+      #say-2 span { font-size: 104px; color: #ffd166; }
+      #say-3 span { font-size: 88px; color: #ff6b6b; }
+      #say-hum span { font-size: 60px; -webkit-text-stroke: 12px #10131f; }
+      #endcard { position: absolute; inset: 0; }
+      #end-bg { position: absolute; inset: 0; background: #2b9348; opacity: 0; }
+      #end-text { position: absolute; left: 130px; right: 200px; top: 600px; height: 560px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+      #end-line { font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1.0; color: #ffffff; -webkit-text-stroke: 16px #10131f; paint-order: stroke fill; }
+      #end-line em { font-style: normal; color: #ffd166; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.75" data-width="1080" data-height="1920">
+      <div id="world">
+        <!-- 1. AI clip: he walks through the market (slowed 1.5x to fit the footsteps) -->
+        <video id="v-walk" class="clip shot" src="assets/walk.mp4" data-start="0" data-duration="4.5" data-track-index="0" muted playsinline></video>
+        <!-- 2. AI still: the rice stall; the price is written onto the blank card here -->
+        <div id="s-stall" class="clip shot" data-start="4.5" data-duration="5.0" data-track-index="0">
+          <div id="stall-cam" class="cam"><img src="assets/stall.jpg" alt="" /><div id="tag-still" class="tag"><span id="price">N28,000</span></div></div>
+        </div>
+        <!-- 3. AI clip: his face drops -->
+        <video id="v-shock" class="clip shot" src="assets/shock-v.mp4" data-start="9.5" data-duration="2.14" data-media-start="0.9" data-track-index="0" muted playsinline></video>
+        <img id="s-shock-hold" class="clip shot" src="assets/shock-end.png" alt="" data-start="11.64" data-duration="0.91" data-track-index="0" />
+        <div id="tag-shock" class="clip tag" data-start="9.5" data-duration="3.05" data-track-index="1">N98,500</div>
+        <!-- 4. AI still: the first screams -->
+        <div id="s-scream" class="clip shot" data-start="12.55" data-duration="1.95" data-track-index="0">
+          <div id="scream-cam" class="cam"><img src="assets/scream-704.jpg" alt="" /></div>
+        </div>
+        <!-- 5. AI clip: both hands go onto his head -->
+        <video id="v-hands" class="clip shot" src="assets/hands-v.mp4" data-start="14.5" data-duration="4.04" data-track-index="0" muted playsinline></video>
+        <!-- 6. its last frame, held for the last scream and the tear -->
+        <div id="s-hold" class="clip shot" data-start="18.54" data-duration="7.21" data-track-index="0">
+          <div id="hold-cam" class="cam"><img src="assets/hands-end.png" alt="" /></div>
+        </div>
+      </div>
+      <div id="flash"></div>
+      <div id="bubble" class="clip" data-start="2.4" data-duration="2.1" data-track-index="2"><b>Budget:</b><i>N28,000</i></div>
+
+      <div id="hook" class="clip big" data-start="0" data-duration="2.6" data-track-index="3"><span>POV: you have N28,000 for rice</span></div>
+      <div id="say-hum" class="clip big low" data-start="1.7" data-duration="1.6" data-track-index="4"><span>mm-hmm-mm</span></div>
+      <div id="say-budget" class="clip big" data-start="5.8" data-duration="1.8" data-track-index="3"><span>Exactly my budget!</span></div>
+      <div id="say-wait" class="clip big" data-start="8.1" data-duration="1.38" data-track-index="3"><span>Wait...</span></div>
+      <div id="say-ehn" class="clip big" data-start="10.8" data-duration="1.15" data-track-index="3"><span>EHN?!</span></div>
+      <div id="say-haa" class="clip big" data-start="11.95" data-duration="0.7" data-track-index="3"><span>HÁÀ!</span></div>
+      <div id="say-1" class="clip big" data-start="12.65" data-duration="1.85" data-track-index="3"><span>TINÚBÚ!</span></div>
+      <div id="say-2" class="clip big" data-start="14.5" data-duration="2.3" data-track-index="3"><span>TINÚBÚÚÚ!!</span></div>
+      <div id="say-egba" class="clip big" data-start="16.8" data-duration="1.6" data-track-index="3"><span>E GBÀ MÍ O!<small>(somebody help me!)</small></span></div>
+      <div id="say-3" class="clip big" data-start="18.4" data-duration="2.7" data-track-index="3" data-layout-allow-overflow><span>TINÚBÚÚÚÚ!!!</span></div>
+
+      <div id="endcard" class="clip" data-start="23.05" data-duration="2.7" data-track-index="5">
+        <div id="end-bg"></div>
+        <div id="end-text"><div id="end-line">GET YOUR <em>PVC!!!</em></div></div>
+      </div>
+
+      <audio id="hum" class="clip" src="assets/hum.wav" data-start="1.6" data-duration="1.95" data-track-index="6" data-volume="1"></audio>
+      <audio id="scream" class="clip" src="assets/scream.wav" data-start="9.8" data-duration="11.28" data-track-index="6" data-volume="1"></audio>
+      <audio id="sfx-steps" class="clip" src="assets/sfx/steps.wav" data-start="0" data-duration="5.4" data-track-index="7" data-volume="1"></audio>
+      <audio id="sfx-ticks" class="clip" src="assets/sfx/ticks.wav" data-start="7.6" data-duration="2.38" data-track-index="8" data-volume="0.9"></audio>
+      <audio id="sfx-pop" class="clip" src="assets/sfx/pop.wav" data-start="9.38" data-duration="0.72" data-track-index="7" data-volume="1"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.wav" data-start="21.65" data-duration="1.5" data-media-start="2.07" data-fade-in="0.3" data-track-index="8" data-volume="0.9"></audio>
+      <audio id="sfx-impact" class="clip" src="assets/sfx/impact-bass-1.wav" data-start="23.35" data-duration="2.12" data-track-index="7" data-volume="1.2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- camera on a still: centre point (px,py) at screen (sx,sy), scale s, never showing past the picture's edge
+      function camAt(px, py, s, sx = 540, sy = 960) {
+        const x = Math.min(0, Math.max(1080 - 1080 * s, sx - px * s));
+        const y = Math.min(0, Math.max(1920 - 1920 * s, sy - py * s));
+        return { x, y, scale: s };
+      }
+      function shot(sel, t, px, py, s, sx, sy) { tl.set(sel, camAt(px, py, s, sx, sy), t); }
+      function push(sel, t, d, px, py, s, sx, sy) { tl.to(sel, { ...camAt(px, py, s, sx, sy), duration: d, ease: "sine.inOut" }, t); }
+
+      // a small constant overscan so the shake never shows the frame's edge
+      tl.set("#world", { scale: 1.06, transformOrigin: "50% 50%" }, 0);
+
+      // 1. the walk: a gentle drift in as he comes toward us
+      tl.fromTo("#v-walk", { scale: 1 }, { scale: 1.08, transformOrigin: "50% 40%", duration: 4.5, ease: "none" }, 0);
+      tl.fromTo("#bubble", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, transformOrigin: "10% 100%", duration: 0.25, ease: "back.out(2)" }, 2.4);
+
+      // 2. the stall: arrive, then push onto the price card
+      shot("#stall-cam", 4.5, 540, 960, 1.0); push("#stall-cam", 4.5, 1.0, 540, 960, 1.06);
+      shot("#stall-cam", 5.5, 924, 1153, 1.9, 540, 1000); push("#stall-cam", 5.5, 3.9, 924, 1153, 2.25, 540, 1000);
+      tl.fromTo("#world", { y: 0 }, { y: -18, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 9.48);
+
+      // the price: exactly his budget... then it climbs, one tick at a time
+      const RT = [0.0, 0.42, 0.78, 1.08, 1.33, 1.54, 1.72, 1.88], RV = [28000, 31500, 36000, 42500, 51000, 63500, 78000, 98500];
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: RT[RT.length - 1], duration: RT[RT.length - 1], ease: "none", onUpdate: () => {
+        let k = 0; while (k + 1 < RT.length && clock.t >= RT[k + 1]) k++;
+        const el = document.getElementById("price");
+        el.textContent = "N" + RV[k].toLocaleString("en-US");
+        el.style.color = k === RT.length - 1 ? "#d62828" : "#10131f";
+      } }, 7.6);
+      RT.slice(1).forEach((t, k) => tl.fromTo("#price", { y: 0 }, { y: -6 - k, duration: 0.05, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 7.6 + t));
+      tl.set("#price", { display: "inline-block" }, 0);
+      tl.fromTo("#price", { scale: 1 }, { scale: 1.2, duration: 0.05, yoyo: true, repeat: 1, immediateRender: false }, 9.38);
+
+      // 4. the first screams: punch in on each one
+      shot("#scream-cam", 12.55, 540, 900, 1.12); push("#scream-cam", 12.65, 1.85, 540, 860, 1.22);
+
+      // 5-6. hands on head, then the held frame: the last scream, then the tear
+      tl.fromTo("#v-hands", { scale: 1.0 }, { scale: 1.1, transformOrigin: "55% 40%", duration: 4.04, ease: "none" }, 14.5);
+      shot("#hold-cam", 18.54, 594, 860, 1.1); push("#hold-cam", 18.54, 2.5, 600, 820, 1.4);
+      push("#hold-cam", 21.1, 1.95, 640, 820, 1.85, 540, 900);
+
+      // ---- deterministic shake, strongest on the last scream
+      let seed = 3;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+      function shake(a, b, amp) {
+        for (let t = a; t < b - 0.06; t += 0.05) tl.to("#world", { x: rnd() * amp, y: rnd() * amp, rotation: rnd() * amp * 0.06, duration: 0.05, ease: "none" }, t);
+        tl.to("#world", { x: 0, y: 0, rotation: 0, duration: 0.05 }, b - 0.05);
+      }
+      shake(12.65, 14.05, 14); shake(14.5, 16.35, 20); shake(18.4, 20.8, 28);
+      [13.0, 15.15, 19.1].forEach((t, i) => {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.18 + i * 0.06, duration: 0.06, immediateRender: false }, t);
+        tl.to("#flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, t + 0.06);
+      });
+
+      // ---- words
+      function pop(sel, t, s = 0.55) { tl.fromTo(sel, { scale: s, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.16, ease: "back.out(2.6)" }, t); }
+      pop("#hook span", 0.1, 0.8); pop("#say-hum span", 1.7, 0.8); pop("#say-budget span", 5.8, 0.7); pop("#say-wait span", 8.1, 0.7);
+      pop("#say-ehn span", 10.8); pop("#say-haa span", 11.95); pop("#say-egba span", 16.8); pop("#say-1 span", 12.65); pop("#say-2 span", 14.5); pop("#say-3 span", 18.4);
+      tl.to("#say-1 span", { scale: 1.06, duration: 1.05, ease: "power1.in" }, 13.0);
+      tl.to("#say-2 span", { scale: 1.06, duration: 1.2, ease: "power1.in" }, 15.15);
+      tl.to("#say-3 span", { scale: 1.1, duration: 1.7, ease: "power1.in" }, 19.1);
+
+      // ---- end card
+      tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 0.94, duration: 0.2 }, 23.05);
+      tl.fromTo("#end-line", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.25, ease: "back.out(2.6)" }, 23.15);
+      for (let i = 0; i < 6; i++) tl.to("#end-line", { x: i % 2 ? -8 : 8, duration: 0.05, ease: "none" }, 23.45 + i * 0.05);
+      tl.to("#end-line", { x: 0, duration: 0.05 }, 23.75);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
