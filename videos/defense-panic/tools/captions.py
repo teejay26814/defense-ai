@@ -1,10 +1,10 @@
 import json
 # line start (absolute s), speaker, groups of (text, start-in-line), line end-in-line
 lines = [
-  (0.40, "ex", [("So.",0.11),("Why",1.67),("did you",2.5),("choose a",3.38),("survey?",4.5)], 5.62),
-  (6.35, "st", [("Because...",0.06),("it was",1.72),("the easiest?",2.3)], 3.77),
-  (10.45, "ex", [("Interesting.",0.07),("Very...",1.76),("very",4.07),("interesting.",5.78)], 6.56),
-  (17.35, "st", [("I should",0.06),("have",0.6),("practiced.",0.9)], 1.41),
+  (0.30, "ex", [("So.",0.04),("Why",0.79),("did you",1.2),("choose a",1.75),("survey?",2.37)], 2.99),
+  (3.75, "st", [("Because...",0.03),("it was",0.8),("the easiest?",1.15)], 1.83),
+  (6.00, "ex", [("Interesting.",0.03),("Very...",0.68),("very",1.75),("interesting.",2.25)], 3.04),
+  (9.40, "st", [("I should",0.04),("have",0.51),("practiced.",0.72)], 1.12),
 ]
 divs, js = [], []
 n = 0
