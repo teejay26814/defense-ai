@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .big { position: absolute; left: 120px; right: 192px; top: 300px; height: 260px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; }
+    .big.low { top: 1000px; height: 200px; }
+    .big span { display: inline-block; font-family: "Archivo Black", sans-serif; color: #ffffff; line-height: 1;
+      -webkit-text-stroke: 18px #10131f; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16, 19, 31, 0.5); }
+    #hook span { font-size: 64px; -webkit-text-stroke: 14px #10131f; }
+    #say-hum span { font-size: 60px; -webkit-text-stroke: 12px #10131f; }
+    #say-budget span { font-size: 76px; color: #b5e48c; }
+    #say-wait span { font-size: 96px; }
+    #say-ehn span { font-size: 120px; color: #ffd166; }
+    #say-haa span { font-size: 130px; }
+    #say-1 span { font-size: 108px; }
+    #say-2 span { font-size: 104px; color: #ffd166; }
+    #say-egba span { font-size: 100px; color: #ffd166; }
+    #say-egba small { display: block; margin-top: 14px; font-family: "Nunito", sans-serif; font-weight: 800; font-size: 40px; color: #ffffff; -webkit-text-stroke: 10px #10131f; paint-order: stroke fill; }
+    #say-3 span { font-size: 88px; color: #ff6b6b; }
+    #bubble { position: absolute; left: 560px; top: 640px; width: 360px; height: 200px; opacity: 0; }
+    #bubble .b { position: absolute; inset: 0 0 40px 0; border-radius: 90px; background: #ffffff; border: 6px solid #1d1d2b; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #bubble .b em { font: 800 38px "Nunito", sans-serif; color: #5b6785; font-style: normal; }
+    #bubble .b b { font: 400 60px "Archivo Black", sans-serif; color: #2b9348; }
+    #bubble i { position: absolute; border-radius: 50%; background: #ffffff; border: 5px solid #1d1d2b; }
+    #flash { position: absolute; inset: 0; background: #e03131; opacity: 0; }
+    #endcard { position: absolute; inset: 0; }
+    #end-bg { position: absolute; inset: 0; background: #2b9348; opacity: 0; }
+    #end-text { position: absolute; left: 130px; right: 200px; top: 600px; height: 560px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    #end-line { font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1.0; color: #ffffff; -webkit-text-stroke: 16px #10131f; paint-order: stroke fill; }
+    #end-line em { font-style: normal; color: #ffd166; }
+  </style>
+  <div id="root" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <div id="flash"></div>
+    <div id="bubble" class="clip" data-start="1.4" data-duration="3.1">
+      <div class="b"><em>Budget:</em><b>N28,000</b></div>
+      <i style="left: 30px; top: 168px; width: 34px; height: 34px;"></i><i style="left: 4px; top: 206px; width: 20px; height: 20px;"></i>
+    </div>
+    <div id="hook" class="clip big " data-start="0" data-duration="2.6"><span>POV: you have N28,000 for rice</span></div><div id="say-hum" class="clip big low" data-start="1.7" data-duration="1.6"><span>mm-hmm-mm</span></div><div id="say-budget" class="clip big " data-start="5.8" data-duration="1.8"><span>Exactly my budget!</span></div><div id="say-wait" class="clip big " data-start="8.1" data-duration="1.38"><span>Wait...</span></div><div id="say-ehn" class="clip big " data-start="10.8" data-duration="1.15"><span>EHN?!</span></div><div id="say-haa" class="clip big " data-start="11.95" data-duration="0.7"><span>HÁÀ!</span></div><div id="say-1" class="clip big " data-start="12.65" data-duration="1.85"><span>TINÚBÚ!</span></div><div id="say-2" class="clip big " data-start="14.5" data-duration="2.3"><span>TINÚBÚÚÚ!!</span></div><div id="say-egba" class="clip big " data-start="16.8" data-duration="1.6"><span>E GBÀ MÍ O!<small>(somebody help me!)</small></span></div><div id="say-3" class="clip big " data-start="18.4" data-duration="2.7"><span>TINÚBÚÚÚÚ!!!</span></div>
+    <div id="endcard" class="clip" data-start="23.05" data-duration="2.7">
+      <div id="end-bg"></div>
+      <div id="end-text"><div id="end-line">GET YOUR <em>PVC!!!</em></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function pop(sel, t, s = 0.55) { tl.fromTo(sel, { scale: s, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.16, ease: "back.out(2.6)" }, t); }
+    pop("#say-hum span", 1.7000000000000002, 0.8); pop("#say-budget span", 5.8); pop("#say-wait span", 8.1, 0.8);
+    pop("#say-ehn span", 10.8); pop("#say-haa span", 11.95); pop("#say-1 span", 12.65); pop("#say-2 span", 14.5);
+    pop("#say-egba span", 16.8); pop("#say-3 span", 18.4);
+    tl.to("#say-1 span", { scale: 1.06, duration: 1.05, ease: "power1.in" }, 13.0);
+    tl.to("#say-2 span", { scale: 1.06, duration: 1.2, ease: "power1.in" }, 15.15);
+    tl.to("#say-3 span", { scale: 1.1, duration: 1.7, ease: "power1.in" }, 19.1);
+    tl.fromTo("#bubble", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, transformOrigin: "10% 100%", duration: 0.25, ease: "back.out(2)" }, 2.4);
+    [13.0, 15.15, 19.1].forEach((t, i) => {
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.16 + i * 0.05, duration: 0.06, immediateRender: false }, t);
+      tl.to("#flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, t + 0.06);
+    });
+    tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 0.94, duration: 0.2 }, 23.05);
+    tl.fromTo("#end-line", { opacity: 0, scale: 0.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.25, ease: "back.out(2.6)" }, 23.150000000000002);
+    for (let i = 0; i < 6; i++) tl.to("#end-line", { x: i % 2 ? -8 : 8, duration: 0.05, ease: "none" }, 23.45 + i * 0.05);
+    tl.to("#end-line", { x: 0, duration: 0.05 }, 23.75);
+    window.__timelines["overlay"] = tl;
+  </script>
+</template>
