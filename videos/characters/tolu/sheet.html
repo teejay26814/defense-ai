@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><script src="tolu.js"></script>
+<style>
+  body { margin: 0; background: #eef2f8; font-family: "Nunito", sans-serif; }
+  .row { display: flex; gap: 0; }
+  .cell { width: 400px; text-align: center; color: #1f2f57; font-weight: 800; font-size: 28px; }
+  svg { display: block; }
+</style></head>
+<body><div class="row" id="row"></div>
+<script>
+  const poses = [
+    ["Smile", { mouth: "smile", brows: "up", eyes: "happy" }],
+    ["Talking", { mouth: "talk", brows: "neutral", eyes: "open", arm: "palm" }],
+    ["Pointing", { mouth: "smirk", brows: "raised", eyes: "side", arm: "point" }],
+    ["Shocked", { mouth: "o", brows: "worried", eyes: "wide" }],
+  ];
+  const row = document.getElementById("row");
+  poses.forEach(([label, o], i) => {
+    const d = document.createElement("div"); d.className = "cell";
+    d.innerHTML = `<svg width="400" height="560" viewBox="-260 -170 520 728">${toluSVG({ ...o, id: "t" + i })}</svg><div style="padding:6px 0 20px">${label}</div>`;
+    row.appendChild(d);
+  });
+</script></body></html>
