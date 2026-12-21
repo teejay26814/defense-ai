@@ -7,17 +7,23 @@ import json
 
 MOUTH = json.load(open("assets/mouth.json"))
 TOLU = open("assets/tolu.js").read()
-V = 0.5                      # voice starts here
-END = 15.0
+V = 0.5                      # the hum starts here
+S = 4.75                     # the scream take (take C) starts here
+END = 20.5
 # beats from the waveform (seconds into the take)
-GASP = V + 2.11
-T1, T1_BU, T1_END = V + 2.85, V + 3.55, V + 4.75
-T2, T2_BU, T2_END = V + 5.05, V + 5.75, V + 6.6
-T3, T3_BU, T3_END = V + 6.78, V + 7.65, V + 10.3
-TEAR = 11.0
-CARD = 12.5
+# beats inside take C, from its waveform
+GASP = S + 1.0                                   # "Ehn?!"
+HAA = S + 2.15                                   # "Haa!"
+T1, T1_BU, T1_END = S + 2.85, S + 3.2, S + 4.25  # Tinubu 1
+T2, T2_BU, T2_END = S + 4.7, S + 5.35, S + 6.55  # Tinubu 2
+EGBA, EGBA_END = S + 7.0, S + 8.25               # "E gba mi o!"
+T3, T3_BU, T3_END = S + 8.6, S + 9.3, S + 11.0   # Tinubu 3, the long one
+STRIKE, SLAM = 3.6, 3.95                         # old price struck, new sticker slams
+FACE = 5.3                                       # cut to his face
+TEAR = T3_END + 0.55
+CARD = TEAR + 1.7
 
-HX, HY, HS = 470, 820, 1.6   # Tolu's head in world coordinates and scale
+HX, HY, HS = 330, 820, 1.6   # Tolu's head in world coordinates and scale
 
 
 def stripes():
@@ -94,23 +100,28 @@ WORLD = f'''
   <rect x="-300" y="1236" width="1700" height="56" rx="6" fill="#a56d43" stroke="#1d1d2b" stroke-width="6" />
   <rect x="-300" y="1290" width="1700" height="1100" fill="#8a5a36" stroke="#1d1d2b" stroke-width="6" />
   <path d="M-300 1420 L1400 1420 M-300 1560 L1400 1560 M-300 1700 L1400 1700" stroke="#764a2b" stroke-width="6" />
-  {basket(170, 1140, 300)}{tomatoes(170, 1150)}
 
   <!-- the rice sack and its price tag -->
-  <g id="sack">
+  <g id="sack-pos" transform="translate(60 0)"><g id="sack">
     <path d="M640 1250 Q610 1080 650 960 Q700 930 760 948 Q800 930 850 948 Q910 930 960 960 Q1000 1080 980 1250 Z"
       fill="#f2efe6" stroke="#1d1d2b" stroke-width="6" stroke-linejoin="round" />
     <path d="M700 940 Q780 900 860 920 L850 950 Q780 930 712 960 Z" fill="#e2dccb" stroke="#1d1d2b" stroke-width="5" />
     <path d="M650 1000 L975 1000 M645 1060 L982 1060 M642 1130 L985 1130 M642 1200 L984 1200" stroke="#ddd6c4" stroke-width="4" />
     <rect x="672" y="984" width="280" height="64" rx="8" fill="#e03131" stroke="#1d1d2b" stroke-width="4" />
     <text x="812" y="1028" text-anchor="middle" font-family="Archivo Black" font-size="32" fill="#ffffff">RICE 50KG</text>
-    <g id="tag" transform="rotate(-5 812 1150)">
+    <g id="tag" transform="translate(0 -30) rotate(-5 812 1150)">
       <rect x="682" y="1086" width="260" height="128" rx="10" fill="#ffffff" stroke="#1d1d2b" stroke-width="5" />
       <circle cx="702" cy="1108" r="7" fill="#1d1d2b" />
       <text id="price" x="812" y="1176" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#10131f">N25,000</text>
-      <path id="price-strike" d="M700 1150 L924 1150" stroke="#e03131" stroke-width="10" stroke-linecap="round" opacity="0" />
+      <path id="price-strike" d="M700 1150 L924 1150" stroke="#e03131" stroke-width="12" stroke-linecap="round" stroke-dasharray="230" stroke-dashoffset="230" />
     </g>
-  </g>
+    <g id="newtag" opacity="0">
+      <g transform="rotate(7 830 1236)">
+        <rect x="694" y="1184" width="272" height="104" rx="10" fill="#ffd166" stroke="#1d1d2b" stroke-width="5" />
+        <text x="830" y="1258" text-anchor="middle" font-family="Archivo Black" font-size="58" fill="#e03131">N98,500</text>
+      </g>
+    </g>
+  </g></g>
 </svg>'''
 
 scene = f'''<template>
@@ -125,6 +136,9 @@ scene = f'''<template>
     .big.low {{ top: 1000px; height: 200px; }}
     #hook span {{ font-size: 64px; -webkit-text-stroke: 14px #10131f; }}
     #say-ehn span {{ font-size: 120px; color: #ffd166; }}
+    #say-haa span {{ font-size: 130px; color: #ffffff; }}
+    #say-egba span {{ font-size: 100px; color: #ffd166; }}
+    #say-egba small {{ display: block; margin-top: 14px; font-family: "Nunito", sans-serif; font-weight: 800; font-size: 40px; color: #ffffff; -webkit-text-stroke: 10px #10131f; paint-order: stroke fill; }}
     #say-1 span {{ font-size: 108px; }}
     #say-2 span {{ font-size: 104px; color: #ffd166; }}
     #say-3 span {{ font-size: 88px; color: #ff6b6b; }}
@@ -139,12 +153,14 @@ scene = f'''<template>
     <div id="cam">{WORLD}</div>
     <div id="flash"></div>
 
-    <div id="hook" class="clip big" data-start="0" data-duration="1.75"><span>POV: you went to buy rice</span></div>
-    <div id="say-hum" class="clip big low" data-start="{V + 0.1}" data-duration="1.3"><span>mm-hmm-mm</span></div>
-    <div id="say-ehn" class="clip big" data-start="{GASP}" data-duration="{round(T1 - GASP, 2)}"><span>EHN?!</span></div>
-    <div id="say-1" class="clip big" data-start="{T1}" data-duration="{round(T2 - T1, 2)}"><span>TINUBU!</span></div>
-    <div id="say-2" class="clip big" data-start="{T2}" data-duration="{round(T3 - T2, 2)}"><span>TINUBUUU!!</span></div>
-    <div id="say-3" class="clip big" data-start="{T3}" data-duration="{round(T3_END + 0.3 - T3, 2)}" data-layout-allow-overflow><span>TINUBUUUUU!!!</span></div>
+    <div id="hook" class="clip big" data-start="0" data-duration="2.5"><span>POV: you went to buy rice</span></div>
+    <div id="say-hum" class="clip big low" data-start="{V + 0.1}" data-duration="1.6"><span>mm-hmm-mm</span></div>
+    <div id="say-ehn" class="clip big" data-start="{GASP}" data-duration="{round(HAA - GASP, 2)}"><span>EHN?!</span></div>
+    <div id="say-haa" class="clip big" data-start="{HAA}" data-duration="{round(T1 - HAA, 2)}"><span>HÁÀ!</span></div>
+    <div id="say-1" class="clip big" data-start="{T1}" data-duration="{round(T2 - T1, 2)}"><span>TINÚBÚ!</span></div>
+    <div id="say-2" class="clip big" data-start="{T2}" data-duration="{round(EGBA - T2, 2)}"><span>TINÚBÚÚÚ!!</span></div>
+    <div id="say-egba" class="clip big" data-start="{EGBA}" data-duration="{round(T3 - EGBA, 2)}"><span>E GBÀ MÍ O!<small>(somebody help me!)</small></span></div>
+    <div id="say-3" class="clip big" data-start="{T3}" data-duration="{round(T3_END + 0.3 - T3, 2)}" data-layout-allow-overflow><span>TINÚBÚÚÚÚ!!!</span></div>
 
     <div id="endcard" class="clip" data-start="{CARD}" data-duration="{round(END - CARD, 2)}">
       <div id="end-bg"></div>
@@ -160,13 +176,15 @@ scene = f'''<template>
     // ---- camera: centre world point (px,py) on screen (540,sy) at scale s
     function shot(t, px, py, s, sy = 900) {{ tl.set("#cam", {{ x: 540 - px * s, y: sy - py * s, scale: s, transformOrigin: "0 0" }}, t); }}
     function push(t, d, px, py, s, sy = 900) {{ tl.to("#cam", {{ x: 540 - px * s, y: sy - py * s, scale: s, duration: d, ease: "sine.inOut" }}, t); }}
-    shot(0, 540, 1010, 1.0, 960);  push(0, 1.6, 540, 1010, 1.06, 960);        // the stall
-    shot(1.6, 812, 1150, 2.3);      push(1.6, 0.95, 812, 1150, 2.5);          // the price tag
-    shot(2.55, {HX}, {HY}, 1.75, 860); push(2.55, 0.8, {HX}, {HY}, 1.9, 860); // his face drops
-    shot({T1}, {HX}, {HY + 60}, 1.35, 980); push({T1}, {round(T2 - T1, 2)}, {HX}, {HY + 60}, 1.5, 980);     // scream 1
-    shot({T2}, {HX}, {HY + 30}, 1.9, 940);  push({T2}, {round(T3 - T2, 2)}, {HX}, {HY + 30}, 2.05, 940);   // scream 2
-    shot({T3}, {HX}, {HY + 10}, 2.3, 900);  push({T3}, {round(T3_END - T3, 2)}, {HX}, {HY + 10}, 2.9, 900); // scream 3
-    shot({T3_END + 0.3}, {HX - 62 * HS}, {HY}, 3.6, 860);                                                   // the tear
+    shot(0, 540, 1010, 1.0, 960);  push(0, 2.5, 540, 1010, 1.06, 960);           // the stall: Tolu left, rice right
+    shot(2.5, 872, 1170, 2.0, 960); push(2.5, {round(FACE - 2.5, 2)}, 872, 1170, 2.2, 960); // the rice and its price, on its own
+    tl.fromTo("#world", {{ y: 0 }}, {{ y: -18, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {SLAM});
+    shot({FACE}, {HX}, {HY}, 1.75, 860); push({FACE}, {round(T1 - FACE, 2)}, {HX}, {HY}, 1.95, 860);     // his face
+    shot({T1}, {HX}, {HY + 60}, 1.35, 980); push({T1}, {round(T2 - T1, 2)}, {HX}, {HY + 60}, 1.5, 980);  // Tinubu 1
+    shot({T2}, {HX}, {HY + 30}, 1.9, 940);  push({T2}, {round(EGBA - T2, 2)}, {HX}, {HY + 30}, 2.05, 940); // Tinubu 2
+    shot({EGBA}, {HX}, {HY + 80}, 1.45, 1000); push({EGBA}, {round(T3 - EGBA, 2)}, {HX}, {HY + 80}, 1.55, 1000); // help me o
+    shot({T3}, {HX}, {HY + 10}, 2.3, 900);  push({T3}, {round(T3_END - T3, 2)}, {HX}, {HY + 10}, 2.9, 900); // Tinubu 3
+    shot({T3_END + 0.3}, {HX - 62 * HS}, {HY}, 3.6, 860);                                                  // the tear
     push({T3_END + 0.3}, {round(CARD - T3_END - 0.3, 2)}, {HX - 62 * HS}, {HY}, 3.8, 860);
 
     // ---- deterministic shake, strongest on the last scream
@@ -182,11 +200,10 @@ scene = f'''<template>
       tl.to("#flash", {{ opacity: 0, duration: 0.35, ease: "power2.out" }}, t + 0.06);
     }});
 
-    // ---- the price climbs
-    const price = {{ v: 25000 }};
-    tl.fromTo(price, {{ v: 25000 }}, {{ v: 98500, duration: 0.7, ease: "power2.in",
-      onUpdate: () => (document.getElementById("price").textContent = "N" + (Math.round(price.v / 500) * 500).toLocaleString("en-US")) }}, 1.75);
-    tl.fromTo("#tag", {{ scale: 1 }}, {{ scale: 1.12, svgOrigin: "812 1150", duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }}, 2.42);
+    // ---- the price: old one struck out, new sticker slams on
+    tl.to("#price-strike", {{ strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }}, {STRIKE});
+    tl.set("#newtag", {{ opacity: 1 }}, {SLAM});
+    tl.fromTo("#newtag", {{ scale: 2.2, rotation: -12, svgOrigin: "830 1236" }}, {{ scale: 1, rotation: 0, svgOrigin: "830 1236", duration: 0.14, ease: "power3.in", immediateRender: false }}, {SLAM});
 
     // ---- base states
     tl.set("#tolu-mouth-talk", {{ opacity: 0 }}, 0);
@@ -205,7 +222,10 @@ scene = f'''<template>
     tl.to("#tolu-head", {{ rotation: 0, duration: 0.2 }}, {V} + 1.45);
 
     // he sees the price: smile drops, eyes go wide, brows knot, eyes well up
-    swap("eyes", "happy", "wide", 2.55); swap("mouth", "smile", "o", {GASP}); swap("brows", "up", "worried", {GASP});
+    swap("eyes", "happy", "wide", {FACE}); swap("mouth", "smile", "flat", {FACE}); swap("brows", "up", "neutral", {FACE});
+    tl.to("#tolu-eyes-wide", {{ scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06 }}, {FACE + 0.25}); tl.to("#tolu-eyes-wide", {{ scaleY: 1, duration: 0.08 }}, {FACE + 0.31});
+    swap("mouth", "flat", "o", {GASP}); swap("brows", "neutral", "worried", {GASP});
+    tl.fromTo("#tolu-head", {{ y: 0 }}, {{ y: -16, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }}, {HAA});
     tl.fromTo("#tolu-head", {{ y: 0 }}, {{ y: -14, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }}, {GASP});
     tl.fromTo("#tolu-wet", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, immediateRender: false }}, {GASP + 0.25});
 
@@ -219,9 +239,10 @@ scene = f'''<template>
     }});
     swap("eyes", "squeeze", "wide", {T1_END}); swap("eyes", "wide", "squeeze", {T2});
     swap("eyes", "squeeze", "wide", {T2_END}); swap("eyes", "wide", "squeeze", {T3});
+    tl.fromTo("#tolu-head", {{ rotation: 0 }}, {{ rotation: 5, transformOrigin: "50% 100%", duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }}, {EGBA});
     tl.set("#tolu-mouth-scream", {{ transformOrigin: "50% 0%" }}, 0);
     MOUTH.forEach((m, i) => {{
-      const t = {V} + i / 30;
+      const t = {S} + i / 30;
       if (t >= {T1} && t < {T3_END}) tl.set("#tolu-mouth-scream", {{ scaleY: 0.35 + 0.75 * m, scaleX: 0.9 + 0.15 * m }}, t);
     }});
 
@@ -236,7 +257,7 @@ scene = f'''<template>
 
     // ---- words
     function pop(sel, t, s = 0.55) {{ tl.fromTo(sel, {{ scale: s, opacity: 0, rotation: -4 }}, {{ scale: 1, opacity: 1, rotation: 0, duration: 0.16, ease: "back.out(2.6)" }}, t); }}
-    pop("#say-hum span", {V + 0.1}, 0.8); pop("#say-ehn span", {GASP}); pop("#say-1 span", {T1}); pop("#say-2 span", {T2}); pop("#say-3 span", {T3});
+    pop("#say-hum span", {V + 0.1}, 0.8); pop("#say-ehn span", {GASP}); pop("#say-haa span", {HAA}); pop("#say-egba span", {EGBA}); pop("#say-1 span", {T1}); pop("#say-2 span", {T2}); pop("#say-3 span", {T3});
     tl.to("#say-3 span", {{ scale: 1.1, duration: {round(T3_END - T3_BU, 2)}, ease: "power1.in" }}, {T3_BU});
     tl.to("#say-1 span", {{ scale: 1.06, duration: {round(T1_END - T1_BU, 2)}, ease: "power1.in" }}, {T1_BU});
     tl.to("#say-2 span", {{ scale: 1.06, duration: {round(T2_END - T2_BU, 2)}, ease: "power1.in" }}, {T2_BU});
@@ -269,7 +290,12 @@ index = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
       <div id="scene" data-composition-id="scene" data-composition-src="compositions/scene.html" data-start="0" data-duration="{END}"
         data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <audio id="voice" class="clip" src="assets/voice.wav" data-start="{V}" data-duration="10.57" data-track-index="1" data-volume="1"></audio>
+      <audio id="hum" class="clip" src="assets/hum.wav" data-start="{V}" data-duration="1.95" data-track-index="1" data-volume="1"></audio>
+      <audio id="scream" class="clip" src="assets/scream.wav" data-start="{S}" data-duration="11.28" data-track-index="1" data-volume="1"></audio>
+      <audio id="sfx-whoosh" class="clip" src="assets/sfx/whoosh-short.wav" data-start="{round(STRIKE - 0.12, 2)}" data-duration="0.57" data-track-index="2" data-volume="0.8"></audio>
+      <audio id="sfx-pop" class="clip" src="assets/sfx/pop.wav" data-start="{round(SLAM + 0.14 - 0.1, 2)}" data-duration="0.72" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.wav" data-start="{round(CARD - 1.4, 2)}" data-duration="1.5" data-media-start="2.07" data-fade-in="0.3" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="sfx-impact" class="clip" src="assets/sfx/impact-bass-1.wav" data-start="{round(CARD + 0.1 + 0.25 - 0.05, 2)}" data-duration="2.12" data-track-index="2" data-volume="1.2"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};

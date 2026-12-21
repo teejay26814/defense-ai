@@ -205,7 +205,7 @@
           <path d="M18 0 Q38 8 58 0" fill="none" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round" />
         </g>
         ${nose}
-        ${variants("mouth", ["talk", "smile", "o", "scream"], "talk", (k) => mouth(k, id + "-m" + k))}
+        ${variants("mouth", ["talk", "smile", "o", "scream", "flat"], "talk", (k) => mouth(k, id + "-m" + k))}
         ${goatee}
         <g id="${id}-tear" opacity="0">
           <path d="M-62 -16 Q-50 4 -62 14 Q-74 4 -62 -16 Z" fill="#8fd3ff" stroke="${INK}" stroke-width="4" />
