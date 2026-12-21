@@ -1,33 +1,52 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8" />
+<!--
+  Reel cover, built to the Unvibe house rules (Koladele Olaitan's AI design kit).
+  Quality line: reads in one glance on a phone grid, like the title page of a well-made workbook.
+  Fonts: Unbounded for the title (wide, chunky, playful and technical, like a cartoon built in code);
+  Atkinson Hyperlegible Next for the small type (legible at phone size, and the Defense AI body face);
+  JetBrains Mono only for the one highlight: the word "animated" set as code.
+-->
 <style>
-  @font-face { font-family: "Cover Sans"; src: url("NotoSans.ttf"); font-weight: 100 900; }
-  @font-face { font-family: "Cover Mono"; src: url("JetBrainsMono-Regular.ttf"); }
+  @font-face { font-family: "Unbounded"; src: url("Unbounded-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("AtkinsonHyperlegibleNext-400.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  :root {
+    --bg: #12201e;        /* deep cool green */
+    --text: #f2f6f4;      /* 15.4:1 on --bg */
+    --text-muted: #a8c3bb;/* 8.9:1 on --bg */
+    --accent: #7ee0b5;    /* the one action; --bg on it is 10.6:1 */
+    --space-24: 24px; --space-48: 48px; --space-64: 64px;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1920px; background: #182523; overflow: hidden; }
-  .page { position: absolute; inset: 0; padding: 0 76px; font-family: "Cover Sans", sans-serif; color: #f6f4ee; }
-  .label { position: absolute; top: 250px; left: 76px; font-family: "Cover Mono", monospace; font-size: 30px; letter-spacing: 1px; color: #9fe2bf; }
-  .label span { margin: 0 22px; }
-  h1 { position: absolute; top: 305px; left: 76px; right: 60px; font-weight: 800; font-size: 118px; line-height: 1.06; letter-spacing: -1px; }
-  .sub { position: absolute; top: 585px; left: 76px; font-size: 50px; font-weight: 400; color: #9fe2bf; }
-  .panel { position: absolute; top: 695px; left: 76px; width: 928px; height: 700px; overflow: hidden; }
-  .panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cap { position: absolute; top: 1424px; left: 76px; font-family: "Cover Mono", monospace; font-size: 26px; letter-spacing: 1px; color: #9fe2bf; }
-  .cap span { margin-left: 38px; }
-  .body { position: absolute; top: 1500px; left: 76px; right: 76px; font-size: 44px; line-height: 1.4; color: #f6f4ee; }
-  .body b { font-weight: 800; color: #9fe2bf; }
+  html, body { width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+  .page { position: absolute; inset: 0; color: var(--text); font-family: "Atkinson Hyperlegible Next", sans-serif; }
+
+  /* Instagram's profile grid shows the centre 1080x1350 (y 285-1635): everything that matters sits inside it. */
+  h1 { position: absolute; top: 300px; left: 80px; right: 64px;
+       font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 104px; line-height: 1.04; white-space: nowrap; letter-spacing: -2px; text-wrap: balance; }
+  h1 code { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 112px; letter-spacing: -4px; }
+  h1 code::after { content: ""; display: inline-block; width: 0.42em; height: 0.86em; margin-left: 6px;
+                   vertical-align: -0.06em; background: var(--text); }
+  .sub { position: absolute; top: 556px; left: 80px; right: 80px; font-size: 44px; line-height: 1.3; color: var(--text-muted); }
+
+  .panel { position: absolute; top: 660px; left: 80px; width: 920px; height: 716px; overflow: hidden; }
+  .panel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+  .caption { position: absolute; top: 1404px; left: 80px; right: 80px; font-size: 32px; line-height: 1.35; color: var(--text-muted); }
+
+  .action { position: absolute; top: 1496px; left: 80px; right: 80px; height: 112px; background: var(--accent); color: var(--bg);
+            display: flex; align-items: center; padding: 0 40px; font-size: 44px; font-weight: 700; }
 </style>
 </head>
 <body>
   <div class="page">
-    <div class="label">CLAUDE CODE<span>/</span>HYPERFRAMES</div>
-    <h1>How to make animated reels</h1>
-    <div class="sub">with code. Zero animation skills.</div>
-    <div class="panel"><img src="panel.jpg" alt="" /></div>
-    <div class="cap">REEL 01<span>THE TINUBU MEME</span><span>/</span><span>5 STEPS</span></div>
-    <div class="body">One selfie, one empty folder and Claude Code. Comment <b>REELS</b> for the prompt.</div>
+    <h1>How to make<br /><code>animated</code> reels</h1>
+    <p class="sub">with code, when you can&rsquo;t animate.</p>
+    <div class="panel"><img src="panel.jpg" alt="Cartoon of Tolu screaming Tinúbú at a Lagos market stall" width="1080" height="814" /></div>
+    <p class="caption">This one started from a single selfie and an empty folder.</p>
+    <div class="action">Comment REELS for the prompt</div>
   </div>
 </body>
 </html>
