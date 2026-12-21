@@ -206,6 +206,9 @@ scene = f'''<template>
     <div id="cam">{WORLD}</div>
     {walk_layers()}
     <div id="flash"></div>
+    <!-- Manim cutaway: the price line jumps with each tick (manim/price_chart.py) -->
+    <video id="chart" class="clip" src="assets/price_chart.mp4" muted playsinline data-start="{round(RISE + 0.35, 3)}" data-duration="1.37"
+      style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;"></video>
 
     <div id="hook" class="clip big" data-start="0" data-duration="2.6"><span>POV: you have N28,000 for rice</span></div>
     <div id="say-budget" class="clip big" data-start="{RICE + 0.3}" data-duration="1.8"><span>Exactly my budget!</span></div>
