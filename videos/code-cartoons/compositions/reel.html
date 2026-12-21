@@ -1,0 +1,412 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eef2f8;
+      background-image: radial-gradient(rgba(31, 47, 87, 0.08) 1.6px, transparent 1.6px); background-size: 34px 34px; }
+    .head { position: absolute; left: 120px; width: 768px; top: 290px; height: 230px;
+      display: flex; flex-wrap: wrap; align-content: flex-end; column-gap: 0.26em;
+      font-family: "Nunito", sans-serif; font-weight: 800; font-size: 70px; line-height: 1.08; color: #10131f; }
+    .head .w { display: inline-block; }
+    .head .acc { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; font-size: 80px; color: #2557d6; }
+    .head .strike { position: relative; --s: 0; }
+    .head .strike::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 8px; border-radius: 4px;
+      background: #e03131; transform: scaleX(var(--s)); transform-origin: 0 50%; }
+
+    .cardhost { position: absolute; left: 120px; width: 780px; top: 580px; height: 600px; }
+    .card-in { position: absolute; inset: 0; opacity: 0; }
+    .card { position: absolute; inset: 0; border-radius: 30px; border: 5px solid #1d1d2b; overflow: hidden;
+      box-shadow: 0 18px 40px rgba(31, 47, 87, 0.18); }
+    .card.light { background: #ffffff; }
+    .card.dark { background: #141a2e; color: #e8edf8; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font-family: "Nunito"; font-weight: 800; font-size: 36px; color: #1f2f57; }
+
+    .tl-ruler { display: flex; justify-content: space-between; padding: 40px 50px 10px 190px; font: 700 28px "JetBrains Mono"; color: #7a86a3; }
+    .tl-row { display: flex; align-items: center; height: 84px; padding: 0 50px; }
+    .tl-row b { width: 140px; font: 800 30px "Nunito"; color: #1f2f57; }
+    .tl-track { position: relative; flex: 1; height: 44px; background: #e6ebf4; border-radius: 10px; }
+    .tl-track em { position: absolute; top: 10px; width: 24px; height: 24px; background: #2557d6; transform: rotate(45deg); }
+    .xmark { position: absolute; inset: 40px; width: calc(100% - 80px); height: calc(100% - 140px); overflow: visible; }
+    .xmark path { fill: none; stroke: #e03131; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 140; vector-effect: non-scaling-stroke; }
+
+    .dots { display: flex; align-items: center; gap: 12px; padding: 26px 32px; border-bottom: 3px solid #252d47; }
+    .dots i { width: 18px; height: 18px; border-radius: 50%; background: #3a4566; }
+    .dots span { margin-left: 14px; font: 700 28px "JetBrains Mono"; color: #8f9bbd; }
+    pre { margin: 0; padding: 30px 34px; font: 600 28px/1.55 "JetBrains Mono"; white-space: pre; }
+    pre .k { color: #ff8fa3; } pre .f { color: #7cc4ff; } pre .s { color: #b5e48c; } pre .n { color: #ffd166; } pre .c { color: #6c7799; }
+
+    .card.icon { background: #ffffff; }
+    .card.icon svg { position: absolute; left: 190px; top: 60px; width: 390px; height: 390px; }
+    .ic { fill: none; stroke: #1f2f57; stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
+    .ic.fill { fill: #2557d6; stroke: none; }
+    .no { position: absolute; left: 160px; top: 40px; width: 450px; height: 450px; border-radius: 50%; border: 22px solid #e03131; }
+    .no::after { content: ""; position: absolute; left: 50%; top: -10px; bottom: -10px; width: 22px; margin-left: -11px; background: #e03131; transform: rotate(-45deg); }
+
+    .chat { padding: 50px 44px; }
+    .bubble { position: absolute; max-width: 560px; padding: 26px 32px; border-radius: 30px; font: 700 36px/1.3 "Nunito"; }
+    .bubble.you { right: 44px; top: 70px; background: #2557d6; color: #ffffff; border-bottom-right-radius: 8px; }
+    .bubble.ai { left: 44px; top: 300px; background: #eef2f8; color: #10131f; border: 3px solid #d5dcea; border-bottom-left-radius: 8px; }
+    .bubble.ai b { display: block; font-size: 28px; color: #5b6785; margin-bottom: 6px; }
+    .bubble.typing { display: flex; gap: 12px; padding: 34px; }
+    .bubble.typing i { width: 18px; height: 18px; border-radius: 50%; background: #7a86a3; }
+
+    .card.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .card.photo.sheet { background: #eef2f8; }
+    .card.photo.sheet img { inset: auto; left: 0; top: -36px; width: 1700px; height: 680px; object-fit: fill; }
+    .card.photo.lips img { object-position: 50% 22%; }
+    .strip { position: absolute; left: 24px; right: 24px; bottom: 28px; padding: 18px 22px; border-radius: 16px; background: rgba(20, 26, 46, 0.92);
+      color: #b5e48c; font: 600 28px "JetBrains Mono"; white-space: nowrap; overflow: hidden; }
+
+    .voice { padding: 44px 46px; }
+    .vlabel { font: 800 30px "Nunito"; color: #8f9bbd; }
+    .vname { margin-top: 14px; font: 800 46px "Nunito"; color: #ffffff; }
+    .vname span { font-size: 30px; color: #8f9bbd; margin-left: 10px; }
+    .wave { display: flex; align-items: center; gap: 5px; height: 220px; margin: 22px 0; }
+    .wave i { flex: 1; background: #7cc4ff; border-radius: 4px; }
+    .wave.mini { position: absolute; left: 30px; right: 30px; bottom: 26px; height: 120px; margin: 0; padding: 0 16px; background: rgba(20, 26, 46, 0.88); border-radius: 18px; }
+    .wave.mini i { max-height: 90px; }
+    .wave.mini b { position: absolute; left: 16px; top: 10px; bottom: 10px; width: 6px; border-radius: 3px; background: #ffd166; }
+
+    .term { font-family: "JetBrains Mono"; }
+    .tline { padding: 26px 40px 0; font-weight: 700; font-size: 32px; color: #e8edf8; }
+    .tline.dim { color: #8f9bbd; font-size: 28px; }
+    .tline.ok { color: #b5e48c; font-size: 34px; padding-top: 40px; }
+    .bar { margin: 40px 40px 0; height: 34px; border-radius: 17px; background: #252d47; overflow: hidden; }
+    .bar b { display: block; height: 100%; background: #7cc4ff; transform-origin: 0 50%; }
+
+    .card.result { background: #ffffff; }
+    .phone { position: absolute; left: 40px; top: 36px; width: 300px; height: 520px; border-radius: 34px; border: 8px solid #1d1d2b; overflow: hidden; background: #000; }
+    .phone video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .stats { position: absolute; left: 380px; right: 30px; top: 60px; bottom: 60px; display: flex; flex-direction: column; justify-content: space-around; }
+    .stat b { display: block; font: italic 700 150px/1 "EB Garamond"; color: #2557d6; }
+    .stat b.zero { color: #e03131; }
+    .stat span { font: 800 36px "Nunito"; color: #1f2f57; }
+
+    .cta { padding: 40px 44px; }
+    .cta-title { font: 800 32px "Nunito"; color: #5b6785; padding-bottom: 20px; border-bottom: 3px solid #e6ebf4; }
+    .crow { display: flex; align-items: center; gap: 22px; padding: 22px 0; font: 700 32px/1.25 "Nunito"; color: #10131f; }
+    .crow b { display: block; font-size: 28px; color: #5b6785; }
+    .av { width: 70px; height: 70px; border-radius: 50%; flex: none; }
+    .a1 { background: #ffd166; } .a2 { background: #b5e48c; } .a3 { background: #6a3e24; }
+    .cinput { flex: 1; height: 80px; border-radius: 40px; border: 4px solid #2557d6; display: flex; align-items: center; padding: 0 30px;
+      font: 800 40px "Nunito"; color: #2557d6; letter-spacing: 0.04em; }
+    #cta-typed { --n: 0; display: inline-block; overflow: hidden; white-space: nowrap; width: calc(var(--n) * 0.84em); }
+    #cta-caret { display: inline-block; width: 4px; height: 44px; background: #2557d6; margin-left: 4px; }
+    .sent { position: absolute; left: 44px; right: 44px; bottom: 36px; padding: 22px; border-radius: 20px; background: #1f2f57; color: #ffffff;
+      text-align: center; font: 800 34px "Nunito"; opacity: 0; }
+
+    #tolu-svg { position: absolute; left: 470px; top: 1110px; width: 680px; height: 860px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="reel" data-width="1080" data-height="1920">
+    <div id="c-tl" class="cardhost" data-layout-allow-overflow><div id="c-tl-in" class="card-in">
+      <div class="card light">
+        <div class="tl-ruler"><span>0:00</span><span>0:01</span><span>0:02</span><span>0:03</span></div>
+        <div class="tl-row"><b>Head</b><div class="tl-track"><em style=left:8%></em><em style=left:30%></em><em style=left:55%></em><em style=left:80%></em></div></div><div class="tl-row"><b>Arm</b><div class="tl-track"><em style=left:12%></em><em style=left:40%></em><em style=left:62%></em></div></div><div class="tl-row"><b>Mouth</b><div class="tl-track"><em style=left:5%></em><em style=left:18%></em><em style=left:26%></em><em style=left:37%></em><em style=left:49%></em><em style=left:58%></em><em style=left:71%></em><em style=left:86%></em></div></div><div class="tl-row"><b>Eyes</b><div class="tl-track"><em style=left:20%></em><em style=left:64%></em></div></div>
+        <svg class="xmark" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="c-tl-x1" d="M8 8 L92 92" /><path id="c-tl-x2" d="M92 8 L8 92" /></svg>
+        <div class="cap">Hours of keyframes, by hand.</div>
+      </div></div></div><div id="c-code" class="cardhost" data-layout-allow-overflow><div id="c-code-in" class="card-in">
+      <div class="card dark">
+        <div class="dots"><i></i><i></i><i></i><span>scene.html</span></div>
+        <pre><div id="code-l0" class="ln"><span class="k">function</span> <span class="f">shot</span>(t, px, py, s) {</div><div id="code-l1" class="ln">  tl.<span class="f">set</span>(<span class="s">"#cam"</span>, {</div><div id="code-l2" class="ln">    x: <span class="n">540</span> - px * s,</div><div id="code-l3" class="ln">    y: <span class="n">760</span> - py * s, scale: s</div><div id="code-l4" class="ln">  }, t);</div><div id="code-l5" class="ln">}</div><div id="code-l6" class="ln"><span class="f">shot</span>(<span class="n">0.38</span>, <span class="n">770</span>, <span class="n">760</span>, <span class="n">1.65</span>); <span class="c">// examiner</span></div><div id="code-l7" class="ln"><span class="f">lips</span>(<span class="s">"#ex-mouth"</span>, L1, MOUTH.l1);</div></pre>
+      </div></div></div><div id="c-no1" class="cardhost" data-layout-allow-overflow><div id="c-no1-in" class="card-in"><div class="card icon"><svg viewBox="0 0 200 200"><path d="M40 160 L52 120 L140 32 L168 60 L80 148 Z" class="ic" /><path d="M130 42 L158 70" class="ic" /></svg><div class="cap">Drawing app</div><div class="no"></div></div></div></div><div id="c-no2" class="cardhost" data-layout-allow-overflow><div id="c-no2-in" class="card-in"><div class="card icon"><svg viewBox="0 0 200 200"><rect x="24" y="60" width="152" height="80" rx="10" class="ic" /><path d="M24 100 L176 100 M70 60 L70 140" class="ic" /><path d="M110 78 l10 10 l-10 10 l-10 -10 Z M150 110 l10 10 l-10 10 l-10 -10 Z" class="ic fill" /></svg><div class="cap">Timeline</div><div class="no"></div></div></div></div><div id="c-no3" class="cardhost" data-layout-allow-overflow><div id="c-no3-in" class="card-in"><div class="card icon"><svg viewBox="0 0 200 200"><circle cx="100" cy="70" r="30" class="ic" /><path d="M44 170 Q50 112 100 112 Q150 112 156 170" class="ic" /></svg><div class="cap">Animator</div><div class="no"></div></div></div></div><div id="c-chat" class="cardhost" data-layout-allow-overflow><div id="c-chat-in" class="card-in">
+      <div class="card light chat">
+        <div id="chat-you" class="bubble you">Can you create cartoon videos? With code.</div>
+        <div id="chat-claude" class="bubble ai"><b>Claude</b>Yes. Drawing the characters now.</div>
+        <div id="chat-typing" class="bubble ai typing"><i></i><i></i><i></i></div>
+      </div></div></div><div id="c-draw" class="cardhost" data-layout-allow-overflow><div id="c-draw-in" class="card-in">
+      <div class="card photo">
+        <img src="assets/frame-wide.jpg" alt="" />
+        <div id="draw-strip" class="strip">&lt;path d="M610 980 L622 868 Q634 822 700 812 …" /&gt;</div>
+      </div></div></div><div id="c-me" class="cardhost" data-layout-allow-overflow><div id="c-me-in" class="card-in"><div class="card photo sheet"><img src="assets/tolu-sheet.png" alt="" data-layout-ignore /></div></div></div><div id="c-voice" class="cardhost" data-layout-allow-overflow><div id="c-voice-in" class="card-in">
+      <div class="card dark voice">
+        <div class="vlabel">Gemini TTS</div>
+        <div class="vname">Algenib <span>examiner</span></div>
+        <div class="wave"><i style="height:42px"></i><i style="height:150px"></i><i style="height:140px"></i><i style="height:43px"></i><i style="height:65px"></i><i style="height:52px"></i><i style="height:49px"></i><i style="height:86px"></i><i style="height:71px"></i><i style="height:25px"></i><i style="height:14px"></i><i style="height:12px"></i><i style="height:6px"></i><i style="height:51px"></i><i style="height:44px"></i><i style="height:46px"></i><i style="height:49px"></i><i style="height:73px"></i><i style="height:90px"></i><i style="height:98px"></i><i style="height:91px"></i><i style="height:93px"></i><i style="height:78px"></i><i style="height:71px"></i><i style="height:61px"></i><i style="height:59px"></i><i style="height:58px"></i><i style="height:64px"></i><i style="height:62px"></i><i style="height:61px"></i><i style="height:57px"></i><i style="height:34px"></i><i style="height:6px"></i><i style="height:30px"></i><i style="height:50px"></i><i style="height:58px"></i><i style="height:53px"></i><i style="height:53px"></i><i style="height:150px"></i><i style="height:150px"></i><i style="height:150px"></i><i style="height:75px"></i><i style="height:40px"></i><i style="height:51px"></i><i style="height:31px"></i><i style="height:29px"></i><i style="height:25px"></i><i style="height:19px"></i><i style="height:8px"></i><i style="height:84px"></i><i style="height:92px"></i><i style="height:24px"></i><i style="height:48px"></i><i style="height:17px"></i><i style="height:13px"></i><i style="height:40px"></i><i style="height:50px"></i><i style="height:33px"></i><i style="height:12px"></i><i style="height:6px"></i></div>
+        <div class="vname">Puck <span>student</span></div>
+      </div></div></div><div id="c-lips" class="cardhost" data-layout-allow-overflow><div id="c-lips-in" class="card-in">
+      <div class="card photo lips">
+        <img src="assets/frame-examiner.jpg" alt="" />
+        <div class="wave mini"><i style="height:42px"></i><i style="height:150px"></i><i style="height:140px"></i><i style="height:43px"></i><i style="height:65px"></i><i style="height:52px"></i><i style="height:49px"></i><i style="height:86px"></i><i style="height:71px"></i><i style="height:25px"></i><i style="height:14px"></i><i style="height:12px"></i><i style="height:6px"></i><i style="height:51px"></i><i style="height:44px"></i><i style="height:46px"></i><i style="height:49px"></i><i style="height:73px"></i><i style="height:90px"></i><i style="height:98px"></i><i style="height:91px"></i><i style="height:93px"></i><i style="height:78px"></i><i style="height:71px"></i><i style="height:61px"></i><i style="height:59px"></i><i style="height:58px"></i><i style="height:64px"></i><i style="height:62px"></i><i style="height:61px"></i><i style="height:57px"></i><i style="height:34px"></i><i style="height:6px"></i><i style="height:30px"></i><i style="height:50px"></i><i style="height:58px"></i><i style="height:53px"></i><i style="height:53px"></i><i style="height:150px"></i><i style="height:150px"></i><i style="height:150px"></i><i style="height:75px"></i><i style="height:40px"></i><i style="height:51px"></i><i style="height:31px"></i><i style="height:29px"></i><i style="height:25px"></i><i style="height:19px"></i><i style="height:8px"></i><i style="height:84px"></i><i style="height:92px"></i><i style="height:24px"></i><i style="height:48px"></i><i style="height:17px"></i><i style="height:13px"></i><i style="height:40px"></i><i style="height:50px"></i><i style="height:33px"></i><i style="height:12px"></i><i style="height:6px"></i><b id="lips-head"></b></div>
+      </div></div></div><div id="c-render" class="cardhost" data-layout-allow-overflow><div id="c-render-in" class="card-in">
+      <div class="card dark term">
+        <div class="dots"><i></i><i></i><i></i><span>terminal</span></div>
+        <div class="tline">$ npx hyperframes render</div>
+        <div class="tline dim">Capturing 420 frames at 1080×1920</div>
+        <div class="bar"><b id="render-fill"></b></div>
+        <div id="render-done" class="tline ok">✓ defense-panic.mp4 · 14.0s</div>
+      </div></div></div><div id="c-result" class="cardhost" data-layout-allow-overflow><div id="c-result-in" class="card-in">
+      <div class="card result">
+        <div class="phone"><video id="cartoon" class="clip" src="assets/cartoon.mp4" muted playsinline
+          data-start="19.588" data-duration="3.332" data-media-start="2.9"></video></div>
+        <div class="stats">
+          <div id="stat-1" class="stat"><b>14s</b><span>of cartoon</span></div>
+          <div id="stat-2" class="stat"><b class="zero">0</b><span>drawing skills</span></div>
+        </div>
+      </div></div></div><div id="c-cta" class="cardhost" data-layout-allow-overflow><div id="c-cta-in" class="card-in">
+      <div class="card light cta">
+        <div class="cta-title">Comments</div>
+        <div class="crow"><i class="av a1"></i><div><b>ada.builds</b>how is this code??</div></div>
+        <div class="crow"><i class="av a2"></i><div><b>kemi_ux</b>need this for my channel</div></div>
+        <div class="crow you"><i class="av a3"></i><div class="cinput"><span id="cta-typed">CARTOON</span><em id="cta-caret"></em></div></div>
+        <div id="cta-sent" class="sent">Prompt sent to your DMs</div>
+      </div></div></div>
+    <div id="h0" class="clip head" data-start="0" data-duration="1.628"><span id="h0w0" class="w">You</span> <span id="h0w1" class="w">don&#x27;t</span> <span id="h0w2" class="w">need</span> <span id="h0w3" class="w acc strike">After</span> <span id="h0w4" class="w acc strike">Effects</span></div><div id="h1" class="clip head" data-start="1.628" data-duration="1.259"><span id="h1w0" class="w">to</span> <span id="h1w1" class="w">make</span> <span id="h1w2" class="w">cartoons</span> <span id="h1w3" class="w">anymore.</span></div><div id="h2" class="clip head" data-start="2.887" data-duration="1.379"><span id="h2w0" class="w">I</span> <span id="h2w1" class="w">made</span> <span id="h2w2" class="w">this</span> <span id="h2w3" class="w">entire</span> <span id="h2w4" class="w">video</span></div><div id="h3" class="clip head" data-start="4.266" data-duration="0.754"><span id="h3w0" class="w">with</span> <span id="h3w1" class="w acc">code.</span></div><div id="h4" class="clip head" data-start="5.02" data-duration="1.027"><span id="h4w0" class="w">No</span> <span id="h4w1" class="w">drawing</span> <span id="h4w2" class="w">app,</span></div><div id="h5" class="clip head" data-start="6.047" data-duration="0.887"><span id="h5w0" class="w">no</span> <span id="h5w1" class="w">timeline,</span></div><div id="h6" class="clip head" data-start="6.934" data-duration="0.967"><span id="h6w0" class="w">no</span> <span id="h6w1" class="w">animator.</span></div><div id="h7" class="clip head" data-start="7.901" data-duration="1.021"><span id="h7w0" class="w">I</span> <span id="h7w1" class="w">just</span> <span id="h7w2" class="w">told</span> <span id="h7w3" class="w acc">Claude</span></div><div id="h8" class="clip head" data-start="8.922" data-duration="0.729"><span id="h8w0" class="w">what</span> <span id="h8w1" class="w">I</span> <span id="h8w2" class="w">wanted.</span></div><div id="h9" class="clip head" data-start="9.651" data-duration="1.216"><span id="h9w0" class="w">It</span> <span id="h9w1" class="w">drew</span> <span id="h9w2" class="w">the</span> <span id="h9w3" class="w">characters</span></div><div id="h10" class="clip head" data-start="10.867" data-duration="0.826"><span id="h10w0" class="w">as</span> <span id="h10w1" class="w acc">code,</span></div><div id="h11" class="clip head" data-start="11.693" data-duration="0.62"><span id="h11w0" class="w">even</span> <span id="h11w1" class="w">made</span> <span id="h11w2" class="w">a</span></div><div id="h12" class="clip head" data-start="12.313" data-duration="1.717"><span id="h12w0" class="w acc">cartoon</span> <span id="h12w1" class="w acc">version</span> <span id="h12w2" class="w">of</span> <span id="h12w3" class="w">me.</span></div><div id="h13" class="clip head" data-start="14.03" data-duration="0.911"><span id="h13w0" class="w">Then</span> <span id="h13w1" class="w">it</span> <span id="h13w2" class="w">gave</span> <span id="h13w3" class="w">them</span></div><div id="h14" class="clip head" data-start="14.941" data-duration="1.382"><span id="h14w0" class="w acc">real</span> <span id="h14w1" class="w acc">voices</span> <span id="h14w2" class="w">with</span> <span id="h14w3" class="w">Gemini,</span></div><div id="h15" class="clip head" data-start="16.323" data-duration="0.505"><span id="h15w0" class="w">synced</span> <span id="h15w1" class="w">their</span> <span id="h15w2" class="w acc">lips</span></div><div id="h16" class="clip head" data-start="16.828" data-duration="0.708"><span id="h16w0" class="w">to</span> <span id="h16w1" class="w">the</span> <span id="h16w2" class="w">audio</span></div><div id="h17" class="clip head" data-start="17.536" data-duration="1.103"><span id="h17w0" class="w">and</span> <span id="h17w1" class="w">rendered</span> <span id="h17w2" class="w">everything</span></div><div id="h18" class="clip head" data-start="18.639" data-duration="1.009"><span id="h18w0" class="w">to</span> <span id="h18w1" class="w acc">MP4.</span></div><div id="h19" class="clip head" data-start="19.648" data-duration="1.679"><span id="h19w0" class="w acc">14</span> <span id="h19w1" class="w acc">seconds</span> <span id="h19w2" class="w">of</span> <span id="h19w3" class="w">cartoon,</span></div><div id="h20" class="clip head" data-start="21.327" data-duration="1.653"><span id="h20w0" class="w acc">zero</span> <span id="h20w1" class="w">drawing</span> <span id="h20w2" class="w">skills.</span></div><div id="h21" class="clip head" data-start="22.98" data-duration="0.801"><span id="h21w0" class="w">Comment</span> <span id="h21w1" class="w acc">CARTOON</span></div><div id="h22" class="clip head" data-start="23.781" data-duration="0.451"><span id="h22w0" class="w">and</span> <span id="h22w1" class="w">I&#x27;ll</span> <span id="h22w2" class="w">send</span> <span id="h22w3" class="w">you</span></div><div id="h23" class="clip head" data-start="24.232" data-duration="2.968"><span id="h23w0" class="w">the</span> <span id="h23w1" class="w">exact</span> <span id="h23w2" class="w acc">prompt.</span></div>
+    <svg id="tolu-svg" data-layout-ignore viewBox="-340 -300 680 860"><g id="tolu-place" transform="scale(1.25)"></g></svg>
+  </div>
+  <script>
+    // Tolu — presenter character for Defense Coach videos.
+// A 2D rig drawn as SVG: call toluSVG(options) to get the markup.
+// Head is centred on (0,0); the shirt runs down to y≈420. Draw it inside a <g transform> to place it.
+//
+// options:
+//   mouth: "smile" | "talk" | "o" | "smirk" | "flat"   (talk = open grin, scale it for lip-sync)
+//   brows: "up" | "neutral" | "raised" | "worried" | "skeptic"
+//   eyes:  "open" | "happy" | "wide" | "side"
+//   arm:   "rest" | "point" | "palm"
+//   id:    prefix for element ids, so several Tolus can share a page
+(function (root) {
+  const INK = "#1d1d2b";
+  const SKIN = "#6a3e24";
+  const SKIN_DARK = "#56311b";
+  const SKIN_LIGHT = "#8c5634";
+  const HAIR = "#1f1c24";
+  const HAIR_DOT = "#38333f";
+  const SHIRT = "#f5f7fb";
+  const SHIRT_SHADE = "#dde3ee";
+
+  function hair() {
+    // scalloped short hair cap with a clean, straight hairline
+    let bumps = "";
+    for (let i = 0; i <= 16; i++) {
+      const a = Math.PI * (1.05 + (i / 16) * 0.9);
+      const x = Math.cos(a) * 96;
+      const y = -22 + Math.sin(a) * 104;
+      bumps += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${HAIR}" />`;
+    }
+    let dots = "";
+    let s = 11;
+    const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 46; i++) {
+      const x = -80 + r() * 160;
+      const y = -120 + r() * 58;
+      if (Math.abs(x) / 90 + Math.abs(y + 90) / 40 > 1.2) continue;
+      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2 + r() * 2).toFixed(1)}" fill="${HAIR_DOT}" />`;
+    }
+    return `
+      <g class="hair">
+        ${bumps}
+        <path d="M-96 -24 C-99 -88 -60 -122 0 -124 C60 -122 99 -88 96 -24 L89 -28 C87 -46 79 -55 64 -58 L-64 -58 C-79 -55 -87 -46 -89 -28 Z"
+          fill="${HAIR}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" />
+        ${dots}
+      </g>`;
+  }
+
+  function brows(kind) {
+    const k = {
+      neutral: ["M-64 -36 Q-42 -48 -16 -40", "M16 -40 Q42 -48 64 -36"],
+      up: ["M-64 -42 Q-42 -56 -16 -48", "M16 -48 Q42 -56 64 -42"],
+      raised: ["M-64 -36 Q-42 -48 -16 -40", "M16 -50 Q42 -64 64 -48"],
+      worried: ["M-64 -34 Q-40 -38 -18 -50", "M18 -50 Q40 -38 64 -34"],
+      skeptic: ["M-64 -30 Q-42 -36 -16 -32", "M16 -48 Q42 -60 64 -44"],
+    }[kind || "neutral"];
+    return k.map((d) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round" />`).join("");
+  }
+
+  function eyes(kind, id) {
+    const side = kind === "side" ? 6 : 0;
+    if (kind === "happy") {
+      // smiling, squeezed eyes
+      return `<g id="${id}-eyes">
+        <path d="M-60 -10 Q-38 -26 -16 -10" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />
+        <path d="M16 -10 Q38 -26 60 -10" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />
+      </g>`;
+    }
+    const ry = kind === "wide" ? 17 : 12;
+    const pr = kind === "wide" ? 6 : 8.5;
+    const eye = (cx) => `
+      <ellipse cx="${cx}" cy="-12" rx="22" ry="${ry}" fill="#ffffff" stroke="${INK}" stroke-width="4" />
+      <circle cx="${cx + side}" cy="-11" r="${pr + 2}" fill="#3a2214" />
+      <circle cx="${cx + side}" cy="-11" r="${pr - 3}" fill="${INK}" />
+      <circle cx="${cx + side + 3}" cy="-15" r="2.6" fill="#ffffff" />
+      <path d="M${cx - 23} ${-12 - ry * 0.35} Q${cx} ${-12 - ry * 1.45} ${cx + 23} ${-12 - ry * 0.35}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" />`;
+    return `<g id="${id}-eyes">${eye(-38)}${eye(38)}</g>`;
+  }
+
+  function mouth(kind, id) {
+    const m = {
+      smile: `<path d="M-46 60 Q0 112 46 60 Q0 72 -46 60 Z" fill="#3a1418" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+              <path d="M-39 63 Q0 76 39 63 L34 73 Q0 86 -34 73 Z" fill="#ffffff" />
+              <path d="M-10 66 L-10 78 M10 66 L10 78" stroke="#d9dde6" stroke-width="2" />`,
+      talk: `<path d="M-34 62 Q0 70 34 62 Q30 100 0 104 Q-30 100 -34 62 Z" fill="#3a1418" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+             <path d="M-29 65 Q0 72 29 65 L27 73 Q0 80 -27 73 Z" fill="#ffffff" />
+             <ellipse cx="0" cy="94" rx="14" ry="6" fill="#b5544f" />`,
+      o: `<ellipse cx="0" cy="78" rx="15" ry="19" fill="#3a1418" stroke="${INK}" stroke-width="5" />`,
+      smirk: `<path d="M-26 72 Q6 84 34 62" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />`,
+      flat: `<path d="M-24 74 L24 74" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" />`,
+    }[kind || "smile"];
+    return `<g id="${id}-mouth">${m}</g>`;
+  }
+
+  function arm(kind) {
+    // right arm (viewer's left) does the gestures; the other rests out of frame
+    const sleeve = (d) => `
+      <path d="${d}" fill="none" stroke="${INK}" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="${d}" fill="none" stroke="${SHIRT}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />`;
+    const hand = (x, y, rot, pose) => {
+      const fingers =
+        pose === "point"
+          ? `<path d="M-8 -10 L-8 -70" stroke="${INK}" stroke-width="22" stroke-linecap="round" />
+             <path d="M-8 -10 L-8 -70" stroke="${SKIN}" stroke-width="11" stroke-linecap="round" />
+             <path d="M6 -14 Q22 -18 22 -2 M10 2 Q26 0 24 16" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" />`
+          : `<g stroke-linecap="round">
+               ${[-18, -6, 6, 18].map((fx) => `<path d="M${fx} -6 L${fx * 1.25} -46" stroke="${INK}" stroke-width="18" /><path d="M${fx} -6 L${fx * 1.25} -46" stroke="${SKIN}" stroke-width="9" />`).join("")}
+             </g>`;
+      return `<g transform="translate(${x} ${y}) rotate(${rot})">
+        ${fingers}
+        <ellipse cx="0" cy="8" rx="27" ry="30" fill="${SKIN}" stroke="${INK}" stroke-width="5" />
+        <path d="M-24 8 Q-40 -6 -34 -24" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" />
+        <path d="M-24 8 Q-40 -6 -34 -24" fill="none" stroke="${SKIN}" stroke-width="7" stroke-linecap="round" />
+      </g>`;
+    };
+    if (kind === "point") return `<g class="arm">${sleeve("M-120 250 Q-190 230 -196 120")}${hand(-196, 92, -14, "point")}</g>`;
+    if (kind === "palm") return `<g class="arm">${sleeve("M-120 250 Q-200 250 -210 150")}${hand(-210, 124, -22, "palm")}</g>`;
+    return "";
+  }
+
+  function toluSVG(o = {}) {
+    const id = o.id || "tolu";
+    return `
+    <g id="${id}">
+      <!-- shirt -->
+      <g id="${id}-body">
+        <path d="M-150 420 L-146 250 Q-140 172 -60 150 L60 150 Q140 172 146 250 L150 420 Z" fill="${SHIRT}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" />
+        <path d="M-120 420 L-118 270 M120 420 L118 270" stroke="${SHIRT_SHADE}" stroke-width="10" stroke-linecap="round" />
+        <path d="M-30 150 L0 210 L30 150 Z" fill="${SKIN_DARK}" />
+        <path d="M-58 146 L-30 150 L-2 214 L-50 196 Z" fill="${SHIRT}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+        <path d="M58 146 L30 150 L2 214 L50 196 Z" fill="${SHIRT}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="0" cy="246" r="5" fill="${SHIRT_SHADE}" stroke="${INK}" stroke-width="3" />
+        <circle cx="0" cy="306" r="5" fill="${SHIRT_SHADE}" stroke="${INK}" stroke-width="3" />
+      </g>
+      ${arm(o.arm)}
+      <!-- neck -->
+      <path d="M-28 96 L-30 154 Q0 172 30 154 L28 96 Z" fill="${SKIN}" stroke="${INK}" stroke-width="6" stroke-linejoin="round" />
+      <path d="M-28 118 Q0 132 28 118" fill="none" stroke="${SKIN_DARK}" stroke-width="8" />
+      <g id="${id}-head">
+        <!-- ears + studs -->
+        <ellipse cx="-95" cy="2" rx="15" ry="22" fill="${SKIN}" stroke="${INK}" stroke-width="5" />
+        <ellipse cx="95" cy="2" rx="15" ry="22" fill="${SKIN}" stroke="${INK}" stroke-width="5" />
+        <circle cx="-97" cy="22" r="5" fill="#e9f3ff" stroke="${INK}" stroke-width="2.5" />
+        <circle cx="97" cy="22" r="5" fill="#e9f3ff" stroke="${INK}" stroke-width="2.5" />
+        <!-- face: long oval, narrower chin -->
+        <path d="M0 -116 C62 -116 94 -72 94 -12 C94 52 60 110 0 116 C-60 110 -94 52 -94 -12 C-94 -72 -62 -116 0 -116 Z"
+          fill="${SKIN}" stroke="${INK}" stroke-width="6" />
+        <ellipse cx="0" cy="-74" rx="44" ry="14" fill="${SKIN_LIGHT}" opacity="0.55" />
+        <ellipse cx="-62" cy="26" rx="16" ry="10" fill="${SKIN_DARK}" opacity="0.35" />
+        <ellipse cx="62" cy="26" rx="16" ry="10" fill="${SKIN_DARK}" opacity="0.35" />
+        ${hair()}
+        ${brows(o.brows)}
+        ${eyes(o.eyes, id)}
+        <!-- broad nose -->
+        <path d="M-7 -4 Q-9 16 -14 22 Q-28 26 -27 38 Q-24 49 -10 46 Q0 51 10 46 Q24 49 27 38 Q28 26 14 22 Q9 16 7 -4"
+          fill="${SKIN}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" />
+        <ellipse cx="0" cy="30" rx="8" ry="6" fill="${SKIN_LIGHT}" opacity="0.8" />
+        <!-- thin mustache -->
+        <path d="M-32 58 Q-16 50 0 54 Q16 50 32 58" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" opacity="0.9" />
+        ${mouth(o.mouth, id)}
+        <!-- short goatee -->
+        <path d="M-15 103 Q0 99 15 103 Q11 114 0 117 Q-11 114 -15 103 Z" fill="${HAIR}" opacity="0.92" />
+        <path d="M-6 92 L6 92" stroke="${HAIR}" stroke-width="5" stroke-linecap="round" />
+      </g>
+    </g>`;
+  }
+
+
+  // Full rig: every brow, eye, mouth and arm variant drawn once, all hidden but the defaults.
+  // Switch them by opacity on a timeline: #<id>-brows-<k>, #<id>-eyes-<k>, #<id>-mouth-<k>, #<id>-arm-<k>.
+  function toluRig(id = "tolu") {
+    const one = toluSVG({ id: id + "-x", mouth: "talk", brows: "neutral", eyes: "open", arm: "rest" });
+    const pick = (re) => (one.match(re) || [""])[0];
+    const body = pick(/<g id="[^"]*-body">[\s\S]*?<\/g>/);
+    const neck = pick(/<!-- neck -->[\s\S]*?(?=<g id="[^"]*-head">)/);
+    const headOpen = pick(/<g id="[^"]*-head">[\s\S]*?(?=<g class="hair">)/);
+    const hairBlock = hair();
+    const nose = pick(/<!-- broad nose -->[\s\S]*?(?=<g id="[^"]*-mouth">)/);
+    const goatee = pick(/<!-- short goatee -->[\s\S]*?(?=<\/g>\s*<\/g>\s*$)/);
+    const vis = (k, d) => (k === d ? 1 : 0);
+    const variants = (name, keys, d, fn) =>
+      keys.map((k) => `<g id="${id}-${name}-${k}" opacity="${vis(k, d)}">${fn(k)}</g>`).join("");
+    return `
+    <g id="${id}">
+      ${body}
+      ${variants("arm", ["point", "palm"], "", (k) => arm(k))}
+      ${neck}
+      <g id="${id}-head">
+        ${headOpen.replace(/<g id="[^"]*-head">/, "")}
+        ${hairBlock}
+        ${variants("brows", ["neutral", "up", "raised", "worried", "skeptic"], "neutral", (k) => brows(k))}
+        ${variants("eyes", ["open", "happy", "wide", "side"], "open", (k) => eyes(k, id + "-e" + k))}
+        ${nose}
+        ${variants("mouth", ["talk", "smile"], "talk", (k) => mouth(k, id + "-m" + k))}
+        ${goatee}
+      </g>
+    </g>`;
+  }
+  root.toluRig = toluRig;
+
+  root.toluSVG = toluSVG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+    document.getElementById("tolu-place").innerHTML = toluRig("tolu");
+    const MOUTH = [0,0,0,0,0,0,0,0.0,0.37,0.3,0.27,0.55,0.72,0.25,0.57,1,0.23,0.03,0.17,0.74,0.44,0.58,0.08,0.09,0,0,0,0.45,0.6,0.6,0.25,0.02,0.03,0,0.11,0.29,0.32,0.46,0.75,0,0,0,0.88,0.26,0.21,0,0,0.3,0.16,0.01,0.34,0.69,0.72,0.67,0.18,0,0,0.27,0.17,0.27,0.91,0.42,0.01,0,0.25,0.25,0.02,0.82,0.77,0.71,0.42,0.23,0.06,0.43,0.58,0.35,0.64,1,0.97,1,0.85,0.71,0.57,0.5,0.54,0.24,0.12,0.06,0.01,0,0,0,0,0,0,0,0,0.27,0.91,0.41,0.31,0.49,0.74,0.62,0.01,0.34,0.69,0.28,0.42,0.12,0.22,0.53,0,0.02,0.06,0.4,0.2,0.12,0.25,0.46,0.24,0.15,0.17,0.36,0.4,0.35,0.11,0.23,0.39,0.13,0.25,0.2,0.41,0.4,0.39,0.2,0.35,0.53,0,0,0,0.04,0.16,0,0,0.38,0.67,0.4,0.48,0.46,0.26,0.08,0.04,0,0,0,0,0,0,0,0,0,0.5,0.5,0.86,1,0.76,0.84,0,0.07,0.05,0.72,0.62,0.52,0.49,0.47,0.31,0.47,0.57,0.44,0.43,0.47,0.59,0.09,0,0.02,0,0.03,0.28,0.34,0.37,0.58,0.84,0.57,0.28,0,0.14,0.09,0.05,0.8,0.69,0.49,0.61,0.57,0.59,0.62,0.71,0.69,0.52,0.44,0.22,0,0,0,0.32,0.46,0.38,0.42,0.45,0.59,0.74,0.49,0.26,0,0,0.04,0.26,0.58,0.47,0.39,0.88,1,1,1,0.76,0.43,0.36,0.22,0.08,0.08,0,0,0,0,0,0,0,0,0,0,0,0.1,0.73,0.25,0.48,0.4,0.38,0,0,0,0.1,0,0,0,0.77,0.84,0.61,0.27,0.21,0,0.03,0.01,0,0.89,0.79,0.54,0.85,0.26,0.35,0.36,0.57,0.44,0.51,0.44,0.23,0.07,0.08,0.14,0.2,0.27,0.37,0.49,0.73,0.46,0,0,0,0,0,0,0,0,0,0.5,0.24,0,0,0,0.1,0.05,0.23,0.29,0.56,0.73,0.53,0.4,0.03,0.48,0.21,0,0,0.05,0.02,0.36,0.46,0.36,0.2,0,0.01,0.23,0.47,0.21,0.06,0.1,0.15,0.36,0.49,0,0,0.06,0,0,0.19,0.59,0.49,0.72,0.58,0.45,0.03,0,0.01,0,0,0,0,0,0,0,0.32,0.66,0.09,0.46,0.45,0.35,0.5,0.58,0.3,0.51,0.04,0,0.06,0.07,0.0,0.41,0.12,0,0.09,0.14,0,0.24,0.58,0.4,0.3,0.04,0.37,0.43,0.37,0.14,0.16,0.23,0.65,0.44,0.23,0.1,0.38,0.62,0.54,0.5,0.72,0.79,0.44,0.17,0.54,0.22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.52,1,0.71,0.29,0.02,0,0,0.17,0,0,0.02,0.42,0.32,0.1,0.11,0.61,0.4,0.35,0.27,0.12,0.12,0.14,0.21,0.36,0.56,0.37,0.53,0.74,0.55,0.33,0.27,0.06,0.02,0.62,0.45,0.5,0.28,0.24,0.25,0.24,0.28,0.05,0,0.19,0.08,0.01,0.01,0,0,0.16,0.31,0.85,0.54,0.29,0.36,0.44,0.18,0.16,0.09,0.11,0,0,0,0,0,0,0,0,0.07,0.49,0.59,0.69,0.53,0.61,0.48,0.09,0,0.46,0.52,0.33,0.25,0.22,0.69,0.34,0.05,0.12,0,0.28,0.4,0.18,0.27,0.17,0.02,0.0,0.2,0.65,0.5,0.4,0.22,0.3,0.2,0.52,0.89,0.61,0.33,0,0,0.45,0.52,0.46,0.11,0.06,0.04,0.66,0.51,0.35,0.35,0.16,0.46,0.35,0.0,0.05,0,0,0,0,0,0.67,0.35,0.03,0.06,0.26,0.49,0.32,0.24,0,0.61,0.65,0.55,0.24,0.14,0,0,0.48,0.49,0.52,0,0.2,0.56,0.45,0,0,0,0.57,0.83,0.43,0.35,0.18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.31,0.28,0.3,0.1,0,0,0,0.32,0.05,0.16,0.8,0.63,0.58,0.11,0.46,0.44,0.34,0.32,0,0,0.39,0.22,0.05,0.14,0.09,0,0,0.16,0.04,0.48,0.35,0.03,0,0.3,0.09,0.41,0.6,0.51,0.8,0.71,0.35,0,0,0,0,0,0,0.25,0.29,0.24,0.21,0.4,0.93,0.46,0.4,0.59,0.27,0.39,0.63,0.5,0.41,0.51,0.08,0.18,0.38,0.93,0.47,0.45,0.47,0.45,0.33,0.25,0.05,0.14,0.1,0,0.08,0.2,0.04,0,0,0.12,0.24,0,0,0,0,0,0,0,0,0,0,0,0,0.21,0.14,0.78,0.36,0.55,0.45,0,0,0,0.09,0.01,0.37,0.22,0,0,0.19,0.2,0.05,0.34,0.57,0.36,0.55,0.76,0.15,0,0,0,0,0,0.2,0.4,0.38,0.12,0.27,0.38,0.26,0.25,0.09,0.04,0.31,0.05,0.11,0.17,0.18,0.03,0,0.0,0.1,0.19,0.15,0.21,0.33,0.31,0.46,0.4,0.04,0,0,0,0,0,0,0.09,0.02,0,0,0,0,0,0.02,0,0,0,0,0,0,0,0,0,0];
+    const tl = gsap.timeline({ paused: true });
+
+    function word(sel, at, dur) {
+      tl.fromTo(sel, { opacity: 0.18, y: 10 }, { opacity: 1, y: 0, duration: dur, ease: "power3.out" }, at);
+    }
+    function cardIn(sel, s, e) {
+      if (s === 0) tl.set(sel, { opacity: 1 }, 0);
+      else tl.fromTo(sel, { opacity: 0, y: 26, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out" }, s);
+      tl.to(sel, { scale: 1.02, duration: Math.max(0.1, e - s - 0.4), ease: "none" }, s + 0.24);
+      tl.to(sel, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.1);
+    }
+
+    // first frame already shows the hook: words before the first word start are dimmed, not hidden
+    tl.fromTo("#h0 .strike", { "--s": 0 }, { "--s": 1, duration: 0.25, ease: "power2.out" }, 0.8500000000000001); word("#h1w0", 1.688, 0.12); word("#h1w1", 1.792, 0.12); word("#h1w2", 2.187, 0.12); word("#h1w3", 2.661, 0.12); word("#h2w0", 2.947, 0.12); word("#h2w1", 3.147, 0.12); word("#h2w2", 3.36, 0.12); word("#h2w3", 3.731, 0.12); word("#h2w4", 4.101, 0.12); word("#h3w0", 4.326, 0.12); word("#h3w1", 4.633, 0.12); word("#h4w0", 5.08, 0.12); word("#h4w1", 5.445, 0.12); word("#h4w2", 5.849, 0.12); word("#h5w0", 6.107, 0.12); word("#h5w1", 6.557, 0.12); word("#h6w0", 6.994, 0.12); word("#h6w1", 7.468, 0.12); word("#h7w0", 7.961, 0.12); word("#h7w1", 8.107, 0.12); word("#h7w2", 8.411, 0.12); word("#h7w3", 8.769, 0.12); word("#h8w0", 8.982, 0.12); word("#h8w1", 9.122, 0.12); word("#h8w2", 9.286, 0.12); word("#h9w0", 9.711, 0.12); word("#h9w1", 9.979, 0.12); word("#h9w2", 10.222, 0.12); word("#h9w3", 10.568, 0.12); word("#h10w0", 10.927, 0.12); word("#h10w1", 11.261, 0.12); word("#h11w0", 11.753, 0.12); word("#h11w1", 11.996, 0.12); word("#h11w2", 12.094, 0.12); word("#h12w0", 12.373, 0.12); word("#h12w1", 12.811, 0.12); word("#h12w2", 13.048, 0.12); word("#h12w3", 13.376, 0.12); word("#h13w0", 14.09, 0.12); word("#h13w1", 14.309, 0.12); word("#h13w2", 14.452, 0.12); word("#h13w3", 14.71, 0.12); word("#h14w0", 15.001, 0.12); word("#h14w1", 15.357, 0.12); word("#h14w2", 15.577, 0.12); word("#h14w3", 15.933, 0.12); word("#h15w0", 16.383, 0.12); word("#h15w1", 16.57, 0.12); word("#h15w2", 16.751, 0.057); word("#h16w0", 16.888, 0.12); word("#h16w1", 17.003, 0.12); word("#h16w2", 17.283, 0.12); word("#h17w0", 17.596, 0.12); word("#h17w1", 17.931, 0.12); word("#h17w2", 18.391, 0.12); word("#h18w0", 18.699, 0.12); word("#h18w1", 18.984, 0.12); word("#h19w0", 19.708, 0.12); word("#h19w1", 20.246, 0.12); word("#h19w2", 20.504, 0.12); word("#h19w3", 20.849, 0.12); word("#h20w0", 21.387, 0.12); word("#h20w1", 21.843, 0.12); word("#h20w2", 22.331, 0.12); word("#h21w0", 23.04, 0.12); word("#h21w1", 23.512, 0.12); word("#h22w0", 23.841, 0.12); word("#h22w1", 23.933, 0.12); word("#h22w2", 24.067, 0.12); word("#h22w3", 24.195, 0.04); word("#h23w0", 24.292, 0.12); word("#h23w1", 24.539, 0.12); word("#h23w2", 24.975, 0.12);
+    cardIn("#c-tl-in", 0, 2.827); cardIn("#c-code-in", 2.827, 4.96); cardIn("#c-no1-in", 4.96, 5.987); cardIn("#c-no2-in", 5.987, 6.874); cardIn("#c-no3-in", 6.874, 7.841); cardIn("#c-chat-in", 7.841, 9.591); cardIn("#c-draw-in", 9.591, 11.633); cardIn("#c-me-in", 11.633, 13.97); cardIn("#c-voice-in", 13.97, 16.263); cardIn("#c-lips-in", 16.263, 17.476); cardIn("#c-render-in", 17.476, 19.588); cardIn("#c-result-in", 19.588, 22.92); cardIn("#c-cta-in", 22.92, 27.2);
+    
+  // timeline card: the red X draws on "After Effects"
+  tl.fromTo("#c-tl-x1", { strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 0.18, ease: "power2.out" }, 1.4729999999999999);
+  tl.fromTo("#c-tl-x2", { strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 0.18, ease: "power2.out" }, 1.623);
+  // code types on line by line
+  tl.fromTo("#code-l0", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 2.997);tl.fromTo("#code-l1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 3.197);tl.fromTo("#code-l2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 3.397);tl.fromTo("#code-l3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 3.597);tl.fromTo("#code-l4", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 3.797);tl.fromTo("#code-l5", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 3.997);tl.fromTo("#code-l6", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 4.197);tl.fromTo("#code-l7", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 4.397);
+  // each "no": the slash lands
+  tl.fromTo("#c-no1 .no", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2)" }, 5.2);tl.fromTo("#c-no2 .no", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2)" }, 6.227);tl.fromTo("#c-no3 .no", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2)" }, 7.114);
+  // chat: you ask, Claude types, answers
+  tl.fromTo("#chat-you", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 8.011000000000001);
+  tl.fromTo("#chat-typing", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 8.157);
+  tl.to("#chat-typing", { opacity: 0, duration: 0.1 }, 8.719);
+  tl.fromTo("#chat-claude", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 8.769);
+  // the code strip slides across the drawing
+  tl.fromTo("#draw-strip", { xPercent: 30, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 10.568);
+  // lips: a playhead runs along the waveform
+  tl.fromTo("#lips-head", { x: 0 }, { x: 700, duration: 1.21, ease: "none" }, 16.383);
+  // render bar fills, then the tick
+  tl.fromTo("#render-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power1.inOut" }, 17.931);
+  tl.fromTo("#render-done", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.18 }, 18.999000000000002);
+  // stats
+  tl.fromTo("#stat-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.8)" }, 19.708);
+  tl.fromTo("#stat-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(1.8)" }, 21.387);
+  // CTA: the keyword types itself into the comment box, then the DM note
+  tl.fromTo("#cta-typed", { "--n": 0 }, { "--n": 7, duration: 0.5, ease: "steps(7)" }, 23.189999999999998);
+  tl.fromTo("#cta-sent", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 24.292);
+
+
+    // presenter
+    tl.set("#tolu-mouth-talk", { svgOrigin: "0 62", scaleY: 0.14 }, 0);
+    MOUTH.forEach((m, i) => tl.set("#tolu-mouth-talk", { scaleY: 0.14 + 0.86 * m }, 0.15 + i / 30));
+    tl.set("#tolu-mouth-talk", { scaleY: 0.14 }, 0.15 + MOUTH.length / 30);
+    tl.set("#tolu-arm-point", { opacity: 0 }, 0.0); tl.set("#tolu-arm-palm", { opacity: 1 }, 0.0); tl.set("#tolu-brows-neutral", { opacity: 0 }, 0.0); tl.set("#tolu-brows-up", { opacity: 1 }, 0.0); tl.set("#tolu-brows-raised", { opacity: 0 }, 0.0); tl.set("#tolu-brows-worried", { opacity: 0 }, 0.0); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 0.0); tl.set("#tolu-eyes-open", { opacity: 1 }, 0.0); tl.set("#tolu-eyes-happy", { opacity: 0 }, 0.0); tl.set("#tolu-eyes-wide", { opacity: 0 }, 0.0); tl.set("#tolu-eyes-side", { opacity: 0 }, 0.0); tl.fromTo("#tolu-arm-palm", { rotation: 8, svgOrigin: "-120 250" }, { rotation: 0, svgOrigin: "-120 250", duration: 0.25, ease: "back.out(2)", immediateRender: false }, 0.0); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.0); tl.set("#tolu-arm-point", { opacity: 0 }, 2.947); tl.set("#tolu-arm-palm", { opacity: 0 }, 2.947); tl.set("#tolu-brows-neutral", { opacity: 1 }, 2.947); tl.set("#tolu-brows-up", { opacity: 0 }, 2.947); tl.set("#tolu-brows-raised", { opacity: 0 }, 2.947); tl.set("#tolu-brows-worried", { opacity: 0 }, 2.947); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 2.947); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 2.947); tl.set("#tolu-arm-point", { opacity: 1 }, 4.326); tl.set("#tolu-arm-palm", { opacity: 0 }, 4.326); tl.set("#tolu-brows-neutral", { opacity: 0 }, 4.326); tl.set("#tolu-brows-up", { opacity: 0 }, 4.326); tl.set("#tolu-brows-raised", { opacity: 1 }, 4.326); tl.set("#tolu-brows-worried", { opacity: 0 }, 4.326); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 4.326); tl.fromTo("#tolu-arm-point", { rotation: 8, svgOrigin: "-120 250" }, { rotation: 0, svgOrigin: "-120 250", duration: 0.25, ease: "back.out(2)", immediateRender: false }, 4.326); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 4.326); tl.set("#tolu-arm-point", { opacity: 0 }, 5.08); tl.set("#tolu-arm-palm", { opacity: 1 }, 5.08); tl.set("#tolu-brows-neutral", { opacity: 0 }, 5.08); tl.set("#tolu-brows-up", { opacity: 0 }, 5.08); tl.set("#tolu-brows-raised", { opacity: 0 }, 5.08); tl.set("#tolu-brows-worried", { opacity: 0 }, 5.08); tl.set("#tolu-brows-skeptic", { opacity: 1 }, 5.08); tl.fromTo("#tolu-arm-palm", { rotation: 8, svgOrigin: "-120 250" }, { rotation: 0, svgOrigin: "-120 250", duration: 0.25, ease: "back.out(2)", immediateRender: false }, 5.08); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 5.08); tl.set("#tolu-arm-point", { opacity: 0 }, 7.961); tl.set("#tolu-arm-palm", { opacity: 0 }, 7.961); tl.set("#tolu-brows-neutral", { opacity: 0 }, 7.961); tl.set("#tolu-brows-up", { opacity: 1 }, 7.961); tl.set("#tolu-brows-raised", { opacity: 0 }, 7.961); tl.set("#tolu-brows-worried", { opacity: 0 }, 7.961); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 7.961); tl.set("#tolu-eyes-open", { opacity: 0 }, 7.961); tl.set("#tolu-eyes-happy", { opacity: 1 }, 7.961); tl.set("#tolu-eyes-wide", { opacity: 0 }, 7.961); tl.set("#tolu-eyes-side", { opacity: 0 }, 7.961); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 7.961); tl.set("#tolu-eyes-open", { opacity: 1 }, 8.411); tl.set("#tolu-eyes-happy", { opacity: 0 }, 8.411); tl.set("#tolu-eyes-wide", { opacity: 0 }, 8.411); tl.set("#tolu-eyes-side", { opacity: 0 }, 8.411); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 8.411); tl.set("#tolu-arm-point", { opacity: 1 }, 9.711); tl.set("#tolu-arm-palm", { opacity: 0 }, 9.711); tl.set("#tolu-brows-neutral", { opacity: 1 }, 9.711); tl.set("#tolu-brows-up", { opacity: 0 }, 9.711); tl.set("#tolu-brows-raised", { opacity: 0 }, 9.711); tl.set("#tolu-brows-worried", { opacity: 0 }, 9.711); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 9.711); tl.fromTo("#tolu-arm-point", { rotation: 8, svgOrigin: "-120 250" }, { rotation: 0, svgOrigin: "-120 250", duration: 0.25, ease: "back.out(2)", immediateRender: false }, 9.711); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 9.711); tl.set("#tolu-eyes-open", { opacity: 0 }, 11.753); tl.set("#tolu-eyes-happy", { opacity: 0 }, 11.753); tl.set("#tolu-eyes-wide", { opacity: 0 }, 11.753); tl.set("#tolu-eyes-side", { opacity: 1 }, 11.753); tl.set("#tolu-brows-neutral", { opacity: 0 }, 11.753); tl.set("#tolu-brows-up", { opacity: 0 }, 11.753); tl.set("#tolu-brows-raised", { opacity: 1 }, 11.753); tl.set("#tolu-brows-worried", { opacity: 0 }, 11.753); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 11.753); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 11.753); tl.set("#tolu-eyes-open", { opacity: 0 }, 12.373); tl.set("#tolu-eyes-happy", { opacity: 1 }, 12.373); tl.set("#tolu-eyes-wide", { opacity: 0 }, 12.373); tl.set("#tolu-eyes-side", { opacity: 0 }, 12.373); tl.set("#tolu-brows-neutral", { opacity: 0 }, 12.373); tl.set("#tolu-brows-up", { opacity: 1 }, 12.373); tl.set("#tolu-brows-raised", { opacity: 0 }, 12.373); tl.set("#tolu-brows-worried", { opacity: 0 }, 12.373); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 12.373); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 12.373); tl.set("#tolu-arm-point", { opacity: 0 }, 14.09); tl.set("#tolu-arm-palm", { opacity: 1 }, 14.09); tl.set("#tolu-eyes-open", { opacity: 1 }, 14.09); tl.set("#tolu-eyes-happy", { opacity: 0 }, 14.09); tl.set("#tolu-eyes-wide", { opacity: 0 }, 14.09); tl.set("#tolu-eyes-side", { opacity: 0 }, 14.09); tl.set("#tolu-brows-neutral", { opacity: 0 }, 14.09); tl.set("#tolu-brows-up", { opacity: 0 }, 14.09); tl.set("#tolu-brows-raised", { opacity: 1 }, 14.09); tl.set("#tolu-brows-worried", { opacity: 0 }, 14.09); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 14.09); tl.fromTo("#tolu-arm-palm", { rotation: 8, svgOrigin: "-120 250" }, { rotation: 0, svgOrigin: "-120 250", duration: 0.25, ease: "back.out(2)", immediateRender: false }, 14.09); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 14.09); tl.set("#tolu-arm-point", { opacity: 0 }, 16.383); tl.set("#tolu-arm-palm", { opacity: 0 }, 16.383); tl.set("#tolu-eyes-open", { opacity: 0 }, 16.383); tl.set("#tolu-eyes-happy", { opacity: 0 }, 16.383); tl.set("#tolu-eyes-wide", { opacity: 0 }, 16.383); tl.set("#tolu-eyes-side", { opacity: 1 }, 16.383); tl.set("#tolu-brows-neutral", { opacity: 1 }, 16.383); tl.set("#tolu-brows-up", { opacity: 0 }, 16.383); tl.set("#tolu-brows-raised", { opacity: 0 }, 16.383); tl.set("#tolu-brows-worried", { opacity: 0 }, 16.383); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 16.383); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 16.383); tl.set("#tolu-arm-point", { opacity: 1 }, 17.596); tl.set("#tolu-arm-palm", { opacity: 0 }, 17.596); tl.set("#tolu-eyes-open", { opacity: 1 }, 17.596); tl.set("#tolu-eyes-happy", { opacity: 0 }, 17.596); tl.set("#tolu-eyes-wide", { opacity: 0 }, 17.596); tl.set("#tolu-eyes-side", { opacity: 0 }, 17.596); tl.fromTo("#tolu-arm-point", { rotation: 8, svgOrigin: "-120 250" }, { rotation: 0, svgOrigin: "-120 250", duration: 0.25, ease: "back.out(2)", immediateRender: false }, 17.596); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 17.596); tl.set("#tolu-arm-point", { opacity: 0 }, 19.708); tl.set("#tolu-arm-palm", { opacity: 1 }, 19.708); tl.set("#tolu-brows-neutral", { opacity: 0 }, 19.708); tl.set("#tolu-brows-up", { opacity: 1 }, 19.708); tl.set("#tolu-brows-raised", { opacity: 0 }, 19.708); tl.set("#tolu-brows-worried", { opacity: 0 }, 19.708); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 19.708); tl.fromTo("#tolu-arm-palm", { rotation: 8, svgOrigin: "-120 250" }, { rotation: 0, svgOrigin: "-120 250", duration: 0.25, ease: "back.out(2)", immediateRender: false }, 19.708); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 19.708); tl.set("#tolu-eyes-open", { opacity: 0 }, 21.387); tl.set("#tolu-eyes-happy", { opacity: 0 }, 21.387); tl.set("#tolu-eyes-wide", { opacity: 1 }, 21.387); tl.set("#tolu-eyes-side", { opacity: 0 }, 21.387); tl.set("#tolu-brows-neutral", { opacity: 0 }, 21.387); tl.set("#tolu-brows-up", { opacity: 0 }, 21.387); tl.set("#tolu-brows-raised", { opacity: 1 }, 21.387); tl.set("#tolu-brows-worried", { opacity: 0 }, 21.387); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 21.387); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 21.387); tl.set("#tolu-eyes-open", { opacity: 0 }, 22.331); tl.set("#tolu-eyes-happy", { opacity: 1 }, 22.331); tl.set("#tolu-eyes-wide", { opacity: 0 }, 22.331); tl.set("#tolu-eyes-side", { opacity: 0 }, 22.331); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 22.331); tl.set("#tolu-arm-point", { opacity: 1 }, 23.04); tl.set("#tolu-arm-palm", { opacity: 0 }, 23.04); tl.set("#tolu-eyes-open", { opacity: 1 }, 23.04); tl.set("#tolu-eyes-happy", { opacity: 0 }, 23.04); tl.set("#tolu-eyes-wide", { opacity: 0 }, 23.04); tl.set("#tolu-eyes-side", { opacity: 0 }, 23.04); tl.set("#tolu-brows-neutral", { opacity: 0 }, 23.04); tl.set("#tolu-brows-up", { opacity: 1 }, 23.04); tl.set("#tolu-brows-raised", { opacity: 0 }, 23.04); tl.set("#tolu-brows-worried", { opacity: 0 }, 23.04); tl.set("#tolu-brows-skeptic", { opacity: 0 }, 23.04); tl.fromTo("#tolu-arm-point", { rotation: 8, svgOrigin: "-120 250" }, { rotation: 0, svgOrigin: "-120 250", duration: 0.25, ease: "back.out(2)", immediateRender: false }, 23.04); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 23.04); tl.set("#tolu-arm-point", { opacity: 0 }, 25.45); tl.set("#tolu-arm-palm", { opacity: 0 }, 25.45); tl.set("#tolu-eyes-open", { opacity: 0 }, 25.45); tl.set("#tolu-eyes-happy", { opacity: 1 }, 25.45); tl.set("#tolu-eyes-wide", { opacity: 0 }, 25.45); tl.set("#tolu-eyes-side", { opacity: 0 }, 25.45); tl.set("#tolu-mouth-talk", { opacity: 0 }, 25.45); tl.set("#tolu-mouth-smile", { opacity: 1 }, 25.45); tl.fromTo("#tolu-head", { y: 0 }, { y: -6, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 25.45); tl.to("#tolu-head", { rotation: -4, svgOrigin: "0 110", duration: 0.08 }, 5.08); tl.to("#tolu-head", { rotation: 4, duration: 0.12 }, 5.16); tl.to("#tolu-head", { rotation: 0, duration: 0.1 }, 5.28); tl.to("#tolu-head", { rotation: -4, svgOrigin: "0 110", duration: 0.08 }, 6.107); tl.to("#tolu-head", { rotation: 4, duration: 0.12 }, 6.187); tl.to("#tolu-head", { rotation: 0, duration: 0.1 }, 6.307); tl.to("#tolu-head", { rotation: -4, svgOrigin: "0 110", duration: 0.08 }, 6.994); tl.to("#tolu-head", { rotation: 4, duration: 0.12 }, 7.074); tl.to("#tolu-head", { rotation: 0, duration: 0.1 }, 7.194);
+    tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 1.6); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 1.6600000000000001); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 3.9); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 3.96); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 6.5); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 6.56); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 9.2); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 9.26); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 11.0); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 11.06); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 13.6); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 13.66); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 15.9); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 15.96); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 18.2); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 18.259999999999998); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 20.4); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 20.459999999999997); tl.to("#tolu-eyes-open", { scaleY: 0.1, svgOrigin: "0 -12", duration: 0.06 }, 23.4); tl.to("#tolu-eyes-open", { scaleY: 1, duration: 0.08 }, 23.459999999999997);
+    tl.fromTo("#tolu-svg", { y: 0 }, { y: -8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 21 }, 0);
+
+    window.__timelines["reel"] = tl;
+  </script>
+</template>

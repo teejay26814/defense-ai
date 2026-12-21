@@ -1,0 +1,392 @@
+[
+{
+"text": "You",
+"start": 0.25,
+"end": 0.414
+},
+{
+"text": "don't",
+"start": 0.414,
+"end": 0.615
+},
+{
+"text": "need",
+"start": 0.615,
+"end": 0.973
+},
+{
+"text": "After",
+"start": 0.973,
+"end": 1.368
+},
+{
+"text": "Effects",
+"start": 1.368,
+"end": 1.538
+},
+{
+"text": "to",
+"start": 1.538,
+"end": 1.642
+},
+{
+"text": "make",
+"start": 1.642,
+"end": 2.037
+},
+{
+"text": "cartoons",
+"start": 2.037,
+"end": 2.511
+},
+{
+"text": "anymore.",
+"start": 2.511,
+"end": 2.797
+},
+{
+"text": "I",
+"start": 2.797,
+"end": 2.997
+},
+{
+"text": "made",
+"start": 2.997,
+"end": 3.21
+},
+{
+"text": "this",
+"start": 3.21,
+"end": 3.581
+},
+{
+"text": "entire",
+"start": 3.581,
+"end": 3.951
+},
+{
+"text": "video",
+"start": 3.951,
+"end": 4.176
+},
+{
+"text": "with",
+"start": 4.176,
+"end": 4.483
+},
+{
+"text": "code.",
+"start": 4.483,
+"end": 4.93
+},
+{
+"text": "No",
+"start": 4.93,
+"end": 5.295
+},
+{
+"text": "drawing",
+"start": 5.295,
+"end": 5.699
+},
+{
+"text": "app,",
+"start": 5.699,
+"end": 5.957
+},
+{
+"text": "no",
+"start": 5.957,
+"end": 6.407
+},
+{
+"text": "timeline,",
+"start": 6.407,
+"end": 6.844
+},
+{
+"text": "no",
+"start": 6.844,
+"end": 7.318
+},
+{
+"text": "animator.",
+"start": 7.318,
+"end": 7.811
+},
+{
+"text": "I",
+"start": 7.811,
+"end": 7.957
+},
+{
+"text": "just",
+"start": 7.957,
+"end": 8.261
+},
+{
+"text": "told",
+"start": 8.261,
+"end": 8.619
+},
+{
+"text": "Claude",
+"start": 8.619,
+"end": 8.832
+},
+{
+"text": "what",
+"start": 8.832,
+"end": 8.972
+},
+{
+"text": "I",
+"start": 8.972,
+"end": 9.136
+},
+{
+"text": "wanted.",
+"start": 9.136,
+"end": 9.561
+},
+{
+"text": "It",
+"start": 9.561,
+"end": 9.829
+},
+{
+"text": "drew",
+"start": 9.829,
+"end": 10.072
+},
+{
+"text": "the",
+"start": 10.072,
+"end": 10.418
+},
+{
+"text": "characters",
+"start": 10.418,
+"end": 10.777
+},
+{
+"text": "as",
+"start": 10.777,
+"end": 11.111
+},
+{
+"text": "code,",
+"start": 11.111,
+"end": 11.603
+},
+{
+"text": "even",
+"start": 11.603,
+"end": 11.846
+},
+{
+"text": "made",
+"start": 11.846,
+"end": 11.944
+},
+{
+"text": "a",
+"start": 11.944,
+"end": 12.223
+},
+{
+"text": "cartoon",
+"start": 12.223,
+"end": 12.661
+},
+{
+"text": "version",
+"start": 12.661,
+"end": 12.898
+},
+{
+"text": "of",
+"start": 12.898,
+"end": 13.226
+},
+{
+"text": "me.",
+"start": 13.226,
+"end": 13.94
+},
+{
+"text": "Then",
+"start": 13.94,
+"end": 14.159
+},
+{
+"text": "it",
+"start": 14.159,
+"end": 14.302
+},
+{
+"text": "gave",
+"start": 14.302,
+"end": 14.56
+},
+{
+"text": "them",
+"start": 14.56,
+"end": 14.851
+},
+{
+"text": "real",
+"start": 14.851,
+"end": 15.207
+},
+{
+"text": "voices",
+"start": 15.207,
+"end": 15.427
+},
+{
+"text": "with",
+"start": 15.427,
+"end": 15.783
+},
+{
+"text": "Gemini,",
+"start": 15.783,
+"end": 16.233
+},
+{
+"text": "sync",
+"start": 16.233,
+"end": 16.42
+},
+{
+"text": "their",
+"start": 16.42,
+"end": 16.601
+},
+{
+"text": "lips",
+"start": 16.601,
+"end": 16.738
+},
+{
+"text": "to",
+"start": 16.738,
+"end": 16.853
+},
+{
+"text": "the",
+"start": 16.853,
+"end": 17.133
+},
+{
+"text": "audio",
+"start": 17.133,
+"end": 17.446
+},
+{
+"text": "and",
+"start": 17.446,
+"end": 17.781
+},
+{
+"text": "rendered",
+"start": 17.781,
+"end": 18.241
+},
+{
+"text": "everything",
+"start": 18.241,
+"end": 18.549
+},
+{
+"text": "to",
+"start": 18.549,
+"end": 18.834
+},
+{
+"text": "MP4.",
+"start": 18.834,
+"end": 19.558
+},
+{
+"text": "14",
+"start": 19.558,
+"end": 20.096
+},
+{
+"text": "seconds",
+"start": 20.096,
+"end": 20.354
+},
+{
+"text": "of",
+"start": 20.354,
+"end": 20.699
+},
+{
+"text": "cartoon,",
+"start": 20.699,
+"end": 21.237
+},
+{
+"text": "zero",
+"start": 21.237,
+"end": 21.693
+},
+{
+"text": "drawing",
+"start": 21.693,
+"end": 22.181
+},
+{
+"text": "skills.",
+"start": 22.181,
+"end": 22.89
+},
+{
+"text": "Comment",
+"start": 22.89,
+"end": 23.362
+},
+{
+"text": "cartoon,",
+"start": 23.362,
+"end": 23.691
+},
+{
+"text": "and",
+"start": 23.691,
+"end": 23.783
+},
+{
+"text": "I'll",
+"start": 23.783,
+"end": 23.917
+},
+{
+"text": "send",
+"start": 23.917,
+"end": 24.045
+},
+{
+"text": "you",
+"start": 24.045,
+"end": 24.142
+},
+{
+"text": "the",
+"start": 24.142,
+"end": 24.389
+},
+{
+"text": "exact",
+"start": 24.389,
+"end": 24.825
+},
+{
+"text": "prompt.",
+"start": 24.825,
+"end": 25.21
+}
+]

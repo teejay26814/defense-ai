@@ -164,5 +164,38 @@
     </g>`;
   }
 
+
+  // Full rig: every brow, eye, mouth and arm variant drawn once, all hidden but the defaults.
+  // Switch them by opacity on a timeline: #<id>-brows-<k>, #<id>-eyes-<k>, #<id>-mouth-<k>, #<id>-arm-<k>.
+  function toluRig(id = "tolu") {
+    const one = toluSVG({ id: id + "-x", mouth: "talk", brows: "neutral", eyes: "open", arm: "rest" });
+    const pick = (re) => (one.match(re) || [""])[0];
+    const body = pick(/<g id="[^"]*-body">[\s\S]*?<\/g>/);
+    const neck = pick(/<!-- neck -->[\s\S]*?(?=<g id="[^"]*-head">)/);
+    const headOpen = pick(/<g id="[^"]*-head">[\s\S]*?(?=<g class="hair">)/);
+    const hairBlock = hair();
+    const nose = pick(/<!-- broad nose -->[\s\S]*?(?=<g id="[^"]*-mouth">)/);
+    const goatee = pick(/<!-- short goatee -->[\s\S]*?(?=<\/g>\s*<\/g>\s*$)/);
+    const vis = (k, d) => (k === d ? 1 : 0);
+    const variants = (name, keys, d, fn) =>
+      keys.map((k) => `<g id="${id}-${name}-${k}" opacity="${vis(k, d)}">${fn(k)}</g>`).join("");
+    return `
+    <g id="${id}">
+      ${body}
+      ${variants("arm", ["point", "palm"], "", (k) => arm(k))}
+      ${neck}
+      <g id="${id}-head">
+        ${headOpen.replace(/<g id="[^"]*-head">/, "")}
+        ${hairBlock}
+        ${variants("brows", ["neutral", "up", "raised", "worried", "skeptic"], "neutral", (k) => brows(k))}
+        ${variants("eyes", ["open", "happy", "wide", "side"], "open", (k) => eyes(k, id + "-e" + k))}
+        ${nose}
+        ${variants("mouth", ["talk", "smile"], "talk", (k) => mouth(k, id + "-m" + k))}
+        ${goatee}
+      </g>
+    </g>`;
+  }
+  root.toluRig = toluRig;
+
   root.toluSVG = toluSVG;
 })(typeof window !== "undefined" ? window : globalThis);
