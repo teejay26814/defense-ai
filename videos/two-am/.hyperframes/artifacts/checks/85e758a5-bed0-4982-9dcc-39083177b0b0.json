@@ -1,0 +1,346 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"shot\"> is a timeline element that contains nested <div id=\"stage\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#shot",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/defense-ai/videos/two-am/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"shot\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 13.333,
+        "selector": "#ask",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 173.98,
+          "top": 797.86,
+          "right": 906,
+          "bottom": 1123.92,
+          "width": 732.02,
+          "height": 326.06
+        },
+        "containerSelector": "#window > rect:nth-of-type(1)",
+        "text": "If your defense was today, would you be ready?",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 710.47,
+          "top": 149.52,
+          "right": 1502.47,
+          "bottom": 930.96,
+          "width": 792,
+          "height": 781.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 173.98,
+          "y": 797.86,
+          "width": 732.02,
+          "height": 326.06
+        },
+        "firstSeen": 13.333,
+        "lastSeen": 15.967,
+        "occurrences": 3,
+        "heldMs": 855.9999999999999,
+        "times": [
+          13.333,
+          15.111,
+          15.967
+        ]
+      },
+      {
+        "selector": "#msg > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 137,
+          "y": 205,
+          "width": 203.72,
+          "height": 49
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 137,
+          "top": 205,
+          "right": 340.72,
+          "bottom": 254,
+          "width": 203.72,
+          "height": 49
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Course Rep",
+        "message": "<b> \"Course Rep\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 6.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222
+        ]
+      },
+      {
+        "selector": "#msg > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 821.75,
+          "y": 210,
+          "width": 121.25,
+          "height": 44
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 821.75,
+          "top": 210,
+          "right": 943,
+          "bottom": 254,
+          "width": 121.25,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2:07 am",
+        "message": "<span> \"2:07 am\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 6.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222
+        ]
+      },
+      {
+        "selector": "#msg > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 137,
+          "y": 253.59,
+          "width": 733.56,
+          "height": 136.83
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 137,
+          "top": 253.59,
+          "right": 870.56,
+          "bottom": 390.42,
+          "width": 733.56,
+          "height": 136.83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Defense is no longer Friday. It's TODAY, 9am.",
+        "message": "<p> \"Defense is no longer Friday. It's TODAY, 9am.\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 6.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222
+        ]
+      },
+      {
+        "selector": "#ask",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 173.98,
+          "y": 797.86,
+          "width": 732.02,
+          "height": 326.06
+        },
+        "time": 13.333,
+        "rect": {
+          "left": 173.98,
+          "top": 797.86,
+          "right": 906,
+          "bottom": 1123.92,
+          "width": 732.02,
+          "height": 326.06
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "If your defense was today, would you be ready?",
+        "message": "<div> \"If your defense was today, would you be ready?\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.333,
+        "lastSeen": 15.967,
+        "occurrences": 3,
+        "heldMs": 855.9999999999999,
+        "times": [
+          13.333,
+          15.111,
+          15.967
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 11.556,
+        "selector": "#line",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 347.8,
+          "top": 1010,
+          "right": 732.19,
+          "bottom": 1109,
+          "width": 384.39,
+          "height": 99
+        },
+        "containerSelector": "#body > path:nth-of-type(6)",
+        "text": "God, abeg.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 280.06,
+          "top": 878.14,
+          "right": 572.41,
+          "bottom": 1265.79,
+          "width": 292.35,
+          "height": 387.65
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 347.8,
+          "y": 1010,
+          "width": 384.39,
+          "height": 99
+        },
+        "firstSeen": 11.556,
+        "lastSeen": 11.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.556
+        ]
+      }
+    ],
+    "duration": 16,
+    "samples": [
+      0.889,
+      2.667,
+      4.444,
+      6.222,
+      8,
+      9.778,
+      11.556,
+      13.333,
+      15.111,
+      15.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.889,
+      4.444,
+      8,
+      11.556,
+      15.111
+    ],
+    "checked": 5,
+    "passed": 5
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 128
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

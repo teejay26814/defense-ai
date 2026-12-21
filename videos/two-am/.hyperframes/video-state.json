@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "historyId": "5850d542-8bc8-494e-93fa-915a886c9f9e",
+  "currentRevision": "a43a5471-9819-4bf4-8c34-1cf4ca8ae128",
+  "pendingChanges": false,
+  "files": {
+    "assets/abeg.wav": {
+      "hash": "a10fccccdd75311e6bb2154577151b3f93920ae4c6d281fe4574232a79e7e009",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/a1/a10fccccdd75311e6bb2154577151b3f93920ae4c6d281fe4574232a79e7e009"
+    },
+    "assets/fonts/AtkinsonHyperlegibleNext-400.woff2": {
+      "hash": "18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/18/18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf"
+    },
+    "assets/fonts/AtkinsonHyperlegibleNext-700.woff2": {
+      "hash": "18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/18/18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf"
+    },
+    "assets/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "assets/scene.js": {
+      "hash": "0c747bdc4d3b7ee13307fa57a00d8ef07fe2435a271111af4079e26dae1556af",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/0c/0c747bdc4d3b7ee13307fa57a00d8ef07fe2435a271111af4079e26dae1556af"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "722b311594d6588a8e7ec22be42ee8724e755c1ca1d0233f221bc3ad20fe99a8",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/72/722b311594d6588a8e7ec22be42ee8724e755c1ca1d0233f221bc3ad20fe99a8"
+    },
+    "meta.json": {
+      "hash": "9b7f42ea80e219ee5d9f2aa765b3d12fab9ecbb6eccce4ad60b9379d2b9ab6a6",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/9b/9b7f42ea80e219ee5d9f2aa765b3d12fab9ecbb6eccce4ad60b9379d2b9ab6a6"
+    },
+    "package.json": {
+      "hash": "484fc42a4b1f774ead5aca7a02dc5a2d4dcbcd62148bbf3928171687c1639dd8",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/48/484fc42a4b1f774ead5aca7a02dc5a2d4dcbcd62148bbf3928171687c1639dd8"
+    },
+    "tools/mix.py": {
+      "hash": "c311f0da473357e181be76d50574d05e7efcb43282ea482df0908bac2a8b9f5e",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/c3/c311f0da473357e181be76d50574d05e7efcb43282ea482df0908bac2a8b9f5e"
+    },
+    "tools/shot.cjs": {
+      "hash": "7e182bb3618987790fc41e5a5007c9c8a28e571b48ee670d95b451cbb0bb1909",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/7e/7e182bb3618987790fc41e5a5007c9c8a28e571b48ee670d95b451cbb0bb1909"
+    },
+    "tools/voice.py": {
+      "hash": "30762a86b4ba577d3a7d5a6df0d0467c098ddc6c216f810b6ab0413e72109419",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/30/30762a86b4ba577d3a7d5a6df0d0467c098ddc6c216f810b6ab0413e72109419"
+    },
+    "assets/mix.wav": {
+      "hash": "4d200c5f37f5c77f02c87a3461fb3bb4fbcc4e8a0167e3f0d41bb2d737f77c62",
+      "content": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/4d/4d200c5f37f5c77f02c87a3461fb3bb4fbcc4e8a0167e3f0d41bb2d737f77c62"
+    }
+  },
+  "revisions": {
+    "a43a5471-9819-4bf4-8c34-1cf4ca8ae128": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797887793550,
+      "endedAt": 1797887793552,
+      "files": {
+        "assets/scene.js": {
+          "before": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/10/107512cf18a2b6f8a83129ba80ffc5ba9dfa1ed47540fb3be078067b084ea441",
+          "after": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/0c/0c747bdc4d3b7ee13307fa57a00d8ef07fe2435a271111af4079e26dae1556af"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/48/48857967d6a23e51c6f28cbe465e8167325d5576e8d103335c98d1b808350c6e",
+          "after": "/root/.cache/hyperframes/history/5850d542-8bc8-494e-93fa-915a886c9f9e/blobs/72/722b311594d6588a8e7ec22be42ee8724e755c1ca1d0233f221bc3ad20fe99a8"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "a43a5471-9819-4bf4-8c34-1cf4ca8ae128",
+      "id": "85e758a5-bed0-4982-9dcc-39083177b0b0"
+    },
+    "revisions": {
+      "a43a5471-9819-4bf4-8c34-1cf4ca8ae128": [
+        {
+          "id": "85e758a5-bed0-4982-9dcc-39083177b0b0",
+          "scope": "project",
+          "report": "/home/user/defense-ai/videos/two-am/.hyperframes/artifacts/checks/85e758a5-bed0-4982-9dcc-39083177b0b0.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797887809841,
+          "contentHash": "c549573ff3265c166593d6f4cb597535f714aa7ddc3046908d9ce88c35249aec",
+          "revision": "a43a5471-9819-4bf4-8c34-1cf4ca8ae128",
+          "inputFingerprint": "726534345486d2d559dd9a133ab720c1e2a8a85c1ecc18a8b2bebb945deb5539",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "6a89357a-ee8c-4365-9b98-7ccf3a2c0fa0",
+        "scope": "project",
+        "report": "/home/user/defense-ai/videos/two-am/.hyperframes/artifacts/checks/6a89357a-ee8c-4365-9b98-7ccf3a2c0fa0.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797887780290,
+        "contentHash": "12ed93370935d43d1ed089cde621ea755cbb4f8479edface2e32a34d4ac39327",
+        "revision": null,
+        "inputFingerprint": "41b4a0930190a95dd29da414c2072cb1fac3ac3e4d4b5e35ffb7bd07852939c0",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "8e8e90f8-4dab-43a6-b5de-a415e4867eaf",
+      "completedAt": 1797887881311,
+      "output": "/home/user/defense-ai/videos/two-am/renders/two-am.mp4",
+      "status": "completed",
+      "revision": "a43a5471-9819-4bf4-8c34-1cf4ca8ae128"
+    },
+    "retainedRevisions": [
+      "a43a5471-9819-4bf4-8c34-1cf4ca8ae128"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

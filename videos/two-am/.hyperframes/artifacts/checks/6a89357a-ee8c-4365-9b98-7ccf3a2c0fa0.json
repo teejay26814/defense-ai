@@ -1,0 +1,751 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"shot\"> is a timeline element that contains nested <div id=\"stage\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#shot",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/defense-ai/videos/two-am/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"shot\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 10,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 4.444,
+        "selector": "#calendar > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 113.76,
+          "top": 282.26,
+          "right": 183.75,
+          "bottom": 329.29,
+          "width": 69.99,
+          "height": 47.03
+        },
+        "containerSelector": "#msg",
+        "text": "DEC",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 113.76,
+          "y": 282.26,
+          "width": 69.99,
+          "height": 47.03
+        },
+        "firstSeen": 4.444,
+        "lastSeen": 6.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 4.444,
+        "selector": "#calendar > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 113.76,
+          "top": 282.26,
+          "right": 183.75,
+          "bottom": 329.29,
+          "width": 69.99,
+          "height": 47.03
+        },
+        "containerSelector": "#msg > p:nth-of-type(1)",
+        "text": "DEC",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 113.76,
+          "y": 282.26,
+          "width": 69.99,
+          "height": 47.03
+        },
+        "firstSeen": 3,
+        "lastSeen": 6.375,
+        "occurrences": 30,
+        "heldMs": 3375,
+        "times": [
+          3,
+          3.125,
+          3.25,
+          3.375,
+          3.5,
+          3.625,
+          3.75,
+          3.875,
+          4,
+          4.125,
+          4.25,
+          4.375,
+          4.444,
+          4.5,
+          4.625,
+          4.75,
+          4.875,
+          5,
+          5.125,
+          5.25,
+          5.375,
+          5.5,
+          5.625,
+          5.75,
+          5.875,
+          6,
+          6.125,
+          6.222,
+          6.25,
+          6.375
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 0.889,
+        "selector": "#laptop > g:nth-of-type(3) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 823.15,
+          "top": 1477.94,
+          "right": 964.55,
+          "bottom": 1511.68,
+          "width": 141.4,
+          "height": 33.74
+        },
+        "containerSelector": "#deskg > path:nth-of-type(2)",
+        "text": "B.Sc loading",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": -221.65,
+          "top": 1485.22,
+          "right": 1328.31,
+          "bottom": 1759.84,
+          "width": 1549.95,
+          "height": 274.62
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 823.15,
+          "y": 1477.94,
+          "width": 141.4,
+          "height": 33.74
+        },
+        "firstSeen": 0.889,
+        "lastSeen": 15.967,
+        "occurrences": 10,
+        "heldMs": 855.9999999999999,
+        "times": [
+          0.889,
+          2.667,
+          4.444,
+          6.222,
+          8,
+          9.778,
+          11.556,
+          13.333,
+          15.111,
+          15.967
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 0.889,
+        "selector": "#stack > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 730.42,
+          "top": 1747.47,
+          "right": 936.71,
+          "bottom": 1786.74,
+          "width": 206.29,
+          "height": 39.27
+        },
+        "containerSelector": "#deskg > path:nth-of-type(2)",
+        "text": "CHAPTERS 1-5",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": -221.65,
+          "top": 1485.22,
+          "right": 1328.31,
+          "bottom": 1759.84,
+          "width": 1549.95,
+          "height": 274.62
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 730.42,
+          "y": 1747.47,
+          "width": 206.29,
+          "height": 39.27
+        },
+        "firstSeen": 0.889,
+        "lastSeen": 9.778,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          0.889,
+          2.667,
+          4.444,
+          6.222,
+          9.778
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 13.333,
+        "selector": "#ask",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 112.98,
+          "top": 797.86,
+          "right": 967,
+          "bottom": 1123.92,
+          "width": 854.02,
+          "height": 326.06
+        },
+        "containerSelector": "#window > rect:nth-of-type(1)",
+        "text": "If your defense was today, would you be ready?",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 637.97,
+          "top": 149.52,
+          "right": 1429.97,
+          "bottom": 930.96,
+          "width": 792,
+          "height": 781.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112.98,
+          "y": 797.86,
+          "width": 854.02,
+          "height": 326.06
+        },
+        "firstSeen": 13.333,
+        "lastSeen": 15.967,
+        "occurrences": 3,
+        "heldMs": 855.9999999999999,
+        "times": [
+          13.333,
+          15.111,
+          15.967
+        ]
+      },
+      {
+        "selector": "#laptop > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 823.15,
+          "y": 1477.94,
+          "width": 141.4,
+          "height": 33.74
+        },
+        "time": 0.889,
+        "rect": {
+          "left": 823.15,
+          "top": 1477.94,
+          "right": 964.55,
+          "bottom": 1511.68,
+          "width": 141.4,
+          "height": 33.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "B.Sc loading",
+        "message": "<text> \"B.Sc loading\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.889,
+        "lastSeen": 15.967,
+        "occurrences": 10,
+        "heldMs": 855.9999999999999,
+        "times": [
+          0.889,
+          2.667,
+          4.444,
+          6.222,
+          8,
+          9.778,
+          11.556,
+          13.333,
+          15.111,
+          15.967
+        ]
+      },
+      {
+        "selector": "#stack > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 730.42,
+          "y": 1747.47,
+          "width": 206.29,
+          "height": 39.27
+        },
+        "time": 0.889,
+        "rect": {
+          "left": 730.42,
+          "top": 1747.47,
+          "right": 936.71,
+          "bottom": 1786.74,
+          "width": 206.29,
+          "height": 39.27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CHAPTERS 1-5",
+        "message": "<text> \"CHAPTERS 1-5\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.889,
+        "lastSeen": 9.778,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          0.889,
+          2.667,
+          4.444,
+          6.222,
+          9.778
+        ]
+      },
+      {
+        "selector": "#calendar > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 113.76,
+          "y": 282.26,
+          "width": 69.99,
+          "height": 47.03
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 113.76,
+          "top": 282.26,
+          "right": 183.75,
+          "bottom": 329.29,
+          "width": 69.99,
+          "height": 47.03
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DEC",
+        "message": "<text> \"DEC\" is outside the safe area: TikTok (left edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 15.967,
+        "occurrences": 8,
+        "heldMs": 855.9999999999999,
+        "times": [
+          4.444,
+          6.222,
+          8,
+          9.778,
+          11.556,
+          13.333,
+          15.111,
+          15.967
+        ]
+      },
+      {
+        "selector": "#msg > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 137,
+          "y": 205,
+          "width": 203.72,
+          "height": 49
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 137,
+          "top": 205,
+          "right": 340.72,
+          "bottom": 254,
+          "width": 203.72,
+          "height": 49
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Course Rep",
+        "message": "<b> \"Course Rep\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 6.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222
+        ]
+      },
+      {
+        "selector": "#msg > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 821.75,
+          "y": 210,
+          "width": 121.25,
+          "height": 44
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 821.75,
+          "top": 210,
+          "right": 943,
+          "bottom": 254,
+          "width": 121.25,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2:07 am",
+        "message": "<span> \"2:07 am\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 6.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222
+        ]
+      },
+      {
+        "selector": "#msg > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 137,
+          "y": 253.59,
+          "width": 733.56,
+          "height": 136.83
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 137,
+          "top": 253.59,
+          "right": 870.56,
+          "bottom": 390.42,
+          "width": 733.56,
+          "height": 136.83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Defense is no longer Friday. It's TODAY, 9am.",
+        "message": "<p> \"Defense is no longer Friday. It's TODAY, 9am.\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 6.222,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222
+        ]
+      },
+      {
+        "selector": "#ask",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112.98,
+          "y": 797.86,
+          "width": 854.02,
+          "height": 326.06
+        },
+        "time": 13.333,
+        "rect": {
+          "left": 112.98,
+          "top": 797.86,
+          "right": 967,
+          "bottom": 1123.92,
+          "width": 854.02,
+          "height": 326.06
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "If your defense was today, would you be ready?",
+        "message": "<div> \"If your defense was today, would you be ready?\" is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.333,
+        "lastSeen": 15.967,
+        "occurrences": 3,
+        "heldMs": 855.9999999999999,
+        "times": [
+          13.333,
+          15.111,
+          15.967
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 11.556,
+        "selector": "#line",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 347.8,
+          "top": 1010,
+          "right": 732.19,
+          "bottom": 1109,
+          "width": 384.39,
+          "height": 99
+        },
+        "containerSelector": "#body > path:nth-of-type(6)",
+        "text": "God, abeg.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 214.16,
+          "top": 878.14,
+          "right": 506.51,
+          "bottom": 1265.79,
+          "width": 292.35,
+          "height": 387.65
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 16
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 347.8,
+          "y": 1010,
+          "width": 384.39,
+          "height": 99
+        },
+        "firstSeen": 11.556,
+        "lastSeen": 11.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.556
+        ]
+      }
+    ],
+    "duration": 16,
+    "samples": [
+      0.889,
+      2.667,
+      4.444,
+      6.222,
+      8,
+      9.778,
+      11.556,
+      13.333,
+      15.111,
+      15.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 13,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.18:1; WCAG AA requires 3:1.",
+        "text": "DEC",
+        "fg": "rgb(247,234,219)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.18,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(155,147,137)",
+        "large": true,
+        "selector": "div > div > div:nth-of-type(1) > svg > g > g:nth-of-type(1) > g:nth-of-type(1) > text",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 113.76276397705078,
+          "y": 282.2554931640625,
+          "width": 69.98609161376953,
+          "height": 47.0360107421875
+        },
+        "time": 4.444,
+        "times": [
+          4.444
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.04:1; WCAG AA requires 3:1.",
+        "text": "B.Sc loading",
+        "fg": "rgb(42,21,48)",
+        "bg": "rgb(39,31,24)",
+        "ratio": 1.04,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(116,102,119)",
+        "large": true,
+        "selector": "div > div > div:nth-of-type(1) > svg > g > g:nth-of-type(6) > g:nth-of-type(1) > g:nth-of-type(3) > text",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 988.687744140625,
+          "y": 1714.5523681640625,
+          "width": 91.312255859375,
+          "height": 45.99462890625
+        },
+        "time": 8,
+        "times": [
+          8,
+          11.556,
+          15.111
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.889,
+      4.444,
+      8,
+      11.556,
+      15.111
+    ],
+    "checked": 17,
+    "passed": 13
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"B.Sc loading\" renders at 24 px for 6.50 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "B.Sc loading",
+        "selector": "#laptop > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 824.33,
+          "y": 1476.09,
+          "width": 140.95,
+          "height": 33.63
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 23.69,
+        "floorPx": 28,
+        "seconds": 6.5,
+        "elements": [
+          {
+            "selector": "#laptop > g:nth-of-type(3) > text:nth-of-type(1)",
+            "text": "B.Sc loading",
+            "fontPx": 23.69,
+            "time": 0,
+            "seconds": 6.5
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 128
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
