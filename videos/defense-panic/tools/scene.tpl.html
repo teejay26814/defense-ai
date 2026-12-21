@@ -1,0 +1,367 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #c9d3e3; }
+    #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #world { position: absolute; left: 0; top: 0; overflow: visible; }
+    #vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 75% 60% at 50% 42%, rgba(15, 27, 61, 0) 55%, rgba(15, 27, 61, 0.45) 100%);
+    }
+    #hook { position: absolute; left: 130px; right: 200px; top: 296px; height: 170px; display: flex; align-items: center; justify-content: center; }
+    #hook-in {
+      text-align: center; padding: 18px 28px; border-radius: 22px; background: #0f1b3d;
+      box-shadow: 0 8px 24px rgba(15, 27, 61, 0.35);
+      font-family: "Archivo Black", sans-serif; font-size: 52px; line-height: 1.1; color: #ffffff;
+    }
+    #endcard { position: absolute; inset: 0; }
+    #end-bg { position: absolute; inset: 0; background: #0f1b3d; }
+    #end-text { position: absolute; left: 140px; right: 210px; top: 520px; height: 640px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    #end-q { font-family: "EB Garamond", serif; font-size: 84px; line-height: 1.1; color: #ffffff; font-weight: 700; }
+    #end-sub { margin-top: 44px; font-family: "Nunito", sans-serif; font-size: 40px; line-height: 1.3; color: #c9d3e3; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
+    <div id="cam">
+      <svg id="world" data-layout-ignore width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8fbfe9" />
+            <stop offset="1" stop-color="#dcedfb" />
+          </linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#aebbd0" />
+            <stop offset="0.6" stop-color="#ccd6e5" />
+          </linearGradient>
+          <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#fff6d8" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#fff6d8" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- room -->
+        <rect x="-900" y="-600" width="2900" height="1660" fill="url(#wall)" />
+        <rect x="-900" y="-600" width="2900" height="700" fill="#9eabc2" />
+        <rect x="-900" y="92" width="2900" height="14" fill="#8794ad" />
+        <ellipse cx="230" cy="190" rx="230" ry="120" fill="url(#lamp)" />
+        <ellipse cx="850" cy="190" rx="230" ry="120" fill="url(#lamp)" />
+        <rect x="170" y="106" width="120" height="22" rx="8" fill="#fff4d2" stroke="#1d1d2b" stroke-width="5" />
+        <rect x="790" y="106" width="120" height="22" rx="8" fill="#fff4d2" stroke="#1d1d2b" stroke-width="5" />
+
+        <!-- banner -->
+        <rect x="60" y="208" width="450" height="60" rx="8" fill="#1f2f57" stroke="#1d1d2b" stroke-width="5" />
+        <text x="285" y="248" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="26" fill="#ffffff" letter-spacing="2">PROJECT DEFENSE 2026</text>
+
+        <!-- chalkboard -->
+        <rect x="40" y="296" width="470" height="336" rx="10" fill="#6b4a2f" stroke="#1d1d2b" stroke-width="6" />
+        <rect x="60" y="316" width="430" height="290" rx="4" fill="#2f4f43" />
+        <g font-family="Nunito" font-weight="700" fill="#e7efe8" opacity="0.88">
+          <text x="86" y="372" font-size="34">H0: μ1 = μ2</text>
+          <text x="86" y="428" font-size="30">n = 384</text>
+          <text x="86" y="482" font-size="30">p &lt; 0.05 ?</text>
+        </g>
+        <g stroke="#e7efe8" stroke-width="5" opacity="0.8" fill="none" stroke-linecap="round">
+          <path d="M330 560 L330 470 M330 560 L460 560" />
+          <path d="M350 556 L350 520 M380 556 L380 500 M410 556 L410 530 M440 556 L440 486" stroke-width="14" />
+          <path d="M300 380 q40 -30 80 0 t80 0" />
+        </g>
+        <rect x="70" y="606" width="410" height="16" rx="4" fill="#5a3d26" stroke="#1d1d2b" stroke-width="4" />
+
+        <!-- clock -->
+        <circle cx="580" cy="196" r="44" fill="#ffffff" stroke="#1d1d2b" stroke-width="6" />
+        <path d="M580 196 L580 166 M580 196 L556 196" stroke="#1d1d2b" stroke-width="6" stroke-linecap="round" />
+
+        <!-- window -->
+        <rect x="640" y="250" width="380" height="340" rx="8" fill="#e8edf5" stroke="#1d1d2b" stroke-width="6" />
+        <rect x="660" y="270" width="340" height="300" fill="url(#sky)" />
+        <g fill="#ffffff" opacity="0.9">
+          <ellipse cx="740" cy="330" rx="50" ry="18" />
+          <ellipse cx="775" cy="318" rx="34" ry="16" />
+          <ellipse cx="930" cy="400" rx="44" ry="15" />
+        </g>
+        <path d="M830 270 L830 570 M660 420 L1000 420" stroke="#e8edf5" stroke-width="12" />
+
+        <!-- wainscot -->
+        <rect x="-900" y="812" width="2900" height="240" fill="#8a6a52" />
+        <rect x="-900" y="804" width="2900" height="20" fill="#6e5038" />
+        <g stroke="#765943" stroke-width="5">
+          <path d="M-60 840 V1040 M120 840 V1040 M300 840 V1040 M480 840 V1040 M660 840 V1040 M840 840 V1040 M1020 840 V1040 M1200 840 V1040" />
+        </g>
+
+        <!-- floor with perspective planks -->
+        <rect x="-900" y="1050" width="2900" height="1500" fill="#b98a5e" />
+        <g id="planks" stroke="#a27650" stroke-width="4"></g>
+        <rect x="-900" y="1044" width="2900" height="12" fill="#5c4130" />
+
+        <!-- rug -->
+        <ellipse cx="330" cy="1330" rx="360" ry="88" fill="#2c3e66" stroke="#1d1d2b" stroke-width="6" />
+        <ellipse cx="330" cy="1330" rx="300" ry="62" fill="none" stroke="#e0b24a" stroke-width="6" stroke-dasharray="18 14" />
+
+        <!-- ===== examiner (behind desk) ===== -->
+        <g id="ex">
+          <g id="ex-torso">
+            <path d="M610 980 L622 868 Q634 822 700 812 L820 812 Q886 822 898 868 L910 980 Z" fill="#1f2f57" stroke="#1d1d2b" stroke-width="6" />
+            <path d="M728 812 L760 884 L792 812 Z" fill="#f4f6fb" stroke="#1d1d2b" stroke-width="5" />
+            <path d="M752 828 L768 828 L776 900 L760 918 L744 900 Z" fill="#8c2f39" stroke="#1d1d2b" stroke-width="4" />
+            <path d="M728 812 L748 900 M792 812 L772 900" stroke="#15213f" stroke-width="5" />
+          </g>
+          <rect x="738" y="786" width="44" height="34" fill="#6b4428" stroke="#1d1d2b" stroke-width="5" />
+          <g id="ex-head">
+            <circle cx="652" cy="712" r="20" fill="#6b4428" stroke="#1d1d2b" stroke-width="5" />
+            <circle cx="868" cy="712" r="20" fill="#6b4428" stroke="#1d1d2b" stroke-width="5" />
+            <circle cx="760" cy="700" r="106" fill="#6b4428" stroke="#1d1d2b" stroke-width="6" />
+            <path d="M660 690 Q650 640 690 625 Q672 660 680 700 Z" fill="#d4d4db" stroke="#1d1d2b" stroke-width="4" />
+            <path d="M860 690 Q870 640 830 625 Q848 660 840 700 Z" fill="#d4d4db" stroke="#1d1d2b" stroke-width="4" />
+            <ellipse cx="722" cy="626" rx="26" ry="11" fill="#ffffff" opacity="0.22" />
+            <g id="ex-eyes">
+              <ellipse cx="722" cy="704" rx="15" ry="17" fill="#ffffff" />
+              <ellipse cx="798" cy="704" rx="15" ry="17" fill="#ffffff" />
+              <circle id="ex-pupil-l" cx="725" cy="707" r="7" fill="#1d1d2b" />
+              <circle id="ex-pupil-r" cx="801" cy="707" r="7" fill="#1d1d2b" />
+            </g>
+            <circle cx="722" cy="704" r="31" fill="#ffffff" fill-opacity="0.12" stroke="#1d1d2b" stroke-width="6" />
+            <circle cx="798" cy="704" r="31" fill="#ffffff" fill-opacity="0.12" stroke="#1d1d2b" stroke-width="6" />
+            <path d="M753 702 Q760 696 767 702" fill="none" stroke="#1d1d2b" stroke-width="5" />
+            <g id="ex-glint" opacity="0" stroke="#ffffff" stroke-width="9" stroke-linecap="round">
+              <path d="M708 718 L732 688" />
+              <path d="M784 718 L808 688" />
+            </g>
+            <path id="ex-brow-l" d="M694 660 L748 668" stroke="#1d1d2b" stroke-width="10" stroke-linecap="round" />
+            <path id="ex-brow-r" d="M772 668 L826 660" stroke="#1d1d2b" stroke-width="10" stroke-linecap="round" />
+            <ellipse id="ex-mouth" cx="760" cy="774" rx="22" ry="15" fill="#3a1418" stroke="#1d1d2b" stroke-width="4" />
+            <path d="M716 752 Q760 732 804 752 Q784 768 760 760 Q736 768 716 752 Z" fill="#dcdce2" stroke="#1d1d2b" stroke-width="4" />
+          </g>
+        </g>
+
+        <!-- desk -->
+        <ellipse cx="860" cy="1300" rx="440" ry="40" fill="#1d1d2b" opacity="0.22" />
+        <rect x="490" y="960" width="780" height="340" fill="#7a4a2a" stroke="#1d1d2b" stroke-width="6" />
+        <rect x="520" y="990" width="720" height="18" fill="#6a3f23" />
+        <rect x="470" y="926" width="820" height="44" rx="6" fill="#a0663a" stroke="#1d1d2b" stroke-width="6" />
+        <rect x="560" y="1060" width="220" height="60" rx="6" fill="#20304f" stroke="#1d1d2b" stroke-width="5" />
+        <text x="670" y="1100" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="24" fill="#ffffff" letter-spacing="2">EXAMINER</text>
+        <g>
+          <rect x="964" y="896" width="140" height="32" rx="3" fill="#f4f6fb" stroke="#1d1d2b" stroke-width="4" />
+          <rect x="972" y="880" width="130" height="18" rx="3" fill="#e5e9f2" stroke="#1d1d2b" stroke-width="4" />
+        </g>
+        <g>
+          <rect x="1120" y="830" width="44" height="98" rx="12" fill="#9fd4f5" fill-opacity="0.8" stroke="#1d1d2b" stroke-width="5" />
+          <rect x="1128" y="812" width="28" height="20" rx="4" fill="#2c3e66" stroke="#1d1d2b" stroke-width="4" />
+        </g>
+        <!-- examiner arms on desk -->
+        <path d="M640 870 Q600 900 600 930" fill="none" stroke="#1d1d2b" stroke-width="44" stroke-linecap="round" />
+        <path d="M640 870 Q600 900 600 930" fill="none" stroke="#1f2f57" stroke-width="32" stroke-linecap="round" />
+        <circle cx="600" cy="932" r="19" fill="#6b4428" stroke="#1d1d2b" stroke-width="5" />
+        <g id="ex-arm">
+          <path d="M880 870 Q920 890 930 926" fill="none" stroke="#1d1d2b" stroke-width="44" stroke-linecap="round" />
+          <path d="M880 870 Q920 890 930 926" fill="none" stroke="#1f2f57" stroke-width="32" stroke-linecap="round" />
+          <path d="M930 926 L968 872" stroke="#1d1d2b" stroke-width="13" stroke-linecap="round" />
+          <path d="M930 926 L968 872" stroke="#c0392b" stroke-width="7" stroke-linecap="round" />
+          <circle cx="932" cy="926" r="19" fill="#6b4428" stroke="#1d1d2b" stroke-width="5" />
+        </g>
+
+        <!-- ===== student ===== -->
+        <ellipse cx="300" cy="1318" rx="120" ry="20" fill="#10131f" opacity="0.28" />
+        <g id="st">
+          <path d="M276 1150 L270 1300 M326 1150 L332 1300" stroke="#1d1d2b" stroke-width="34" stroke-linecap="round" />
+          <path d="M276 1150 L270 1300 M326 1150 L332 1300" stroke="#2b2b3a" stroke-width="22" stroke-linecap="round" />
+          <ellipse cx="260" cy="1306" rx="32" ry="15" fill="#ffffff" stroke="#1d1d2b" stroke-width="5" />
+          <ellipse cx="342" cy="1306" rx="32" ry="15" fill="#ffffff" stroke="#1d1d2b" stroke-width="5" />
+          <g id="st-body">
+            <rect x="212" y="872" width="176" height="292" rx="72" fill="#2a9d8f" stroke="#1d1d2b" stroke-width="6" />
+            <path d="M284 892 L282 950 M316 892 L318 950" stroke="#f4f6fb" stroke-width="5" stroke-linecap="round" />
+            <path d="M226 940 Q214 1000 252 1048" fill="none" stroke="#1d1d2b" stroke-width="40" stroke-linecap="round" />
+            <path d="M226 940 Q214 1000 252 1048" fill="none" stroke="#2a9d8f" stroke-width="28" stroke-linecap="round" />
+            <path d="M374 940 Q386 1000 348 1048" fill="none" stroke="#1d1d2b" stroke-width="40" stroke-linecap="round" />
+            <path d="M374 940 Q386 1000 348 1048" fill="none" stroke="#2a9d8f" stroke-width="28" stroke-linecap="round" />
+            <g id="st-report">
+              <rect x="244" y="980" width="112" height="148" rx="6" fill="#2f5fa8" stroke="#1d1d2b" stroke-width="5" />
+              <rect x="262" y="1006" width="76" height="30" rx="3" fill="#f4f6fb" />
+              <text x="300" y="1028" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="18" fill="#1f2f57">CH 1-5</text>
+            </g>
+            <circle cx="252" cy="1050" r="18" fill="#9a6a46" stroke="#1d1d2b" stroke-width="5" />
+            <circle cx="348" cy="1050" r="18" fill="#9a6a46" stroke="#1d1d2b" stroke-width="5" />
+          </g>
+          <g id="st-head">
+            <circle cx="200" cy="790" r="17" fill="#9a6a46" stroke="#1d1d2b" stroke-width="5" />
+            <circle cx="400" cy="790" r="17" fill="#9a6a46" stroke="#1d1d2b" stroke-width="5" />
+            <circle cx="300" cy="778" r="100" fill="#9a6a46" stroke="#1d1d2b" stroke-width="6" />
+            <g fill="#1d1d2b">
+              <circle cx="226" cy="724" r="30" />
+              <circle cx="252" cy="694" r="32" />
+              <circle cx="290" cy="680" r="34" />
+              <circle cx="330" cy="684" r="33" />
+              <circle cx="364" cy="704" r="30" />
+              <circle cx="382" cy="736" r="20" />
+              <circle cx="216" cy="756" r="16" />
+            </g>
+            <g id="st-eyes">
+              <ellipse cx="264" cy="784" rx="25" ry="29" fill="#ffffff" stroke="#1d1d2b" stroke-width="4" />
+              <ellipse cx="336" cy="784" rx="25" ry="29" fill="#ffffff" stroke="#1d1d2b" stroke-width="4" />
+              <g id="st-pupils">
+                <circle id="st-pupil-l" cx="270" cy="788" r="12" fill="#1d1d2b" />
+                <circle id="st-pupil-r" cx="342" cy="788" r="12" fill="#1d1d2b" />
+                <circle cx="274" cy="783" r="4" fill="#ffffff" />
+                <circle cx="346" cy="783" r="4" fill="#ffffff" />
+              </g>
+            </g>
+            <path id="st-brow-l" d="M238 740 Q262 728 286 738" fill="none" stroke="#1d1d2b" stroke-width="8" stroke-linecap="round" />
+            <path id="st-brow-r" d="M314 738 Q338 728 362 740" fill="none" stroke="#1d1d2b" stroke-width="8" stroke-linecap="round" />
+            <ellipse id="st-mouth" cx="300" cy="838" rx="20" ry="16" fill="#3a1418" stroke="#1d1d2b" stroke-width="4" />
+            <path id="st-sweat-1" d="M398 700 Q412 724 398 734 Q384 724 398 700 Z" fill="#8fd3ff" stroke="#1d1d2b" stroke-width="4" opacity="0" />
+            <path id="st-sweat-2" d="M206 712 Q218 732 206 742 Q194 732 206 712 Z" fill="#8fd3ff" stroke="#1d1d2b" stroke-width="4" opacity="0" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div id="vignette"></div>
+
+    <div id="hook" class="clip" data-start="0" data-duration="3.7">
+      <div id="hook-in" data-var-text="hook">POV: your defense is tomorrow</div>
+    </div>
+
+    <div id="endcard" class="clip" data-start="19.1" data-duration="3.1">
+      <div id="end-bg"></div>
+      <div id="end-text">
+        <div id="end-q">If your defense was tomorrow, would you be ready?</div>
+        <div id="end-sub">Practise with your own project in Defense Coach.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // perspective planks, drawn once (deterministic)
+    (function () {
+      const g = document.getElementById("planks");
+      const ns = "http://www.w3.org/2000/svg";
+      let d = "";
+      for (let x = -700; x <= 1800; x += 90) {
+        const xb = 540 + (x - 540) * 4.857;
+        d += `M${x} 1050 L${xb} 2400 `;
+      }
+      [1084, 1128, 1186, 1262, 1366, 1510, 1710, 1990].forEach((y) => (d += `M-900 ${y} L2000 ${y} `));
+      const p = document.createElementNS(ns, "path");
+      p.setAttribute("d", d);
+      g.appendChild(p);
+    })();
+
+    const MOUTH = __MOUTH__;
+    const tl = gsap.timeline({ paused: true });
+
+    // line starts (s) — must match the <audio> starts in index.html
+    const L1 = 0.4, L2 = 6.35, L3 = 10.45, L4 = 17.35, END = 19.1;
+
+    // ---- camera: centre a world point (px,py) on screen point (540,sy) at scale s
+    function shot(t, px, py, s, sy = 760) {
+      tl.set("#cam", { x: 540 - px * s, y: sy - py * s, scale: s, transformOrigin: "0 0" }, t);
+    }
+    function push(t, dur, px, py, s, sy = 760) {
+      tl.to("#cam", { x: 540 - px * s, y: sy - py * s, scale: s, duration: dur, ease: "sine.inOut" }, t);
+    }
+    shot(0, 560, 930, 1.12, 960);              // wide: the room, the hook
+    push(0, 0.38, 560, 930, 1.16, 960);
+    shot(0.38, 770, 760, 1.65, 830);           // examiner medium
+    push(0.38, 3.3, 770, 750, 1.8, 830);
+    shot(3.7, 300, 830, 1.75);                 // student reaction: gulp
+    push(3.7, 1.1, 300, 820, 1.85);
+    shot(4.8, 770, 740, 1.95, 800);            // back to examiner for "survey?"
+    push(4.8, 1.38, 770, 740, 2.05, 800);
+    shot(6.2, 300, 830, 1.7);                  // student answers
+    push(6.2, 3.95, 300, 820, 1.9);
+    shot(10.25, 760, 720, 2.1, 740);           // examiner close, slow push
+    push(10.25, 3.7, 760, 720, 2.45, 740);
+    shot(13.95, 300, 800, 2.3, 740);           // student reaction in the pause
+    push(13.95, 0.55, 300, 800, 2.4, 740);
+    shot(14.5, 760, 740, 2.5, 760);            // examiner writes it down
+    push(14.5, 2.65, 760, 740, 2.7, 760);
+    shot(17.15, 300, 790, 2.6, 740);           // student extreme close
+    push(17.15, 1.95, 300, 790, 2.85, 740);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
+    for (let t = L4; t < L4 + 1.5; t += 0.05) {
+      tl.to("#world", { x: rnd() * 10, y: rnd() * 8, duration: 0.05, ease: "none" }, t);
+    }
+    tl.to("#world", { x: 0, y: 0, duration: 0.1 }, L4 + 1.5);
+
+    // ---- base states
+    tl.set("#ex-mouth", { scaleY: 0.18, svgOrigin: "760 774" }, 0);
+    tl.set("#st-mouth", { scaleY: 0.18, svgOrigin: "300 838" }, 0);
+    tl.set("#ex-eyes", { svgOrigin: "760 704" }, 0);
+    tl.set("#st-eyes", { svgOrigin: "300 784" }, 0);
+    tl.set("#ex-glint", { opacity: 0, x: -14 }, 0);
+
+    // ---- lip sync from the audio envelope (one set per video frame)
+    function lips(sel, start, frames) {
+      frames.forEach((m, i) => tl.set(sel, { scaleY: 0.18 + 0.82 * m }, start + i / 30));
+      tl.set(sel, { scaleY: 0.18 }, start + frames.length / 30);
+    }
+    lips("#ex-mouth", L1, MOUTH.l1);
+    lips("#st-mouth", L2, MOUTH.l2);
+    lips("#ex-mouth", L3, MOUTH.l3);
+    lips("#st-mouth", L4, MOUTH.l4);
+
+    // ---- blinks (offset, never in unison)
+    function blink(sel, t) {
+      tl.to(sel, { scaleY: 0.08, duration: 0.06, ease: "power2.in" }, t);
+      tl.to(sel, { scaleY: 1, duration: 0.09, ease: "power2.out" }, t + 0.06);
+    }
+    [1.15, 4.3, 7.2, 9.4, 12.6, 15.8].forEach((t) => blink("#st-eyes", t));
+    [2.2, 5.6, 11.6, 16.6].forEach((t) => blink("#ex-eyes", t));
+
+    // ---- idle life (finite repeats)
+    tl.fromTo("#st-body", { scaleY: 1 }, { scaleY: 1.015, svgOrigin: "300 1160", duration: 0.9, ease: "sine.inOut", repeat: 21, yoyo: true }, 0);
+    tl.fromTo("#ex-torso", { scaleY: 1 }, { scaleY: 1.012, svgOrigin: "760 980", duration: 1.1, ease: "sine.inOut", repeat: 17, yoyo: true }, 0.3);
+
+    // ---- L1: examiner asks — stern brows, eyes on the student
+    tl.to("#ex-brow-l", { rotation: 8, y: 4, svgOrigin: "720 664", duration: 0.2, ease: "power2.out" }, L1 + 0.05);
+    tl.to("#ex-brow-r", { rotation: -8, y: 4, svgOrigin: "800 664", duration: 0.22, ease: "power2.out" }, L1 + 0.1);
+    tl.to(["#ex-pupil-l", "#ex-pupil-r"], { x: -5, duration: 0.25, ease: "power2.out" }, L1 + 0.2);
+    tl.to("#ex-head", { rotation: -3, svgOrigin: "760 800", duration: 0.5, ease: "sine.inOut" }, L1 + 0.3);
+    // student gulps in the reaction shot
+    tl.to("#st-brow-l", { rotation: -14, y: -6, svgOrigin: "262 734", duration: 0.18, ease: "power2.out" }, 3.75);
+    tl.to("#st-brow-r", { rotation: 14, y: -6, svgOrigin: "338 734", duration: 0.2, ease: "power2.out" }, 3.78);
+    tl.to("#st-pupils", { scale: 0.75, svgOrigin: "306 788", duration: 0.2, ease: "power2.out" }, 3.8);
+    tl.to("#st-head", { y: 8, duration: 0.14, ease: "power2.in" }, 4.1);
+    tl.to("#st-head", { y: 0, duration: 0.22, ease: "power2.out" }, 4.24);
+
+    // ---- L2: student answers — eyes slide away, sweat, weak shrug
+    tl.to(["#st-pupil-l", "#st-pupil-r"], { x: 6, y: -3, duration: 0.25, ease: "power2.out" }, L2 + 0.1);
+    tl.fromTo("#st-sweat-1", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.12 }, L2 + 0.4);
+    tl.to("#st-sweat-1", { y: 70, duration: 1.8, ease: "power1.in" }, L2 + 0.52);
+    tl.to("#st-sweat-1", { opacity: 0, duration: 0.15 }, L2 + 2.3);
+    tl.to("#st-head", { rotation: 6, svgOrigin: "300 878", duration: 0.25, ease: "back.out(2)" }, L2 + 3.1);
+    tl.to("#st-body", { y: -10, duration: 0.18, ease: "power2.out" }, L2 + 3.2);
+    tl.to("#st-body", { y: 0, duration: 0.3, ease: "power2.inOut" }, L2 + 3.45);
+
+    // ---- L3: one brow climbs, glasses glint, writes it down
+    tl.to("#ex-brow-r", { rotation: -18, y: -18, duration: 0.3, ease: "power3.out" }, L3 + 0.1);
+    tl.to("#ex-brow-l", { rotation: 4, y: 6, duration: 0.3, ease: "power3.out" }, L3 + 0.14);
+    tl.to("#ex-glint", { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, L3 + 1.3);
+    tl.to("#ex-glint", { opacity: 0, x: 14, duration: 0.25, ease: "power2.in" }, L3 + 1.5);
+    tl.set("#ex-glint", { x: -14 }, L3 + 1.8);
+    tl.to("#ex-head", { rotation: 2, duration: 0.6, ease: "sine.inOut" }, L3 + 2.0);
+    // student, in the pause: pupils shrink
+    tl.to("#st-pupils", { scale: 0.6, duration: 0.15, ease: "power3.out" }, 14.0);
+    tl.to("#st-head", { rotation: 0, duration: 0.2 }, 14.0);
+    tl.to(["#st-pupil-l", "#st-pupil-r"], { x: 0, y: 0, duration: 0.16 }, 14.0);
+    // writing
+    tl.to(["#ex-pupil-l", "#ex-pupil-r"], { x: 3, y: 7, duration: 0.25, ease: "power2.out" }, 14.6);
+    for (let i = 0; i < 14; i++) {
+      tl.to("#ex-arm", { rotation: i % 2 ? -3 : 3, x: i * 1.5, svgOrigin: "880 870", duration: 0.12, ease: "sine.inOut" }, 14.65 + i * 0.12);
+    }
+    tl.to("#ex-arm", { rotation: 0, x: 0, duration: 0.2 }, 16.35);
+    tl.to("#ex-glint", { opacity: 1, x: 0, duration: 0.1 }, 16.6);
+    tl.to("#ex-glint", { opacity: 0, x: 14, duration: 0.2 }, 16.75);
+
+    // ---- L4: pupils to dots, both drops
+    tl.to("#st-pupils", { scale: 0.45, duration: 0.16, ease: "power3.out" }, 17.2);
+    tl.fromTo("#st-sweat-1", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.1, immediateRender: false }, L4 - 0.1);
+    tl.to("#st-sweat-1", { y: 80, duration: 1.4, ease: "power1.in" }, L4);
+    tl.fromTo("#st-sweat-2", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.1 }, L4 + 0.2);
+    tl.to("#st-sweat-2", { y: 70, duration: 1.3, ease: "power1.in" }, L4 + 0.3);
+
+    // ---- hook out, end card in
+    tl.fromTo("#hook-in", { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.2, ease: "power2.in" }, 3.45);
+    tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 0.94, duration: 0.3, ease: "power2.out" }, END);
+    tl.fromTo("#end-q", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, END + 0.15);
+    tl.fromTo("#end-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, END + 0.55);
+    window.__timelines["scene"] = tl;
+  </script>
+</template>

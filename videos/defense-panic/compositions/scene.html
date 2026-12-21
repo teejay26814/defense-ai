@@ -214,11 +214,11 @@
     </div>
     <div id="vignette"></div>
 
-    <div id="hook" class="clip" data-start="0" data-duration="2.7">
+    <div id="hook" class="clip" data-start="0" data-duration="3.7">
       <div id="hook-in" data-var-text="hook">POV: your defense is tomorrow</div>
     </div>
 
-    <div id="endcard" class="clip" data-start="10.4" data-duration="3.2">
+    <div id="endcard" class="clip" data-start="19.1" data-duration="3.1">
       <div id="end-bg"></div>
       <div id="end-text">
         <div id="end-q">If your defense was tomorrow, would you be ready?</div>
@@ -242,111 +242,126 @@
       g.appendChild(p);
     })();
 
-    const MOUTH = {"l1":[0,0.15,0.26,0.23,0.25,1,0.92,0.77,0.73,0.71,0.62,0.63,0.5,0.21,0,0,0.29,0.69,0.67,0.64,0.63,0.46,0.59,0.84,0.56,0.52,0.84,0.87,0.59,0.16,0.19,0.34,0.12,0.99,0.87,0.87,0.82,0.81,0.61,0.4,0.7,0.76,0.5,0.22,0.18,0.11,0.07,0.55,0.84,0.77,0.72,0.73,0.52,0.45,0.66,0.5,0.41,0.35,0.28,0.27,0.29,0.13,0.0,0,0,0,0],"l2":[0,0.12,0.44,0.04,0,0.24,0.67,1,1,1,0.86,0.47,0.17,0.2,0.08,0,0.01,0.19,0.24,0.12,0.29,0.38,0.18,0.09,0.1,0.33,0.18,0,0,0,0.17,0.3,0.37,0.39,0.36,0.31,0.25,0.21,0.15,0.21,0.14,0.1,0.01,0,0,0.12,0.22,0.1,0,0,0,0],"l3":[0,0.2,1,1,1,0.82,0.41,0.43,0.39,0.63,1,0.85,0.72,0.39,0.31,0.0,0,0.51,0.92,0.85,0.8,0.74,0.74,0.63,0.29,0,0,0,0.3,0.77,0.76,1,0.92,0.65,0.63,0.69,0.7,0.8,0.82,0.66,0.57,0.5,0.49,0.48,0.35,0.07,0,0,0,0,0,0,0,0,0.49,0.98,0.9,1,0.88,0.76,0.71,0.79,0.79,0.58,0.2,0,0.06,0.72,0.95,0.87,0.64,0.3,0.4,0.2,0.79,0.84,0.65,0.44,0.32,0.24,0,0.14,0.88,0.63,0.45,0.42,0.34,0.29,0.17,0.1,0,0,0,0],"l4":[0,0,0,0.32,0.63,0.88,0.45,0.5,0.44,1,0.48,0.75,0.59,0.16,0.04,0,0.04,0.19,1,0.84,0.76,0.71,0.29,0,0,0,0.24,0.29,0.15,0.07,0.05,0.15,0.15,0,0,0,0,0,0,0,0,0,0]};
+    const MOUTH = {"l1":[0,0,0,0.05,0.16,0.24,0.19,0.15,0.19,0.11,0,0.39,0.58,0.52,0.57,0.58,0.69,0.79,0.82,0.59,0.35,0.19,0.15,0.07,0.07,0.13,0.08,0.0,0.11,0.2,0.18,0.11,0.14,0.08,0.03,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.15,0.34,0.16,0.05,0.12,0.24,0.34,0.69,0.32,0.28,0.3,0.29,0.27,0.25,0.32,0.32,0.33,0.31,0.28,0.31,0.35,0.4,0.37,0.5,0.55,0.39,0.38,0.43,0.15,0.13,0.13,0,0.06,1,1,0.81,0.19,0.12,0.13,0.2,0.19,0.24,0.42,0.59,0.56,0.49,0.49,0.41,0.09,0,0,0.01,0.22,0.23,0.22,0.22,0.13,0.25,0.41,0.56,0.67,0.43,0.24,0.19,0.09,0.05,0.05,0.07,0.08,0.12,0.16,0.1,0.07,0.05,0.07,0.09,0.14,0.18,0.19,0.03,0,0,0,0,0.32,0.49,0.39,0.13,0.47,0.47,0.43,0.31,0.25,0.21,0.19,0.18,0.14,0.17,0.36,0.3,0.36,0.25,0.16,0.06,0.05,0.02,0,0.04,0.14,0.14,0.15,0.14,0.13,0.07,0.01,0.04,0.02,0,0.0,0,0,0,0,0,0,0,0,0],"l2":[0,0,0.4,0.99,0.21,0,0,0,0,0,0,0.05,0.24,0.13,0.06,0.24,0.7,0.77,0.8,0.81,0.92,0.84,0.59,0.46,0.3,0.16,0.14,0.15,0.18,0.2,0.15,0.14,0.04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.98,1,0,0,0,0.77,1,1,1,0.74,0.32,0.24,0.07,0,0.57,1,0.98,0.77,0.8,0.56,0.33,0.15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.46,0.64,0.74,0.63,0.21,0.15,0.39,0.19,0.52,1,0.53,0.11,0,0.02,0.05,0.1,0.06,0,0,0,0],"l3":[0,0,0.17,0.73,0.84,0.72,0.72,0.73,0.54,0.09,0,0,0.42,0.27,0.08,0.02,0.23,0.18,0.05,0.29,0.46,0.37,0.41,0.42,0.18,0,0,0.13,0.06,0,0.01,0.01,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.14,0.25,0.19,0.16,0.16,0.14,0.12,0.2,0.21,0.17,0.2,0.23,0.27,0.39,0.41,0.42,0.43,0.38,0.47,0.45,0.44,0.38,0.4,0.45,0.41,0.34,0.32,0.34,0.28,0.38,0.27,0.25,0.23,0.26,0.29,0.23,0.23,0.22,0.26,0.21,0.21,0.22,0.24,0.29,0.23,0.31,0.24,0.22,0.22,0.17,0.13,0.08,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.03,0.13,0.11,0.14,0.25,0.27,0.21,0.19,0.18,0.22,0.23,0.21,0.17,0.21,0.58,1,0.92,1,1,0.95,0.91,0.49,0.34,0.25,0.19,0.14,0.09,0.15,0.2,0.12,0.04,0.1,0.05,0.13,0.1,0.05,0.04,0.05,0.03,0.03,0.01,0,0,0,0,0,0,0,0,0,0,0,0.68,0.57,0.28,0.13,0.07,0.01,0,0.01,0.29,0.05,0,0,0,0.02,0,0.05,0.19,0.24,0.21,0.2,0.06,0,0.02,0.06,0,0],"l4":[0,0.01,0.03,0.49,0.58,0.56,0.69,0.71,0.56,0.31,0.12,0.09,0.1,0.29,0.15,0.07,0,0,0,0,0.04,0.1,0.08,0.3,1,1,0.59,0.07,0,0,0,0.32,0.11,0.14,0.16,0.08,0.23,0.7,0.31,0.23,0,0,0.07,0,0,0]};
     const tl = gsap.timeline({ paused: true });
 
-    // ---- camera: centre a world point (px,py) on screen point (540,760) at scale s
+    // line starts (s) — must match the <audio> starts in index.html
+    const L1 = 0.4, L2 = 6.35, L3 = 10.45, L4 = 17.35, END = 19.1;
+
+    // ---- camera: centre a world point (px,py) on screen point (540,sy) at scale s
     function shot(t, px, py, s, sy = 760) {
       tl.set("#cam", { x: 540 - px * s, y: sy - py * s, scale: s, transformOrigin: "0 0" }, t);
     }
     function push(t, dur, px, py, s, sy = 760) {
       tl.to("#cam", { x: 540 - px * s, y: sy - py * s, scale: s, duration: dur, ease: "sine.inOut" }, t);
     }
-    shot(0, 560, 930, 1.12, 960);
+    shot(0, 560, 930, 1.12, 960);              // wide: the room, the hook
     push(0, 0.38, 560, 930, 1.16, 960);
-    shot(0.38, 770, 760, 1.65, 830);          // examiner medium
-    push(0.38, 2.32, 770, 750, 1.78, 830);
-    shot(2.7, 300, 830, 1.7);            // student medium
-    push(2.7, 2.35, 300, 820, 1.85);
-    shot(5.05, 760, 720, 2.15, 740);     // examiner close, slow push
-    push(5.05, 3.5, 760, 720, 2.55, 740);
-    shot(8.55, 300, 790, 2.6, 740);      // student extreme close
-    push(8.55, 1.95, 300, 790, 2.85, 740);
-    // deterministic shake on the last line
+    shot(0.38, 770, 760, 1.65, 830);           // examiner medium
+    push(0.38, 3.3, 770, 750, 1.8, 830);
+    shot(3.7, 300, 830, 1.75);                 // student reaction: gulp
+    push(3.7, 1.1, 300, 820, 1.85);
+    shot(4.8, 770, 740, 1.95, 800);            // back to examiner for "survey?"
+    push(4.8, 1.38, 770, 740, 2.05, 800);
+    shot(6.2, 300, 830, 1.7);                  // student answers
+    push(6.2, 3.95, 300, 820, 1.9);
+    shot(10.25, 760, 720, 2.1, 740);           // examiner close, slow push
+    push(10.25, 3.7, 760, 720, 2.45, 740);
+    shot(13.95, 300, 800, 2.3, 740);           // student reaction in the pause
+    push(13.95, 0.55, 300, 800, 2.4, 740);
+    shot(14.5, 760, 740, 2.5, 760);            // examiner writes it down
+    push(14.5, 2.65, 760, 740, 2.7, 760);
+    shot(17.15, 300, 790, 2.6, 740);           // student extreme close
+    push(17.15, 1.95, 300, 790, 2.85, 740);
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
-    for (let t = 8.8; t < 10.3; t += 0.05) {
+    for (let t = L4; t < L4 + 1.5; t += 0.05) {
       tl.to("#world", { x: rnd() * 10, y: rnd() * 8, duration: 0.05, ease: "none" }, t);
     }
-    tl.to("#world", { x: 0, y: 0, duration: 0.1 }, 10.3);
+    tl.to("#world", { x: 0, y: 0, duration: 0.1 }, L4 + 1.5);
 
     // ---- base states
     tl.set("#ex-mouth", { scaleY: 0.18, svgOrigin: "760 774" }, 0);
     tl.set("#st-mouth", { scaleY: 0.18, svgOrigin: "300 838" }, 0);
     tl.set("#ex-eyes", { svgOrigin: "760 704" }, 0);
     tl.set("#st-eyes", { svgOrigin: "300 784" }, 0);
+    tl.set("#ex-glint", { opacity: 0, x: -14 }, 0);
 
     // ---- lip sync from the audio envelope (one set per video frame)
     function lips(sel, start, frames) {
       frames.forEach((m, i) => tl.set(sel, { scaleY: 0.18 + 0.82 * m }, start + i / 30));
       tl.set(sel, { scaleY: 0.18 }, start + frames.length / 30);
     }
-    lips("#ex-mouth", 0.4, MOUTH.l1);
-    lips("#st-mouth", 2.95, MOUTH.l2);
-    lips("#ex-mouth", 5.25, MOUTH.l3);
-    lips("#st-mouth", 8.8, MOUTH.l4);
+    lips("#ex-mouth", L1, MOUTH.l1);
+    lips("#st-mouth", L2, MOUTH.l2);
+    lips("#ex-mouth", L3, MOUTH.l3);
+    lips("#st-mouth", L4, MOUTH.l4);
 
     // ---- blinks (offset, never in unison)
     function blink(sel, t) {
       tl.to(sel, { scaleY: 0.08, duration: 0.06, ease: "power2.in" }, t);
       tl.to(sel, { scaleY: 1, duration: 0.09, ease: "power2.out" }, t + 0.06);
     }
-    [1.15, 3.35, 4.6, 6.2, 7.4].forEach((t) => blink("#st-eyes", t));
-    [1.9, 4.1, 8.1].forEach((t) => blink("#ex-eyes", t));
+    [1.15, 4.3, 7.2, 9.4, 12.6, 15.8].forEach((t) => blink("#st-eyes", t));
+    [2.2, 5.6, 11.6, 16.6].forEach((t) => blink("#ex-eyes", t));
 
-    // ---- idle life
-    tl.fromTo("#st-body", { scaleY: 1 }, { scaleY: 1.015, svgOrigin: "300 1160", duration: 0.9, ease: "sine.inOut", repeat: 11, yoyo: true }, 0);
-    tl.fromTo("#ex-torso", { scaleY: 1 }, { scaleY: 1.012, svgOrigin: "760 980", duration: 1.1, ease: "sine.inOut", repeat: 9, yoyo: true }, 0.3);
+    // ---- idle life (finite repeats)
+    tl.fromTo("#st-body", { scaleY: 1 }, { scaleY: 1.015, svgOrigin: "300 1160", duration: 0.9, ease: "sine.inOut", repeat: 21, yoyo: true }, 0);
+    tl.fromTo("#ex-torso", { scaleY: 1 }, { scaleY: 1.012, svgOrigin: "760 980", duration: 1.1, ease: "sine.inOut", repeat: 17, yoyo: true }, 0.3);
 
-    // ---- examiner asks (L1): stern brows down, look at student
-    tl.to("#ex-brow-l", { rotation: 8, y: 4, svgOrigin: "720 664", duration: 0.2, ease: "power2.out" }, 0.45);
-    tl.to("#ex-brow-r", { rotation: -8, y: 4, svgOrigin: "800 664", duration: 0.22, ease: "power2.out" }, 0.5);
-    tl.to(["#ex-pupil-l", "#ex-pupil-r"], { x: -5, duration: 0.25, ease: "power2.out" }, 0.6);
-    tl.to("#ex-head", { rotation: -3, svgOrigin: "760 800", duration: 0.5, ease: "sine.inOut" }, 0.7);
+    // ---- L1: examiner asks — stern brows, eyes on the student
+    tl.to("#ex-brow-l", { rotation: 8, y: 4, svgOrigin: "720 664", duration: 0.2, ease: "power2.out" }, L1 + 0.05);
+    tl.to("#ex-brow-r", { rotation: -8, y: 4, svgOrigin: "800 664", duration: 0.22, ease: "power2.out" }, L1 + 0.1);
+    tl.to(["#ex-pupil-l", "#ex-pupil-r"], { x: -5, duration: 0.25, ease: "power2.out" }, L1 + 0.2);
+    tl.to("#ex-head", { rotation: -3, svgOrigin: "760 800", duration: 0.5, ease: "sine.inOut" }, L1 + 0.3);
+    // student gulps in the reaction shot
+    tl.to("#st-brow-l", { rotation: -14, y: -6, svgOrigin: "262 734", duration: 0.18, ease: "power2.out" }, 3.75);
+    tl.to("#st-brow-r", { rotation: 14, y: -6, svgOrigin: "338 734", duration: 0.2, ease: "power2.out" }, 3.78);
+    tl.to("#st-pupils", { scale: 0.75, svgOrigin: "306 788", duration: 0.2, ease: "power2.out" }, 3.8);
+    tl.to("#st-head", { y: 8, duration: 0.14, ease: "power2.in" }, 4.1);
+    tl.to("#st-head", { y: 0, duration: 0.22, ease: "power2.out" }, 4.24);
 
-    // ---- student answers (L2): worried brows, small pupils, sweat, shrug
-    tl.to("#st-brow-l", { rotation: -14, y: -6, svgOrigin: "262 734", duration: 0.18, ease: "power2.out" }, 2.75);
-    tl.to("#st-brow-r", { rotation: 14, y: -6, svgOrigin: "338 734", duration: 0.2, ease: "power2.out" }, 2.78);
-    tl.to("#st-pupils", { scale: 0.75, svgOrigin: "306 788", duration: 0.2, ease: "power2.out" }, 2.8);
-    tl.to(["#st-pupil-l", "#st-pupil-r"], { x: 6, y: -3, duration: 0.25, ease: "power2.out" }, 2.85);
-    tl.to("#st-head", { rotation: 6, svgOrigin: "300 878", duration: 0.25, ease: "back.out(2)" }, 3.95);
-    tl.to("#st-body", { y: -10, duration: 0.18, ease: "power2.out" }, 4.05);
-    tl.to("#st-body", { y: 0, duration: 0.3, ease: "power2.inOut" }, 4.3);
-    tl.fromTo("#st-sweat-1", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.12 }, 3.3);
-    tl.to("#st-sweat-1", { y: 70, duration: 1.4, ease: "power1.in" }, 3.42);
-    tl.to("#st-sweat-1", { opacity: 0, duration: 0.15 }, 4.75);
+    // ---- L2: student answers — eyes slide away, sweat, weak shrug
+    tl.to(["#st-pupil-l", "#st-pupil-r"], { x: 6, y: -3, duration: 0.25, ease: "power2.out" }, L2 + 0.1);
+    tl.fromTo("#st-sweat-1", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.12 }, L2 + 0.4);
+    tl.to("#st-sweat-1", { y: 70, duration: 1.8, ease: "power1.in" }, L2 + 0.52);
+    tl.to("#st-sweat-1", { opacity: 0, duration: 0.15 }, L2 + 2.3);
+    tl.to("#st-head", { rotation: 6, svgOrigin: "300 878", duration: 0.25, ease: "back.out(2)" }, L2 + 3.1);
+    tl.to("#st-body", { y: -10, duration: 0.18, ease: "power2.out" }, L2 + 3.2);
+    tl.to("#st-body", { y: 0, duration: 0.3, ease: "power2.inOut" }, L2 + 3.45);
 
-    // ---- examiner (L3): one brow climbs, glasses glint, writes it down
-    tl.to("#ex-brow-r", { rotation: -18, y: -18, duration: 0.3, ease: "power3.out" }, 5.3);
-    tl.to("#ex-brow-l", { rotation: 4, y: 6, duration: 0.3, ease: "power3.out" }, 5.34);
-    tl.set("#ex-glint", { opacity: 0, x: -14 }, 5.5);
-    tl.to("#ex-glint", { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, 5.55);
-    tl.to("#ex-glint", { opacity: 0, x: 14, duration: 0.25, ease: "power2.in" }, 5.75);
-    tl.to("#ex-head", { rotation: 2, duration: 0.6, ease: "sine.inOut" }, 6.3);
-    tl.to(["#ex-pupil-l", "#ex-pupil-r"], { x: 3, y: 7, duration: 0.25, ease: "power2.out" }, 7.0);
-    for (let i = 0; i < 8; i++) {
-      tl.to("#ex-arm", { rotation: i % 2 ? -3 : 3, x: i * 2, svgOrigin: "880 870", duration: 0.12, ease: "sine.inOut" }, 7.05 + i * 0.12);
+    // ---- L3: one brow climbs, glasses glint, writes it down
+    tl.to("#ex-brow-r", { rotation: -18, y: -18, duration: 0.3, ease: "power3.out" }, L3 + 0.1);
+    tl.to("#ex-brow-l", { rotation: 4, y: 6, duration: 0.3, ease: "power3.out" }, L3 + 0.14);
+    tl.to("#ex-glint", { opacity: 1, x: 0, duration: 0.12, ease: "power2.out" }, L3 + 1.3);
+    tl.to("#ex-glint", { opacity: 0, x: 14, duration: 0.25, ease: "power2.in" }, L3 + 1.5);
+    tl.set("#ex-glint", { x: -14 }, L3 + 1.8);
+    tl.to("#ex-head", { rotation: 2, duration: 0.6, ease: "sine.inOut" }, L3 + 2.0);
+    // student, in the pause: pupils shrink
+    tl.to("#st-pupils", { scale: 0.6, duration: 0.15, ease: "power3.out" }, 14.0);
+    tl.to("#st-head", { rotation: 0, duration: 0.2 }, 14.0);
+    tl.to(["#st-pupil-l", "#st-pupil-r"], { x: 0, y: 0, duration: 0.16 }, 14.0);
+    // writing
+    tl.to(["#ex-pupil-l", "#ex-pupil-r"], { x: 3, y: 7, duration: 0.25, ease: "power2.out" }, 14.6);
+    for (let i = 0; i < 14; i++) {
+      tl.to("#ex-arm", { rotation: i % 2 ? -3 : 3, x: i * 1.5, svgOrigin: "880 870", duration: 0.12, ease: "sine.inOut" }, 14.65 + i * 0.12);
     }
-    tl.to("#ex-arm", { rotation: 0, x: 0, duration: 0.2 }, 8.05);
-    tl.set("#ex-glint", { opacity: 0, x: -14 }, 8.1);
-    tl.to("#ex-glint", { opacity: 1, x: 0, duration: 0.1 }, 8.15);
-    tl.to("#ex-glint", { opacity: 0, x: 14, duration: 0.2 }, 8.3);
+    tl.to("#ex-arm", { rotation: 0, x: 0, duration: 0.2 }, 16.35);
+    tl.to("#ex-glint", { opacity: 1, x: 0, duration: 0.1 }, 16.6);
+    tl.to("#ex-glint", { opacity: 0, x: 14, duration: 0.2 }, 16.75);
 
-    // ---- student (L4): pupils shrink to dots, both drops
-    tl.to("#st-pupils", { scale: 0.45, duration: 0.16, ease: "power3.out" }, 8.6);
-    tl.to("#st-head", { rotation: 0, duration: 0.2 }, 8.6);
-    tl.to(["#st-pupil-l", "#st-pupil-r"], { x: 0, y: 0, duration: 0.16 }, 8.6);
-    tl.fromTo("#st-sweat-1", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.1, immediateRender: false }, 8.7);
-    tl.to("#st-sweat-1", { y: 80, duration: 1.3, ease: "power1.in" }, 8.8);
-    tl.fromTo("#st-sweat-2", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.1 }, 9.0);
-    tl.to("#st-sweat-2", { y: 70, duration: 1.2, ease: "power1.in" }, 9.1);
+    // ---- L4: pupils to dots, both drops
+    tl.to("#st-pupils", { scale: 0.45, duration: 0.16, ease: "power3.out" }, 17.2);
+    tl.fromTo("#st-sweat-1", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.1, immediateRender: false }, L4 - 0.1);
+    tl.to("#st-sweat-1", { y: 80, duration: 1.4, ease: "power1.in" }, L4);
+    tl.fromTo("#st-sweat-2", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.1 }, L4 + 0.2);
+    tl.to("#st-sweat-2", { y: 70, duration: 1.3, ease: "power1.in" }, L4 + 0.3);
 
-    // ---- hook line out, end card in
-    tl.fromTo("#hook-in", { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.2, ease: "power2.in" }, 2.45);
-    tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 0.94, duration: 0.3, ease: "power2.out" }, 10.4);
-    tl.fromTo("#end-q", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 10.55);
-    tl.fromTo("#end-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 10.95);
-
+    // ---- hook out, end card in
+    tl.fromTo("#hook-in", { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.2, ease: "power2.in" }, 3.45);
+    tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 0.94, duration: 0.3, ease: "power2.out" }, END);
+    tl.fromTo("#end-q", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, END + 0.15);
+    tl.fromTo("#end-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, END + 0.55);
     window.__timelines["scene"] = tl;
   </script>
 </template>
