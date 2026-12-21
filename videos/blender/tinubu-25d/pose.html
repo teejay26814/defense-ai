@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tolu.js"></script>
+<style>html,body{margin:0;background:transparent}</style></head>
+<body><svg id="s" width="1040" height="1200" viewBox="-260 -175 520 600"></svg>
+<script>
+// one pose of the Tolu rig, chosen by the JSON in the URL hash
+const P = JSON.parse(decodeURIComponent(location.hash.slice(1) || "{}"));
+document.getElementById("s").innerHTML = toluRig("t");
+const show = (id, on) => { const e = document.getElementById(id); if (e) e.setAttribute("opacity", on ? 1 : 0); };
+const parts = { arm: ["point", "palm", "head"], brows: ["neutral", "up", "raised", "worried", "skeptic"],
+  eyes: ["open", "happy", "wide", "side", "squeeze"], mouth: ["talk", "smile", "o", "scream", "flat"] };
+const def = { arm: "none", brows: "neutral", eyes: "open", mouth: "talk" };
+for (const [part, list] of Object.entries(parts)) list.forEach((v) => show(`t-${part}-${v}`, (P[part] || def[part]) === v));
+show("t-hoh", P.arm === "head");
+show("t-wet", !!P.wet);
+if (P.scream) document.getElementById("t-mouth-scream").setAttribute("transform", `translate(0 54) scale(1 ${P.scream}) translate(0 -54)`);
+if (P.tear) { const t = document.getElementById("t-tear"); t.setAttribute("opacity", 1); t.setAttribute("transform", `translate(-62 ${P.tear[0]}) scale(${P.tear[1]}) translate(62 0)`); }
+</script></body></html>

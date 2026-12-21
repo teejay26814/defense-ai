@@ -1,0 +1,132 @@
+{
+ "smile": {
+  "mouth": "smile",
+  "eyes": "happy",
+  "brows": "up"
+ },
+ "wave": {
+  "mouth": "smile",
+  "eyes": "happy",
+  "brows": "up",
+  "arm": "palm"
+ },
+ "stare": {
+  "mouth": "flat",
+  "eyes": "wide",
+  "brows": "neutral"
+ },
+ "gasp": {
+  "mouth": "o",
+  "eyes": "wide",
+  "brows": "worried",
+  "wet": true
+ },
+ "after": {
+  "mouth": "o",
+  "eyes": "wide",
+  "brows": "worried",
+  "wet": true
+ },
+ "sq_palm_1": {
+  "mouth": "scream",
+  "scream": 0.45,
+  "eyes": "squeeze",
+  "brows": "worried",
+  "arm": "palm",
+  "wet": true
+ },
+ "wide_palm_1": {
+  "mouth": "scream",
+  "scream": 0.45,
+  "eyes": "wide",
+  "brows": "worried",
+  "arm": "palm",
+  "wet": true
+ },
+ "head_1": {
+  "mouth": "scream",
+  "scream": 0.45,
+  "eyes": "wide",
+  "brows": "worried",
+  "arm": "head",
+  "wet": true
+ },
+ "sq_palm_2": {
+  "mouth": "scream",
+  "scream": 0.75,
+  "eyes": "squeeze",
+  "brows": "worried",
+  "arm": "palm",
+  "wet": true
+ },
+ "wide_palm_2": {
+  "mouth": "scream",
+  "scream": 0.75,
+  "eyes": "wide",
+  "brows": "worried",
+  "arm": "palm",
+  "wet": true
+ },
+ "head_2": {
+  "mouth": "scream",
+  "scream": 0.75,
+  "eyes": "wide",
+  "brows": "worried",
+  "arm": "head",
+  "wet": true
+ },
+ "sq_palm_3": {
+  "mouth": "scream",
+  "scream": 1.05,
+  "eyes": "squeeze",
+  "brows": "worried",
+  "arm": "palm",
+  "wet": true
+ },
+ "wide_palm_3": {
+  "mouth": "scream",
+  "scream": 1.05,
+  "eyes": "wide",
+  "brows": "worried",
+  "arm": "palm",
+  "wet": true
+ },
+ "head_3": {
+  "mouth": "scream",
+  "scream": 1.05,
+  "eyes": "wide",
+  "brows": "worried",
+  "arm": "head",
+  "wet": true
+ },
+ "tear_0": {
+  "mouth": "o",
+  "eyes": "wide",
+  "brows": "worried",
+  "wet": true,
+  "tear": [
+   -18,
+   0.55
+  ]
+ },
+ "tear_1": {
+  "mouth": "o",
+  "eyes": "wide",
+  "brows": "worried",
+  "wet": true,
+  "tear": [
+   -6,
+   0.8
+  ]
+ },
+ "tear_2": {
+  "mouth": "o",
+  "eyes": "wide",
+  "brows": "worried",
+  "wet": true,
+  "tear": [
+   6,
+   1.0
+  ]
+ }
+}
