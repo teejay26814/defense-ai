@@ -104,9 +104,27 @@
 
   function arm(kind) {
     // right arm (viewer's left) does the gestures; the other rests out of frame
-    const sleeve = (d) => `
-      <path d="${d}" fill="none" stroke="${INK}" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="${d}" fill="none" stroke="${SHIRT}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />`;
+    // a jointed arm: upper arm and forearm as two straight segments with a real elbow,
+    // a crease on the inside of the bend, shading down one side, and a cuff at the wrist
+    const limb = (S, E, W) => {
+      const seg = (a, b) => `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+      const nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+      const off = (a, b, k) => { const n = nrm(a, b); return [[a[0] + n[0] * k, a[1] + n[1] * k], [b[0] + n[0] * k, b[1] + n[1] * k]]; };
+      const [u1, u2] = off(S, E, 13), [f1, f2] = off(E, W, 11);
+      const toward = (a, b, d) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [a[0] + (dx / l) * d, a[1] + (dy / l) * d]; };
+      const c1 = toward(E, S, 26), c2 = toward(E, W, 26);
+      const cuffA = toward(W, E, 22);
+      const cn = nrm(E, W);
+      return `
+        <path d="${seg(S, E)}" stroke="${INK}" stroke-width="64" stroke-linecap="round" />
+        <path d="${seg(E, W)}" stroke="${INK}" stroke-width="56" stroke-linecap="round" />
+        <path d="${seg(S, E)}" stroke="${SHIRT}" stroke-width="52" stroke-linecap="round" />
+        <path d="${seg(E, W)}" stroke="${SHIRT}" stroke-width="44" stroke-linecap="round" />
+        <path d="${seg(u1, u2)}" stroke="${SHIRT_SHADE}" stroke-width="12" stroke-linecap="round" />
+        <path d="${seg(f1, f2)}" stroke="${SHIRT_SHADE}" stroke-width="10" stroke-linecap="round" />
+        <path d="M${c1[0]} ${c1[1]} Q${E[0]} ${E[1]} ${c2[0]} ${c2[1]}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+        <path d="M${cuffA[0] + cn[0] * 22} ${cuffA[1] + cn[1] * 22} L${cuffA[0] - cn[0] * 22} ${cuffA[1] - cn[1] * 22}" stroke="${INK}" stroke-width="5" stroke-linecap="round" />`;
+    };
     const hand = (x, y, rot, pose) => {
       const fingers =
         pose === "point"
@@ -123,8 +141,12 @@
         <path d="M-24 8 Q-40 -6 -34 -24" fill="none" stroke="${SKIN}" stroke-width="7" stroke-linecap="round" />
       </g>`;
     };
-    if (kind === "point") return `<g class="arm">${sleeve("M-120 250 Q-190 230 -196 120")}${hand(-196, 92, -14, "point")}</g>`;
-    if (kind === "palm") return `<g class="arm">${sleeve("M-120 250 Q-200 250 -210 150")}${hand(-210, 124, -22, "palm")}</g>`;
+    if (kind === "head") {
+      const both = [-1, 1].map((d) => limb([118 * d, 240], [228 * d, 40], [92 * d, -98])).join("");
+      return `<g class="arm">${both}</g>`;
+    }
+    if (kind === "point") return `<g class="arm">${limb([-118, 240], [-228, 252], [-204, 132])}${hand(-200, 106, -10, "point")}</g>`;
+    if (kind === "palm") return `<g class="arm">${limb([-118, 240], [-235, 252], [-214, 142])}${hand(-210, 118, -12, "palm")}</g>`;
     return "";
   }
 
@@ -193,7 +215,7 @@
     return `
     <g id="${id}">
       ${body}
-      ${variants("arm", ["point", "palm"], "", (k) => arm(k))}
+      ${variants("arm", ["point", "palm", "head"], "", (k) => arm(k))}
       ${neck}
       <g id="${id}-head">
         ${headOpen.replace(/<g id="[^"]*-head">/, "")}
@@ -211,6 +233,12 @@
           <path d="M-62 -16 Q-50 4 -62 14 Q-74 4 -62 -16 Z" fill="#8fd3ff" stroke="${INK}" stroke-width="4" />
           <circle cx="-65" cy="4" r="3" fill="#ffffff" />
         </g>
+      </g>
+      <g id="${id}-hoh" opacity="0">
+        ${[-1, 1].map((d) => `<g transform="translate(${66 * d} -112) rotate(${-28 * d})">
+          <ellipse cx="0" cy="0" rx="36" ry="27" fill="${SKIN}" stroke="${INK}" stroke-width="5" />
+          ${[-14, 0, 14].map((fx) => `<path d="M${fx} -10 L${fx} 14" stroke="${SKIN_DARK}" stroke-width="4" stroke-linecap="round" />`).join("")}
+        </g>`).join("")}
       </g>
     </g>`;
   }

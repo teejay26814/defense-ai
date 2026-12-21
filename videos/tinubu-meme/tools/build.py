@@ -6,10 +6,17 @@ Inputs: assets/voice.wav (the scream take), assets/mouth.json (per-frame loudnes
 import json
 
 MOUTH = json.load(open("assets/mouth.json"))
+STEPS = json.load(open("assets/steps.json"))
 TOLU = open("assets/tolu.js").read()
-V = 0.5                      # the hum starts here
-S = 4.75                     # the scream take (take C) starts here
-END = 20.5
+V = 1.6                      # the hum starts here (while he walks)
+WALK_A_END, WALK_END = 1.4, 4.5   # feet shot, then the walk
+RICE = 5.5                   # the rice and its tag, on their own
+RISE = 7.6                   # the price starts climbing
+RISE_T = [0.0, 0.42, 0.78, 1.08, 1.33, 1.54, 1.72, 1.88]
+RISE_V = [28000, 31500, 36000, 42500, 51000, 63500, 78000, 98500]
+RISE_END = RISE + RISE_T[-1]
+FACE = 10.0                  # cut to his face
+S = FACE + 0.8 - 1.0         # take C starts so "Ehn?!" lands 0.8 s after the cut
 # beats from the waveform (seconds into the take)
 # beats inside take C, from its waveform
 GASP = S + 1.0                                   # "Ehn?!"
@@ -18,10 +25,9 @@ T1, T1_BU, T1_END = S + 2.85, S + 3.2, S + 4.25  # Tinubu 1
 T2, T2_BU, T2_END = S + 4.7, S + 5.35, S + 6.55  # Tinubu 2
 EGBA, EGBA_END = S + 7.0, S + 8.25               # "E gba mi o!"
 T3, T3_BU, T3_END = S + 8.6, S + 9.3, S + 11.0   # Tinubu 3, the long one
-STRIKE, SLAM = 3.6, 3.95                         # old price struck, new sticker slams
-FACE = 5.3                                       # cut to his face
 TEAR = T3_END + 0.55
 CARD = TEAR + 1.7
+END = round(CARD + 2.7, 2)
 
 HX, HY, HS = 330, 820, 1.6   # Tolu's head in world coordinates and scale
 
@@ -94,7 +100,7 @@ WORLD = f'''
   <rect x="-900" y="-600" width="2900" height="40" fill="#1d1d2b" opacity="0.08" />
 
   <!-- Tolu -->
-  <g id="tolu-place" transform="translate({HX} {HY}) scale({HS})"></g>
+  <g transform="translate({HX} {HY}) scale({HS})"><g id="tolu-slide"><g id="tolu-place"></g></g></g>
 
   <!-- counter -->
   <rect x="-300" y="1236" width="1700" height="56" rx="6" fill="#a56d43" stroke="#1d1d2b" stroke-width="6" />
@@ -112,7 +118,7 @@ WORLD = f'''
     <g id="tag" transform="translate(0 -30) rotate(-5 812 1150)">
       <rect x="682" y="1086" width="260" height="128" rx="10" fill="#ffffff" stroke="#1d1d2b" stroke-width="5" />
       <circle cx="702" cy="1108" r="7" fill="#1d1d2b" />
-      <text id="price" x="812" y="1176" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#10131f">N25,000</text>
+      <text id="price" x="812" y="1176" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#10131f">N28,000</text>
       <path id="price-strike" d="M700 1150 L924 1150" stroke="#e03131" stroke-width="12" stroke-linecap="round" stroke-dasharray="230" stroke-dashoffset="230" />
     </g>
     <g id="newtag" opacity="0">
@@ -124,17 +130,64 @@ WORLD = f'''
   </g></g>
 </svg>'''
 
+
+def walk_layers():
+    road = "".join(f'<rect x="{x}" y="0" width="14" height="70" rx="6" fill="#b08a5e" />' for x in [-200])
+    dashes = "".join(f'<rect x="530" y="{y}" width="20" height="90" rx="8" fill="#e9dcc2" />' for y in range(-400, 2200, 260))
+    pebbles = "".join(f'<circle cx="{(i * 397) % 1080}" cy="{(i * 263) % 2400 - 400}" r="{6 + (i * 7) % 9}" fill="#a8835a" />' for i in range(40))
+    legs = """
+      <g id="foot-l"><rect x="300" y="-200" width="150" height="1200" rx="40" fill="#24304f" stroke="#1d1d2b" stroke-width="8" />
+        <path d="M250 990 Q250 900 380 900 Q520 900 520 990 Q520 1060 380 1060 Q250 1060 250 990 Z" fill="#f5f7fb" stroke="#1d1d2b" stroke-width="8" />
+        <path d="M270 1010 L500 1010" stroke="#2557d6" stroke-width="14" stroke-linecap="round" /></g>
+      <g id="foot-r"><rect x="630" y="-200" width="150" height="1200" rx="40" fill="#24304f" stroke="#1d1d2b" stroke-width="8" />
+        <path d="M560 990 Q560 900 700 900 Q830 900 830 990 Q830 1060 700 1060 Q560 1060 560 990 Z" fill="#f5f7fb" stroke="#1d1d2b" stroke-width="8" />
+        <path d="M580 1010 L810 1010" stroke="#2557d6" stroke-width="14" stroke-linecap="round" /></g>"""
+    feet = f"""<div id="walk-a" class="clip layer" data-start="0" data-duration="{WALK_A_END}">
+      <svg data-layout-ignore width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;overflow:hidden">
+        <rect x="0" y="0" width="1080" height="1920" fill="#c8a77d" />
+        <g id="road-a">{pebbles}{dashes}</g>
+        <g transform="translate(0 480)">{legs}</g>
+      </svg></div>"""
+    stalls = "".join(
+        f'<g transform="translate({x} 0)"><path d="M-130 760 Q0 640 130 760 Z" fill="{c}" stroke="#1d1d2b" stroke-width="6" /><path d="M0 760 L0 900" stroke="#1d1d2b" stroke-width="7" />'
+        f'<rect x="-110" y="900" width="220" height="120" fill="#a56d43" stroke="#1d1d2b" stroke-width="6" /></g>'
+        for x, c in [(-40, "#e03131"), (230, "#ffd166"), (850, "#2b9348"), (1120, "#2557d6")])
+    walkb = f"""<div id="walk-b" class="clip layer" data-start="{WALK_A_END}" data-duration="{round(WALK_END - WALK_A_END, 2)}">
+      <svg data-layout-ignore width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;overflow:hidden">
+        <rect x="0" y="0" width="1080" height="1920" fill="#9fd0f5" />
+        <g id="street-bg">
+          <g fill="#cbb594" stroke="#1d1d2b" stroke-width="5"><rect x="-100" y="380" width="300" height="420" /><rect x="880" y="340" width="320" height="460" /><rect x="360" y="470" width="360" height="330" /></g>
+          <g fill="#7fa6c9"><rect x="-40" y="440" width="50" height="60" /><rect x="70" y="440" width="50" height="60" /><rect x="940" y="400" width="50" height="60" /><rect x="1050" y="400" width="50" height="60" /><rect x="420" y="520" width="50" height="60" /><rect x="600" y="520" width="50" height="60" /></g>
+          <rect x="-200" y="800" width="1500" height="1300" fill="#c8a77d" />
+          <path d="M420 800 L-200 1920 L1280 1920 L660 800 Z" fill="#b99467" />
+          {stalls}
+          <g fill="#4a3426" opacity="0.4"><circle cx="440" cy="830" r="20" /><rect x="420" y="848" width="40" height="70" rx="16" /><circle cx="680" cy="840" r="18" /><rect x="662" y="856" width="36" height="64" rx="14" /></g>
+        </g>
+        <g transform="translate(540 1250) scale(2)"><g id="walker-bob"><g id="walker-place"></g></g></g>
+        <g id="bubble" opacity="0">
+          <circle cx="600" cy="905" r="16" fill="#ffffff" stroke="#1d1d2b" stroke-width="5" />
+          <circle cx="650" cy="860" r="24" fill="#ffffff" stroke="#1d1d2b" stroke-width="5" />
+          <rect x="590" y="640" width="380" height="190" rx="95" fill="#ffffff" stroke="#1d1d2b" stroke-width="6" />
+          <text x="780" y="718" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="40" fill="#5b6785">Budget:</text>
+          <text x="780" y="790" text-anchor="middle" font-family="Archivo Black" font-size="62" fill="#2b9348">N28,000</text>
+        </g>
+      </svg></div>"""
+    return feet + walkb
+
 scene = f'''<template>
   <style>
     #root {{ position: absolute; inset: 0; overflow: hidden; background: #9fd0f5; }}
     #cam {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }}
     #world {{ position: absolute; left: 0; top: 0; overflow: visible; }}
+    .layer {{ position: absolute; inset: 0; overflow: hidden; }}
     #flash {{ position: absolute; inset: 0; background: #e03131; opacity: 0; pointer-events: none; }}
     .big {{ position: absolute; left: 120px; right: 192px; top: 300px; height: 260px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; }}
     .big span {{ display: inline-block; font-family: "Archivo Black", sans-serif; color: #ffffff; line-height: 1;
       -webkit-text-stroke: 18px #10131f; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(16, 19, 31, 0.5); }}
     .big.low {{ top: 1000px; height: 200px; }}
     #hook span {{ font-size: 64px; -webkit-text-stroke: 14px #10131f; }}
+    #say-budget span {{ font-size: 76px; color: #b5e48c; }}
+    #say-wait span {{ font-size: 96px; color: #ffffff; }}
     #say-ehn span {{ font-size: 120px; color: #ffd166; }}
     #say-haa span {{ font-size: 130px; color: #ffffff; }}
     #say-egba span {{ font-size: 100px; color: #ffd166; }}
@@ -151,9 +204,12 @@ scene = f'''<template>
   </style>
   <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
     <div id="cam">{WORLD}</div>
+    {walk_layers()}
     <div id="flash"></div>
 
-    <div id="hook" class="clip big" data-start="0" data-duration="2.5"><span>POV: you went to buy rice</span></div>
+    <div id="hook" class="clip big" data-start="0" data-duration="2.6"><span>POV: you have N28,000 for rice</span></div>
+    <div id="say-budget" class="clip big" data-start="{RICE + 0.3}" data-duration="1.8"><span>Exactly my budget!</span></div>
+    <div id="say-wait" class="clip big" data-start="{RISE + 0.5}" data-duration="{round(RISE_END - RISE - 0.5, 2)}"><span>Wait...</span></div>
     <div id="say-hum" class="clip big low" data-start="{V + 0.1}" data-duration="1.6"><span>mm-hmm-mm</span></div>
     <div id="say-ehn" class="clip big" data-start="{GASP}" data-duration="{round(HAA - GASP, 2)}"><span>EHN?!</span></div>
     <div id="say-haa" class="clip big" data-start="{HAA}" data-duration="{round(T1 - HAA, 2)}"><span>HÁÀ!</span></div>
@@ -171,14 +227,16 @@ scene = f'''<template>
     {TOLU}
     document.getElementById("tolu-place").innerHTML = toluRig("tolu");
     const MOUTH = {json.dumps(MOUTH, separators=(",", ":"))};
+    const STEPS = {json.dumps(STEPS)};
     const tl = gsap.timeline({{ paused: true }});
 
     // ---- camera: centre world point (px,py) on screen (540,sy) at scale s
     function shot(t, px, py, s, sy = 900) {{ tl.set("#cam", {{ x: 540 - px * s, y: sy - py * s, scale: s, transformOrigin: "0 0" }}, t); }}
     function push(t, d, px, py, s, sy = 900) {{ tl.to("#cam", {{ x: 540 - px * s, y: sy - py * s, scale: s, duration: d, ease: "sine.inOut" }}, t); }}
-    shot(0, 540, 1010, 1.0, 960);  push(0, 2.5, 540, 1010, 1.06, 960);           // the stall: Tolu left, rice right
-    shot(2.5, 872, 1170, 2.0, 960); push(2.5, {round(FACE - 2.5, 2)}, 872, 1170, 2.2, 960); // the rice and its price, on its own
-    tl.fromTo("#world", {{ y: 0 }}, {{ y: -18, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {SLAM});
+    shot(0, 540, 1010, 1.0, 960);
+    shot({WALK_END}, 540, 1010, 1.0, 960); push({WALK_END}, {round(RICE - WALK_END, 2)}, 540, 1010, 1.05, 960); // he arrives at the stall
+    shot({RICE}, 872, 1170, 2.0, 960); push({RICE}, {round(FACE - RICE, 2)}, 872, 1170, 2.3, 960);              // the rice and its tag
+    tl.fromTo("#world", {{ y: 0 }}, {{ y: -18, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {RISE_END});
     shot({FACE}, {HX}, {HY}, 1.75, 860); push({FACE}, {round(T1 - FACE, 2)}, {HX}, {HY}, 1.95, 860);     // his face
     shot({T1}, {HX}, {HY + 60}, 1.35, 980); push({T1}, {round(T2 - T1, 2)}, {HX}, {HY + 60}, 1.5, 980);  // Tinubu 1
     shot({T2}, {HX}, {HY + 30}, 1.9, 940);  push({T2}, {round(EGBA - T2, 2)}, {HX}, {HY + 30}, 2.05, 940); // Tinubu 2
@@ -200,10 +258,38 @@ scene = f'''<template>
       tl.to("#flash", {{ opacity: 0, duration: 0.35, ease: "power2.out" }}, t + 0.06);
     }});
 
-    // ---- the price: old one struck out, new sticker slams on
-    tl.to("#price-strike", {{ strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }}, {STRIKE});
-    tl.set("#newtag", {{ opacity: 1 }}, {SLAM});
-    tl.fromTo("#newtag", {{ scale: 2.2, rotation: -12, svgOrigin: "830 1236" }}, {{ scale: 1, rotation: 0, svgOrigin: "830 1236", duration: 0.14, ease: "power3.in", immediateRender: false }}, {SLAM});
+    // ---- the price: exactly his budget... then it climbs, one tick at a time
+    const RT = {RISE_T}, RV = {RISE_V};
+    const clock = {{ t: 0 }};
+    tl.fromTo(clock, {{ t: 0 }}, {{ t: RT[RT.length - 1], duration: RT[RT.length - 1], ease: "none", onUpdate: () => {{
+      let k = 0; while (k + 1 < RT.length && clock.t >= RT[k + 1]) k++;
+      const el = document.getElementById("price");
+      el.textContent = "N" + RV[k].toLocaleString("en-US");
+      el.setAttribute("fill", k === RT.length - 1 ? "#e03131" : "#10131f");
+    }} }}, {RISE});
+    RT.slice(1).forEach((t, k) => tl.fromTo("#tag", {{ y: 0 }}, {{ y: -10 - k * 2, duration: 0.05, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {RISE} + t));
+    tl.fromTo("#tag", {{ scale: 1 }}, {{ scale: 1.15, svgOrigin: "812 1150", duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }}, {RISE_END});
+
+    // ---- the walk: feet first, then Tolu walking toward us, humming
+    tl.fromTo("#road-a", {{ y: 0 }}, {{ y: 520, duration: {WALK_A_END}, ease: "none" }}, 0);
+    [0.25, 0.71, 1.17].forEach((t, i) => {{
+      const f = i % 2 ? "#foot-r" : "#foot-l";
+      tl.fromTo(f, {{ y: 0, scale: 1 }}, {{ y: -60, scale: 1.06, transformOrigin: "50% 100%", duration: 0.2, ease: "power2.out", immediateRender: false }}, t - 0.2);
+      tl.to(f, {{ y: 0, scale: 1, duration: 0.12, ease: "power2.in" }}, t);
+    }});
+    document.getElementById("walker-place").innerHTML = toluRig("walker");
+    ["mouth-talk", "eyes-open", "brows-neutral"].forEach((k) => tl.set("#walker-" + k, {{ opacity: 0 }}, 0));
+    ["mouth-smile", "eyes-happy", "brows-up"].forEach((k) => tl.set("#walker-" + k, {{ opacity: 1 }}, 0));
+    tl.fromTo("#street-bg", {{ scale: 1 }}, {{ scale: 1.14, transformOrigin: "50% 45%", duration: {round(WALK_END - WALK_A_END, 2)}, ease: "none" }}, {WALK_A_END});
+    STEPS.filter((t) => t > {WALK_A_END} && t < {WALK_END}).forEach((t, i) => {{
+      tl.fromTo("#walker-bob", {{ y: 0 }}, {{ y: 8, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }}, t - 0.06);
+      tl.to("#walker-head", {{ rotation: i % 2 ? -3 : 3, transformOrigin: "50% 100%", duration: 0.4, ease: "sine.inOut" }}, t - 0.06);
+    }});
+    tl.fromTo("#bubble", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, transformOrigin: "30% 100%", duration: 0.25, ease: "back.out(2)" }}, 2.4);
+
+    // ---- he walks into the stall shot and stops at the counter
+    tl.fromTo("#tolu-slide", {{ x: -350 }}, {{ x: 0, duration: 0.85, ease: "power2.out", immediateRender: false }}, {WALK_END});
+    STEPS.filter((t) => t > {WALK_END}).forEach((t) => tl.fromTo("#tolu-head", {{ y: 0 }}, {{ y: 10, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }}, t - 0.05));
 
     // ---- base states
     tl.set("#tolu-mouth-talk", {{ opacity: 0 }}, 0);
@@ -218,8 +304,7 @@ scene = f'''<template>
       tl.set(`#tolu-${{part}}-${{to}}`, {{ opacity: 1 }}, t);
     }}
     // humming: happy head bob
-    for (let i = 0; i < 4; i++) tl.to("#tolu-head", {{ rotation: i % 2 ? -4 : 4, transformOrigin: "50% 100%", duration: 0.35, ease: "sine.inOut" }}, {V} + i * 0.35);
-    tl.to("#tolu-head", {{ rotation: 0, duration: 0.2 }}, {V} + 1.45);
+
 
     // he sees the price: smile drops, eyes go wide, brows knot, eyes well up
     swap("eyes", "happy", "wide", {FACE}); swap("mouth", "smile", "flat", {FACE}); swap("brows", "up", "neutral", {FACE});
@@ -240,6 +325,8 @@ scene = f'''<template>
     swap("eyes", "squeeze", "wide", {T1_END}); swap("eyes", "wide", "squeeze", {T2});
     swap("eyes", "squeeze", "wide", {T2_END}); swap("eyes", "wide", "squeeze", {T3});
     tl.fromTo("#tolu-head", {{ rotation: 0 }}, {{ rotation: 5, transformOrigin: "50% 100%", duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }}, {EGBA});
+    tl.set("#tolu-arm-palm", {{ opacity: 0 }}, {EGBA}); tl.set(["#tolu-arm-head", "#tolu-hoh"], {{ opacity: 1 }}, {EGBA});
+    tl.set(["#tolu-arm-head", "#tolu-hoh"], {{ opacity: 0 }}, {T3}); tl.set("#tolu-arm-palm", {{ opacity: 1 }}, {T3});
     tl.set("#tolu-mouth-scream", {{ transformOrigin: "50% 0%" }}, 0);
     MOUTH.forEach((m, i) => {{
       const t = {S} + i / 30;
@@ -292,8 +379,9 @@ index = f'''<!doctype html>
         data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <audio id="hum" class="clip" src="assets/hum.wav" data-start="{V}" data-duration="1.95" data-track-index="1" data-volume="1"></audio>
       <audio id="scream" class="clip" src="assets/scream.wav" data-start="{S}" data-duration="11.28" data-track-index="1" data-volume="1"></audio>
-      <audio id="sfx-whoosh" class="clip" src="assets/sfx/whoosh-short.wav" data-start="{round(STRIKE - 0.12, 2)}" data-duration="0.57" data-track-index="2" data-volume="0.8"></audio>
-      <audio id="sfx-pop" class="clip" src="assets/sfx/pop.wav" data-start="{round(SLAM + 0.14 - 0.1, 2)}" data-duration="0.72" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-steps" class="clip" src="assets/sfx/steps.wav" data-start="0" data-duration="5.4" data-track-index="2" data-volume="1"></audio>
+      <audio id="sfx-ticks" class="clip" src="assets/sfx/ticks.wav" data-start="{RISE}" data-duration="{round(RISE_T[-1] + 0.5, 2)}" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="sfx-pop" class="clip" src="assets/sfx/pop.wav" data-start="{round(RISE_END - 0.1, 2)}" data-duration="0.72" data-track-index="2" data-volume="1"></audio>
       <audio id="sfx-riser" class="clip" src="assets/sfx/riser.wav" data-start="{round(CARD - 1.4, 2)}" data-duration="1.5" data-media-start="2.07" data-fade-in="0.3" data-track-index="3" data-volume="0.9"></audio>
       <audio id="sfx-impact" class="clip" src="assets/sfx/impact-bass-1.wav" data-start="{round(CARD + 0.1 + 0.25 - 0.05, 2)}" data-duration="2.12" data-track-index="2" data-volume="1.2"></audio>
     </div>
