@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/scene.js"></script>
+    <style>
+      @font-face { font-family: "Atk"; font-weight: 700; src: url("assets/fonts/AtkinsonHyperlegibleNext-700.woff2") format("woff2"); }
+      @font-face { font-family: "Atk"; font-weight: 400; src: url("assets/fonts/AtkinsonHyperlegibleNext-400.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #04040c; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Atk", sans-serif; }
+      #stage { position: absolute; inset: 0; display: block; }
+      #tx { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+      #msg { position: absolute; left: 100px; top: 196px; width: 880px; padding: 24px 40px 28px; border-radius: 34px; background: #ffffff; border: 7px solid #120d1c; color: #120d1c; transform-origin: 78% 100%; }
+      #msg b { display: block; font-size: 38px; color: #11714a; line-height: 1.2; }
+      #msg p { font-size: 56px; font-weight: 700; line-height: 1.14; margin-top: 6px; }
+      #msg span { position: absolute; right: 40px; top: 27px; font-size: 34px; color: #55505f; }
+      .dark { position: absolute; left: 90px; width: 900px; text-align: center; color: #f4f6ff; font-weight: 700; opacity: 0; }
+      #line { top: 1010px; font-size: 76px; }
+      #ask { text-wrap: balance; top: 800px; font-size: 92px; line-height: 1.12; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+      <div id="shot" class="clip" data-start="0" data-duration="16" data-track-index="0" data-layout-allow-overflow>
+        <canvas id="stage" width="1080" height="1920"></canvas>
+        <div id="tx" data-layout-ignore><img id="tx-room" src="assets/layers/room.jpg" alt="" /><img id="tx-body" src="assets/layers/body.jpg" alt="" /><img id="tx-masks" src="assets/layers/masks.png" alt="" /><img id="tx-eyes-cam" src="assets/layers/eyes-cam.jpg" alt="" /><img id="tx-eyes-shock" src="assets/layers/eyes-shock.jpg" alt="" /><img id="tx-face-base" src="assets/layers/face-base.jpg" alt="" /><img id="tx-face-half" src="assets/layers/face-half.jpg" alt="" /><img id="tx-face-closed" src="assets/layers/face-closed.jpg" alt="" /><img id="tx-face-shock" src="assets/layers/face-shock.jpg" alt="" /><img id="tx-face-cam" src="assets/layers/face-cam.jpg" alt="" /><img id="tx-face-up" src="assets/layers/face-up.jpg" alt="" /><img id="tx-face-shutup" src="assets/layers/face-shutup.jpg" alt="" /></div>
+        <div id="msg"><b>Course Rep</b><span>2:07 am</span><p>Defense is no longer Friday. It's TODAY, 9am.</p></div>
+        <div id="line" class="dark">God, abeg.</div>
+        <div id="ask" class="dark">If your defense was today, would you be ready?</div>
+      </div>
+      <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="16" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      const T = window.TWOAM, msg = document.getElementById("msg");
+      window.TWOAM_UI = (t) => {
+        const a = Math.max(0, Math.min(1, (t - T.buzz - 0.15) / 0.24)), o = Math.max(0, Math.min(1, (t - T.cam + 0.12) / 0.12));
+        const e = 1 - Math.pow(1 - a, 3);
+        msg.style.opacity = a * (1 - o);
+        msg.style.transform = `translateY(${(1 - e) * 60}px) scale(${0.86 + 0.14 * e})`;
+      };
+      const say = document.getElementById("line"), ask = document.getElementById("ask"), ui = window.TWOAM_UI;
+      window.TWOAM_UI = (t) => {
+        ui(t);
+        say.style.opacity = t > 10.6 && t < T.shut + 0.3 ? 1 : 0;
+        const k = Math.max(0, Math.min(1, (t - T.shut - 0.75) / 0.35));
+        ask.style.opacity = k; ask.style.transform = `translateY(${(1 - k) * 16}px)`;
+      };
+      const scene = window.makeScene(document.getElementById("stage"));
+      let now = 0;
+      window.__draw = (t) => { now = t; scene.draw(t); window.TWOAM_UI(t); };
+      scene.ready.then(() => window.__draw(now));
+      const clock = { t: 0 }, tl = gsap.timeline({ paused: true });
+      tl.to(clock, { t: 16, duration: 16, ease: "none", onUpdate: () => window.__draw(clock.t) }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
