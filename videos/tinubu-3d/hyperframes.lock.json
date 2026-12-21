@@ -1,0 +1,10 @@
+{
+  "assets/render.js": "8f760b8e57ce54107a2dcec7969550411272e4a95dce8e549026b0e2fe947c9f",
+  "assets/scene.js": "91ed24421f28fb9cf2264fdc36a1a3dff3c10bb15b701a7b966f67ca43e370be",
+  "assets/vendor/README.md": "35d70532a3add67ded0bcd8bfe60a166c192d4f5f7952dceb82781edfc5c3af8",
+  "assets/vendor/three-gpu-pathtracer.LICENSE.txt": "2df239f3787d174fbd6ead7bc4c748bee526564aa2e67315afcae47e15552e00",
+  "assets/vendor/three-mesh-bvh.LICENSE.txt": "b106ef6198a9862ed2b5b873e944ecf3583c631a84a7462d400ecc1910ce7fee",
+  "assets/vendor/three-path-tracer.min.js": "a247cb7f88eff8b1d423a2892e5ca27c7d03d83939fe0ca6fa9a11c7f9f21fc9",
+  "assets/vendor/three.LICENSE.txt": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+  "index.html": "ef6748477b5073c4bbaaca21082139f5d87b43052cff7c819362a501cf02f3ca"
+}
