@@ -43,7 +43,7 @@ put(chase, np.sin(2*np.pi*np.cumsum(140 + 260*s**2)/SR) * s**2 * (1 + .5*np.sin(
 # slow motion: everything sucked away, heartbeat and single drops remain
 chase *= np.interp(T, [0, SLOW, SLOW + .07, NOTE, NOTE + .35, END], [1, 1, .035, .05, .3, .22])
 def low(t, f, d, v):
-    n = int(.8 * SR); s = np.arange(n) / SR; put(over, np.sin(2*np.pi*(f*s + .5*(1 - np.exp(-s/.03)))) * env(n, .004, d), t, v)
+    n = int(.8 * SR); s = np.arange(n) / SR; put(over, np.tanh(3*np.sin(2*np.pi*(f*s + .5*(1 - np.exp(-s/.03))))) * env(n, .004, d), t, v * .5)  # harmonics, so phones can play it
 low(SLOW, 44, .3, .8)
 t = SLOW + .3
 while t < NOTE - .15: low(t, 60, .1, .6); low(t + .17, 52, .09, .42); t += .62
