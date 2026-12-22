@@ -9,7 +9,7 @@ L=[("01-sade",SADE+"Begin calm and flat: ","Last Saturday, I served jollof rice 
 ("03-sade",SADE+"A little bitter: ","He told me he was in Abuja. For work."),
 ("04-mc",MC,"Everybody, on your feet! The groom is here!"),
 ("05-sade",SADE+"Almost a whisper, voice starting to break: ","That's Femi. That's my Femi."),
-("06-guest",GUEST+"Shocked shout: ","Ah! My lace!"),
+("06-guest",GUEST+"Surprised and annoyed, because food fell on her dress: ","Ah! My lace!"),
 ("07-mc",MC+"Suddenly confused, slower: ","Ah-ah! Groom, why have you stopped dancing?")]
 CAST={"sade":("Sulafat",),"guest":("Gacrux",),"mc":("Fenrir",)}
 def go(j):
@@ -23,5 +23,5 @@ def go(j):
         except Exception as e: err=repr(e)
     return name,voice,err
 jobs=[(n,v,s,t) for n,s,t in L for v in CAST[n.split("-")[1]] if not os.path.exists(f"{OUT}/{n}-{v}.wav")]
-with cf.ThreadPoolExecutor(2) as ex:
+with cf.ThreadPoolExecutor(3) as ex:
     for r in ex.map(go,jobs): print(*r)
