@@ -72,7 +72,7 @@ def wid(i):
     if len(s) < 2048 or ENV[min(i, len(ENV) - 1)] < .05: return .5
     f = np.abs(np.fft.rfft(s*np.hanning(2048))); q = np.fft.rfftfreq(2048, 1/Y.SR); k = q < 5000; return float(np.clip(((f[k]*q[k]).sum()/(f[k].sum() + 1e-6) - 600)/1400, 0, 1))
 CAP = []                                                          # captions: a few words at a time, never across a sentence, never one lonely word
-for ws in Y.W:
+for ws in ([w for w in q if w[0].strip(".")] for q in Y.W):
     S_ = [[]]
     for w in ws: S_[-1].append(w); S_.append([]) if w[0][-1] in ".?!" else None
     S_ = [q for q in S_ if q]; k = 0
