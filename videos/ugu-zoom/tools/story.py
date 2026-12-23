@@ -1,10 +1,10 @@
 """When everything happens: her voice, tidied and laid end to end, and how wide the view is at every moment."""
 import os, wave, numpy as np; from scipy.interpolate import PchipInterpolator; from voice import L
-HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000; FPS = 30; TEMPO = 1.10; import subprocess
-def load(i):                                                      # trim the ends, shorten long silences, speed up a touch
+HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000; FPS = 30; import subprocess
+def load(i):                                                      # trim the ends, shorten long silences
     w = wave.open(f"{HERE}/../voice/{i + 1:02d}.wav"); a = np.frombuffer(w.readframes(-1), np.int16).astype(np.float32)/32768; n = 480; e = np.sqrt((a[:len(a)//n*n].reshape(-1, n)**2).mean(1)); on = np.where(e > .012)[0]; keep = 20 if i == 8 else 13; out = []; q = 0; f = on[0]
     for k in range(on[0], on[-1] + 3): q = 0 if k < len(e) and e[k] > .012 else q + 1; out.append(a[k*n:(k+1)*n]) if q <= keep else None
-    a = np.concatenate(out); r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", "24000", "-ac", "1", "-i", "-", "-af", f"atempo={TEMPO},highpass=f=90,acompressor=threshold=.12:ratio=2.5:attack=8:release=120:makeup=1.6", "-ar", str(SR), "-f", "f32le", "-"], input=a.tobytes(), capture_output=True, check=True); a = np.frombuffer(r.stdout, np.float32).copy(); a *= .115/np.sqrt((a[np.abs(a) > .02]**2).mean()); return np.tanh(a*1.1)/1.1
+    a = np.concatenate(out); r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", "24000", "-ac", "1", "-i", "-", "-af", f"highpass=f=90,acompressor=threshold=.12:ratio=2.5:attack=8:release=120:makeup=1.6", "-ar", str(SR), "-f", "f32le", "-"], input=a.tobytes(), capture_output=True, check=True); a = np.frombuffer(r.stdout, np.float32).copy(); a *= .115/np.sqrt((a[np.abs(a) > .02]**2).mean()); return np.tanh(a*1.1)/1.1
 V = [load(i) for i in range(12)]; D = [len(a)/SR for a in V]
 GAP = [.30, .20, .20, .25, .25, .22, .22, .25, .55, 1.55, .35, 1.5]; t = .35; ST = []
 for d, g in zip(D, GAP): ST.append(t); t += d + g

@@ -1,14 +1,10 @@
-"""Bends the tune of single words gently, because Nigerian words carry their meaning in high and low tones.
-python tones.py IN.wav OUT.wav  t:hz,t:hz,...  [t:hz,...]     each list is one smooth curve through those points (seconds:pitch); everything else keeps its own tune.  x1.3@1.58-1.93 makes that stretch 1.3 times longer"""
-import sys, numpy as np, parselmouth as pm; from parselmouth.praat import call; from scipy.interpolate import PchipInterpolator
-s = pm.Sound(sys.argv[1]); m = call(s, "To Manipulation", .005, 90, 600); t = call(m, "Extract pitch tier")
-d = call(m, "Extract duration tier")
+"""Sets the tune of single words, because Nigerian words carry their meaning in high and low tones. Works on the untouched recording, so nothing gets doubled.
+python tones.py TAKE.wav OUT.wav  t:hz,t:hz,...  [t:hz,...]     each list is one smooth curve (seconds:pitch); only those stretches are rebuilt, the rest is the original sound"""
+import sys, wave, numpy as np, warnings; warnings.filterwarnings("ignore"); import pyworld as pw; from scipy.interpolate import PchipInterpolator
+w = wave.open(sys.argv[1]); sr = w.getframerate(); x = np.frombuffer(w.readframes(-1), np.int16).astype(np.float64)/32768; out = x.copy()
 for c in sys.argv[3:]:
-    if c[0] == "x": g, r = c[1:].split("@"); a, b = map(float, r.split("-")); [call(d, "Add point", x, v) for x, v in ((a - .01, 1), (a, float(g)), (b, float(g)), (b + .01, 1))]; continue
-    k = [tuple(map(float, q.split(":"))) for q in c.split(",")]; a, b = k[0][0], k[-1][0]; f = PchipInterpolator(*zip(*k)); call(t, "Remove points between", a, b); [call(t, "Add point", x, float(f(x))) for x in np.arange(a, b + .001, .01)]
-call([m, t], "Replace pitch tier"); call([m, d], "Replace duration tier"); call(m, "Get resynthesis (overlap-add)").save(sys.argv[2], "WAV")
-# Used on the cut lines:
-# 01: .60:384,.68:330,.76:300,.90:300,1.06:292 1.46:236,1.55:230,1.62:270,1.75:272,1.81:217,1.93:215,2.0:214,2.10:198 6.66:204,6.80:236,6.87:238,7.03:200,7.20:176
-# 06: .06:385,.14:405,.28:335,.36:295,.46:250
-# 11: 1.16:228,1.23:250,1.28:244,1.42:212,1.55:200
-# mummy is mi-do in solfa: hold 272, then hold 216 (four semitones down)
+    k = [tuple(map(float, q.split(":"))) for q in c.split(",")]; a, b = k[0][0], k[-1][0]; o = max(0, int((a - .4)*sr)); y = x[o:int((b + .4)*sr)]; f, t = pw.harvest(y, sr, f0_floor=100, f0_ceil=600, frame_period=2.5); f = pw.stonemask(y, f, t, sr); sp = pw.cheaptrick(y, f, t, sr); ap = pw.d4c(y, f, t, sr); g = t + o/sr; m = (g >= a) & (g <= b); f2 = f.copy(); f2[m & (f > 0)] = PchipInterpolator(*zip(*k))(g[m & (f > 0)])
+    z = pw.synthesize(f2, sp, ap, sr, 2.5)[:len(y)]; z = np.pad(z, (0, len(y) - len(z))); i, j = int(a*sr) - o, int(b*sr) - o; r = int(.012*sr); e = np.zeros(len(y)); e[i:j] = 1; e = np.convolve(e, np.hanning(2*r + 1)/np.hanning(2*r + 1).sum(), "same"); z *= np.sqrt((y[i:j]**2).mean()/max(1e-9, (z[i:j]**2).mean())); out[o:o + len(y)] = y*(1 - e) + z*e
+w = wave.open(sys.argv[2], "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(out, -1, 1)*32767).astype(np.int16).tobytes()); w.close()
+# Used on voice/whole-take.wav: .80:250,.90:248,1.0:246,1.17:244 1.58:200,1.68:200,1.73:228,1.87:229,1.93:184,2.05:182,2.12:181,2.22:172 6.77:172,6.91:198,6.98:200,7.14:168,7.31:149 33.16:300,33.24:310,33.38:258,33.46:228,33.58:195 60.01:180,60.08:196,60.13:192,60.27:166,60.40:157
+#   ugu = high high; mummy = mi do in solfa (four semitones apart, both held); inside = up, down
