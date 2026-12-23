@@ -1,7 +1,11 @@
-"""Sets the tune of single words, because Nigerian words carry their meaning in high and low tones.
-python tones.py IN.wav OUT.wav start end hz [start end hz ...]     each stretch (seconds) is held level at that pitch, with short slides in and out"""
-import sys, parselmouth as pm; from parselmouth.praat import call
-s = pm.Sound(sys.argv[1]); m = call(s, "To Manipulation", .005, 90, 600); t = call(m, "Extract pitch tier"); n = list(map(float, sys.argv[3:]))
-for a, b, hz in zip(n[::3], n[1::3], n[2::3]): call(t, "Remove points between", a, b); [call(t, "Add point", a + (b - a)*k/6, hz*(1 + .012*(1 - abs(k - 3)/3))) for k in range(7)]
-call([m, t], "Replace pitch tier"); o = call(m, "Get resynthesis (overlap-add)"); o.save(sys.argv[2], "WAV")
-# Line 1 was corrected with:  .66 .82 325  .84 1.08 325  (ugu: high, high)   1.60 1.77 300  1.80 1.92 205  1.95 2.10 215  (mummy will: high, low, middle)
+"""Bends the tune of single words gently, because Nigerian words carry their meaning in high and low tones.
+python tones.py IN.wav OUT.wav  t:hz,t:hz,...  [t:hz,...]     each list is one smooth curve through those points (seconds:pitch); everything else keeps its own tune"""
+import sys, numpy as np, parselmouth as pm; from parselmouth.praat import call; from scipy.interpolate import PchipInterpolator
+s = pm.Sound(sys.argv[1]); m = call(s, "To Manipulation", .005, 90, 600); t = call(m, "Extract pitch tier")
+for c in sys.argv[3:]:
+    k = [tuple(map(float, q.split(":"))) for q in c.split(",")]; a, b = k[0][0], k[-1][0]; f = PchipInterpolator(*zip(*k)); call(t, "Remove points between", a, b); [call(t, "Add point", x, float(f(x))) for x in np.arange(a, b + .001, .01)]
+call([m, t], "Replace pitch tier"); call(m, "Get resynthesis (overlap-add)").save(sys.argv[2], "WAV")
+# Used on the cut lines:
+# 01: .60:384,.68:330,.76:300,.90:300,1.06:292 1.46:242,1.60:250,1.70:272,1.80:255,1.88:225,2.0:215,2.10:195 6.66:204,6.80:236,6.87:238,7.03:200,7.20:176
+# 06: .06:385,.14:405,.28:335,.36:295,.46:250
+# 11: 1.16:228,1.23:250,1.28:244,1.42:212,1.55:200
