@@ -1,5 +1,5 @@
 """Joins the pictures into one unbroken zoom and draws the girl, captions and scale bar on top.
-python film.py PICTURES OUT.mp4 WIDTH [--part i n] [--at t1 t2 ... (saves stills into the folder OUT)]"""
+python film.py PICTURES OUT.mp4 WIDTH [--part i n] [--at t1 t2 ... (saves stills into the folder OUT)]   or   python film.py PICTURES FOLDER WIDTH --save (keeps finished pictures, which can be used as PICTURES later)"""
 import sys, os, glob, math, subprocess, numpy as np, cv2, cairo; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "../../lagoon/tools")]
 import story as Y; from story import FPS; from girl import girl, bubble; from grade import read
 PIC, OUT, W0 = sys.argv[1], sys.argv[2], int(sys.argv[3]); H0 = W0*16//9; cv2.setNumThreads(1); ss = lambda x, a, b: (lambda q: q*q*(3 - 2*q))(min(1, max(0, (x - a)/(b - a)))); lg = math.log10
@@ -11,11 +11,12 @@ KIND = {"plant": (1, 1.9, 1.35), "skin": (1e-3, 1.9, 1.35), "cell": (4e-7, 0, 1.
 _c = {}
 def pic(p):                                                       # keep only the last few pictures in memory
     if p not in _c:
-        k = os.path.basename(p).split("_")[0]; q = KIND.get(k, KIND["plant"]); _c[p] = tone(read(p), *q[1:])
+        k = os.path.basename(p).split("_")[0]; q = KIND.get(k, KIND["plant"]); _c[p] = cv2.imread(p).astype(np.float32)/255 if p.endswith(".jpg") else tone(read(p), *q[1:])   # .jpg = already finished with "save"
         while len(_c) > 14: _c.pop(next(iter(_c)))
     else: _c[p] = _c.pop(p)
     return _c[p]
-SETS = {k: sorted((float(p.rsplit("_", 1)[1][:-4])*u, p) for p in glob.glob(f"{PIC}/{k}_*.exr") if not p.endswith("part.exr"))[::-1] for k, (u, _, _) in KIND.items()}; CRANE = sorted(glob.glob(f"{PIC}/crane*.exr"))
+SETS = {k: sorted((float(p.rsplit("_", 1)[1][:-4])*u, p) for p in glob.glob(f"{PIC}/{k}_*.*") if not p.endswith("part.exr"))[::-1] for k, (u, _, _) in KIND.items()}; CRANE = sorted(glob.glob(f"{PIC}/crane*.*"))
+if "--save" in sys.argv: os.makedirs(OUT, exist_ok=True); [cv2.imwrite(f"{OUT}/{os.path.basename(p)[:-4]}.jpg", pic(p)*255, [cv2.IMWRITE_JPEG_QUALITY, 95]) for p in CRANE + [q for v in SETS.values() for _, q in v]]; sys.exit()   # keep finished pictures
 _m = {}
 def feather(h, w):
     if (h, w) not in _m: y, x = np.mgrid[0:h, 0:w]; d = np.minimum(np.minimum(x, w - 1 - x)/w, np.minimum(y, h - 1 - y)/w); q = np.clip((d - .012)/.17, 0, 1); _m[h, w] = (q*q*(3 - 2*q)).astype(np.float32)
@@ -60,7 +61,7 @@ def clouds(u):                                                    # layers of cl
     return col, cov
 def world(t):
     if t <= Y.HOME: return inside(Y.width(t), t), Y.width(t)
-    if t < Y.SKYT + .45: f = min(len(CRANE) - 1.001, (t - Y.HOME)/Y.CR*len(CRANE)); i = int(f); a = pic(CRANE[i]); b = pic(CRANE[min(i + 1, len(CRANE) - 1)]); im = cv2.resize(cv2.addWeighted(a, 1 - f + i, b, f - i, 0), (W0, H0), interpolation=cv2.INTER_CUBIC); im = lay(im, 1/(1 + max(0, t - Y.SKYT)*.25) if t < Y.SKYT else 1, 0)
+    if t < Y.SKYT + .45: im = cv2.resize(pic(CRANE[min(len(CRANE) - 1, max(0, round((t - Y.HOME)/Y.CR*len(CRANE))))]), (W0, H0), interpolation=cv2.INTER_CUBIC); im = lay(im, 1/(1 + max(0, t - Y.SKYT)*.25) if t < Y.SKYT else 1, 0)
     ew = lambda t: 10**(lg(1.25e6) + (lg(17.5e6) - lg(1.25e6))*(1 - (1 - min(1, max(0, (t - Y.SKYT - .45)/3.6)))**2.2) + .012*max(0, t - Y.SKYT - 4))
     if t >= Y.SKYT + .45: im = level("earth", ew(t), .03*math.sin(t*.3))
     u = (t - Y.SKYT + .35)/1.55
