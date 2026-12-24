@@ -46,3 +46,9 @@ overlap with the `/simplify` command and the existing commit conventions.
 They are one `cp` away in the source repo if any of that changes. Installing all
 twenty-four would mostly add noise, and a skill that never fires is worse than absent because
 it makes the list harder to scan.
+
+## Video skills
+
+| Skill | Why it is here |
+| --- | --- |
+| `paper-collage-film` | Our own notes on making cut-paper films in code, learned from a public guide by @aygramm_. For the videos in `videos/`, not the app. |
