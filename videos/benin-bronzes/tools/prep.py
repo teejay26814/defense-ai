@@ -19,14 +19,17 @@ def dots(g, cell=7., ang=45, soft=1.6):
     th = .5 + .25*(np.cos(2*u) + np.cos(2*v)); return np.clip((g - (1 - th))*cell/soft + .5, 0, 1)
 def save(n, rgb, a): Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(a, 0, 1)*255]).astype(np.uint8)).save(f'{TX}/{n}.png', compress_level=3)
 def sm(m, s): return cv2.GaussianBlur(m.astype(np.float32), (0, 0), s)
-def ragged(m, amp, s, seed): h, w = m.shape; d = cv2.distanceTransform((m > .5).astype(np.uint8), 2, 5) - cv2.distanceTransform((m <= .5).astype(np.uint8), 2, 5); return d + (noise(h, w, s, seed, 5) - .5)*2*amp
+def ragged(m, amp, s, seed, solid=False):
+    h, w = m.shape
+    if solid: c, _ = cv2.findContours(m.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m = np.zeros((h, w), np.uint8); cv2.drawContours(m, [max(c, key=cv2.contourArea)], -1, 1, -1)
+    d = cv2.distanceTransform((m > .5).astype(np.uint8), 2, 5) - cv2.distanceTransform((m <= .5).astype(np.uint8), 2, 5); return d + (noise(h, w, s, seed, 5) - .5)*2*amp
 def ss(d): return np.clip(d + .5, 0, 1)
 def torn_rect(h, w, amp=16, seed=3, pad=26):
     m = np.zeros((h, w), np.float32); m[pad:-pad, pad:-pad] = 1; return ragged(m, amp, 60, seed)
-def snip(mask, grow, step):
+def snip(mask, grow, step, all_=False):
     """straight scissor cuts round a mask"""
     m = (sm(mask, grow*.5) > .5).astype(np.uint8); m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*grow + 1,)*2)); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); o = np.zeros_like(m)
-    c = max(cs, key=cv2.contourArea); cv2.fillPoly(o, [cv2.approxPolyDP(c, step, True)], 1); return sm(cv2.dilate(o, np.ones((3, 3))), .8)
+    [cv2.fillPoly(o, [cv2.approxPolyDP(c, step, True)], 1) for c in (cs if all_ else [max(cs, key=cv2.contourArea)])]; return sm(cv2.dilate(o, np.ones((3, 3))), .8)
 
 if 'head' in PART:
     im = cv2.imread(f'{DL}/head_cle.jpg'); im = im[420:2860, 420:2230]; h, w = im.shape[:2]; k = 1500/h; im = cv2.resize(im, (int(w*k), 1500), interpolation=cv2.INTER_AREA); h, w = im.shape[:2]
@@ -42,7 +45,7 @@ if 'head' in PART:
     sheet = pp*(1 - ink) + INK*ink
     x = np.clip(rgb/255., 0, 1)**.66; l = x.mean(2, keepdims=True); x = l + (x - l)*1.02; x = np.clip((x - .10)*1.42, 0, 1)*np.array([1.17, .97, .70]); col = np.clip(x, 0, 1)*255*(.93 + .14*noise(H, Wd, 4, 9, 2)[..., None])
     A = sm(F, 1.0)[..., None]; sheet = sheet*(1 - A) + col*A
-    d = ragged(sm(cv2.morphologyEx(cv2.copyMakeBorder(cv2.dilate(F, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45))), 200, 200, 200, 200, cv2.BORDER_CONSTANT, value=0), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (181, 181)))[200:-200, 200:-200], 9) > .5, 15, 70, 21); np.save(f'{TX}/tear.npy', d.astype(np.float32)); edge = torn_rect(H, Wd, 5, 8, 9)
+    d = ragged(sm(cv2.morphologyEx(cv2.copyMakeBorder(cv2.dilate(F, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))), 200, 200, 200, 200, cv2.BORDER_CONSTANT, value=0), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61)))[200:-200, 200:-200], 7) > .5, 9, 60, 21, True); np.save(f'{TX}/tear.npy', d.astype(np.float32)); edge = torn_rect(H, Wd, 5, 8, 9)
     save('sheet', sheet, ss(edge)); save('piece', sheet, ss(d + 30))
     core = np.clip((np.minimum(-d, 60) - 0)/1.0, 0, 1)*np.clip(1 - (-d - 13 - 12*noise(H, Wd, 30, 33))/3, 0, 1); sh = sheet*(1 - core[..., None]) + paper(H, Wd, np.array([250, 247, 240.]), 40)*core[..., None]; save('sheethole', sh, ss(edge)*ss(-d))
     save('back', paper(H, Wd, np.array([246, 241, 229.]), 50), ss(d + 30)); print('head', H, Wd)

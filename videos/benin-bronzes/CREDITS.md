@@ -5,6 +5,13 @@
 | Bronze head (stands in for the one in the story, which is a different head) | Ancestral Commemorative Head (uhunmwun-elao), Cleveland Museum of Art 1938.6 | CC0 |
 | Hand | Arm of Eve, Albrecht Durer, 1507, Cleveland Museum of Art 1965.470 | CC0 |
 | Man watching | Study of a man with hands in his pockets, Cleveland Museum of Art 2020.260 | CC0 |
+| Auctioneer and crowd (a French print, not the 1957 sale) | The Auction House: The Auctioneer, after Honore Daumier, 1863, Cleveland Museum of Art 1921.1480 | CC0 |
+| Treasures from Benin | Cleveland Museum of Art 1999.1, 1953.425 (plaques), 1938.5 and 1998.85 (staffs), 1968.284 (tusk), 1973.221 (hen), 1975.188 (hand coil) | CC0 |
+| The king in exile | Ovonramwen Nogbaisi with his two wives in Calabar, c1912 (cut from the group), Wikimedia Commons, photographer unknown | Public domain |
+| The palace after the attack | Interior of Oba's compound burnt during siege of Benin City, 1897, Reginald Kerr Granville, Wikimedia Commons | Public domain |
+| The university in Aberdeen | Marischal College, Aberdeen, Photochrom Print Collection (Library of Congress), Wikimedia Commons | Public domain |
+| Palace, walking party, soldiers | Drawn in `tools/prep2.py`. The palace is an artist's impression from old descriptions | Ours |
+| Sale tags | Props. The lot numbers are made up | Ours |
 | Newspapers | Set in type by `tools/prep.py` from our own script. Props, not real 1897 newspapers | Ours |
 | Paper sounds and music | Made in `tools/sound.py` | Ours |
 | Voice | Computer voice | |
@@ -13,6 +20,7 @@ The colours of the head are brightened so it glows against the newsprint. Say in
 
 # Making it
 
-`prep.py DOWNLOADS TEXTURES` cuts the pieces, `sound.py VOICE OUT.wav` makes the sound, and
+`prep.py DOWNLOADS TEXTURES` and `prep2.py DOWNLOADS2 TEXTURES` cut the pieces, `sound.py VOICE OUT.wav` makes the sound, and
 `node render.cjs TEXTURES THREE_BUILD OUT.mp4 FROM TO WIDTH SAMPLES` draws frames (`film.js` holds every movement).
+`PAGE=board` with `stills` draws the storyboard (`board.js`, pictures 1 and 3 to 12).
 Look at moments first: `node render.cjs TEXTURES THREE_BUILD OUT_DIR stills 405 6 2.6 11.05`.
