@@ -2,14 +2,15 @@
 import sys, json, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
-voice, out = sys.argv[1:3]; J = json.load(open(voice + '.json')); C, CUT = J['C'], J['CUT']; SR, D = 48000, J['END']; N = int(SR*D); R = np.random.default_rng(5); fx = np.zeros((N + SR*4, 2)); mu = np.zeros((N + SR*4, 2))
+voice, out = sys.argv[1:3]; J = json.load(open(voice + '.json')); C, CUT = J['C'], J['CUT']; K = J['K']; SR, D = 48000, J['END']*K; N = int(SR*D); R = np.random.default_rng(5); fx = np.zeros((N + SR*4, 2)); mu = np.zeros((N + SR*4, 2))
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, min(hi, 23000)], 'band', fs=SR, output='sos'), x)
-def add(b, x, t, g=1., pan=0.): i = int(t*SR); b[i:i + len(x), 0] += x*g*np.cos((pan + 1)*np.pi/4)*1.41; b[i:i + len(x), 1] += x*g*np.sin((pan + 1)*np.pi/4)*1.41
+# times are the drawn times; add() and the long sounds stretch by K
+def add(b, x, t, g=1., pan=0.): i = int(t*K*SR); b[i:i + len(x), 0] += x*g*np.cos((pan + 1)*np.pi/4)*1.41; b[i:i + len(x), 1] += x*g*np.sin((pan + 1)*np.pi/4)*1.41
 tt = lambda d: np.arange(int(d*SR))/SR
 def slap(g=1., big=0): t = tt(.35); return g*(bp(R.standard_normal(len(t)), 700, 7000)*np.exp(-t*85)*.9 + bp(R.standard_normal(len(t)), 140, 900)*np.exp(-t*38)*1.5 + (.6 + big)*np.sin(2*np.pi*(92 - 30*big)*t)*np.exp(-t*(26 - 9*big)))
-def whoosh(d, lo=300, hi=3500): t = tt(d); return bp(R.standard_normal(len(t)), lo, hi)*np.sin(np.pi*t/d)**2
+def whoosh(d, lo=300, hi=3500): d *= K; t = tt(d); return bp(R.standard_normal(len(t)), lo, hi)*np.sin(np.pi*t/d)**2
 def rip(d): # many tiny snaps, getting denser, over a tearing hiss
-    t = tt(d); x = np.zeros(len(t)); n = int(620*d)
+    d *= K; t = tt(d); x = np.zeros(len(t)); n = int(620*d)
     for k in np.sort(R.random(n)**.8*len(t)).astype(int): m = min(len(t) - k, 150); x[k:k + m] += R.standard_normal(m)*np.exp(-np.arange(m)/(14 + 40*R.random()))*R.random()**2*2.2
     e = np.minimum(1, t/.02)*np.minimum(1, (d - t)/.03)*(.55 + .45*np.sin(np.pi*t/d)); return (bp(x, 900, 13000) + .32*bp(R.standard_normal(len(t)), 1800, 11000) + .5*bp(x, 250, 1400))*e
 def ks(m, d=.9, damp=.986): # plucked string
@@ -22,7 +23,7 @@ def drum(f=62, d=.9, g=1., tone=.5): t = tt(d); return g*(np.sin(2*np.pi*(f*t + 
 def udu(f, g=1.): t = tt(.5); return g*np.sin(2*np.pi*(f*t + f*.35*(1 - np.exp(-t*12))/12))*np.exp(-t*9)
 def tap(g=1.): t = tt(.12); return g*bp(R.standard_normal(len(t)), 1500, 8000)*np.exp(-t*70)
 def kal(m, d=1.6): t = tt(d); f = 440*2**((m - 69)/12); return (np.sin(2*np.pi*f*t)*np.exp(-t*3.2) + .28*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*9) + .12*np.sin(2*np.pi*f*5.4*t)*np.exp(-t*20))*np.minimum(1, t/.002)     # thumb piano
-def pad(ms, d, g=1., a=.8, r=1.2, bright=5): t = tt(d); x = sum(np.sin(2*np.pi*440*2**((m - 69 + c)/12)*h*t + m*h + .15*np.sin(2*np.pi*4.6*t + m))/h**1.7 for m in ms for h in range(1, bright) for c in (-.05, .05)); return g*x/len(ms)/2*np.clip(np.minimum(t/a, (d - t)/r), 0, 1)
+def pad(ms, d, g=1., a=.8, r=1.2, bright=5): d, a, r = d*K, a*K, r*K; t = tt(d); x = sum(np.sin(2*np.pi*440*2**((m - 69 + c)/12)*h*t + m*h + .15*np.sin(2*np.pi*4.6*t + m))/h**1.7 for m in ms for h in range(1, bright) for c in (-.05, .05)); return g*x/len(ms)/2*np.clip(np.minimum(t/a, (d - t)/r), 0, 1)
 def bell(f=523, d=1.6): t = tt(d); return sum(np.sin(2*np.pi*f*q*t)*np.exp(-t*k)*a for q, k, a in ((1, 2.2, .5), (2.7, 3.4, .3), (5.33, 5, .2), (8.8, 8, .1)))*np.minimum(1, t/.004)
 def boom(d=2.6): t = tt(d); return np.sin(2*np.pi*(34*t + 46*(1 - np.exp(-t*9))/9))*np.exp(-t*1.7) + .5*bp(R.standard_normal(len(t)), 60, 420)*np.exp(-t*7)
 def letters(ts, g=.42): [add(fx, slap(.8 + .2*R.random()), t, g, -.5 + i/max(1, len(ts) - 1)) for i, t in enumerate(ts)]
@@ -110,12 +111,15 @@ while t < end:
 # ten: the wall
 for i in range(1, 8): add(fx, slap(.8, .3), C['since'] + (C['home2'] + .2 - C['since'])*i/7, .34, .5*np.sin(i*2)); 
 t0 = C['since'] + 1.9; add(mu, pad([38, 45, 50], C['some'] - t0, 1, 2.2, .6, 7), t0, .26); [add(fx, slap(1.1, .9), C['nine'] - .02 + i*.08, .55, -.5 + .33*i) for i in range(4)]; add(fx, boom(2.2), C['nine'], .55); [add(mu, drum(50, .8), q, .30) for q in np.arange(t0 + .2, C['some'] - .2, .72)]
-add(fx, whoosh(.6, 250, 2000), C['some'] - .1, .22); L = C['left']; d = L - C['some'] + .3; n = tt(d); add(mu, bp(R.standard_normal(len(n)), 90, 700)*(n/d)**2.2, C['some'], .55); add(mu, pad([38, 39, 45, 50], d, 1, d*.9, .12, 7), C['some'], .30)
+add(fx, whoosh(.6, 250, 2000), C['some'] - .1, .22); L = C['left']; d = L - C['some'] + .3; n = tt(d*K); add(mu, bp(R.standard_normal(len(n)), 90, 700)*(n/d/K)**2.2, C['some'], .55); add(mu, pad([38, 39, 45, 50], d, 1, d*.9, .12, 7), C['some'], .30)
 add(fx, boom(3.0), L + .30, .50); add(mu, udu(66), L + .3, .5); add(mu, pad([38, 45, 50, 53], 2.9, 1, .25, 2.0, 5), L + .3, .24); [add(mu, kal(m, 2.8), L + .3 + q*.36, .24 - .02*q, -.3 + .15*q) for q, m in enumerate((74, 69, 65, 62, 50))]
 
 ir = R.standard_normal((int(.5*SR), 2))*np.exp(-tt(.5)*11)[:, None]; fx = fx[:N]; mu = mu[:N]; wet = np.stack([fftconvolve((fx + mu)[:, c], ir[:, c])[:N] for c in (0, 1)], 1); wet *= .20*np.abs(fx).max()/np.abs(wet).max()
-env = np.convolve(np.abs(vo), np.ones(6000)/6000, 'same'); talk = np.clip(env*14, 0, 1)[:, None]; bed = mu*.78*(1 - .62*talk) + fx*.62*(1 - .50*talk) + wet*.5
-o = vo[:, None]*1.12 + bed; o *= np.clip((D - np.arange(N)/SR)/.5, 0, 1)[:, None]
-g = np.minimum(1, .80/np.maximum(np.abs(o).max(1), 1e-6)); from_ = int(.004*SR); from scipy.ndimage import minimum_filter1d, uniform_filter1d
-g = uniform_filter1d(minimum_filter1d(g, from_*2 + 1), from_*2 + 1); o *= g[:, None]; wavfile.write(out, SR, (np.clip(o, -.86, .86)*32767).astype(np.int16)); rms = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
+def lim(x, top, ms): w = int(ms*SR/1000)*2 + 1; g = np.minimum(1, top/np.maximum(np.abs(x).max(1), 1e-6)); return x*uniform_filter1d(minimum_filter1d(g, w), w)[:, None]
+# the voice leads. Effects may never pass .15, or .042 while he speaks (his own peaks are about .6); music sits under both
+from scipy.ndimage import maximum_filter1d
+talk = uniform_filter1d((maximum_filter1d(uniform_filter1d(np.abs(vo), 2400), 14400) > .012).astype(float), 7200)[:, None]      # 1 from just before he speaks until just after
+bed = lim(fx*.34 + wet*.25, .15, 6)*(1 - .72*talk) + lim(mu*.50, .14, 20)*(1 - .70*talk)
+o = vo[:, None]*1.12 + bed; o *= np.clip((D - np.arange(N)/SR)/.5, 0, 1)[:, None]; o = lim(o, .78, 4); wavfile.write(out, SR, (np.clip(o, -.82, .82)*32767).astype(np.int16)); rms = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 print('voice/bed', ' '.join(f'{i}:{rms(vo[i*SR:(i + 1)*SR]):.0f}/{rms(bed[i*SR:(i + 1)*SR]):.0f}' for i in range(int(D))), 'peak', round(np.abs(o).max(), 2))

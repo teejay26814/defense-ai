@@ -23,6 +23,7 @@ The colours of the head are brightened so it glows against the newsprint. Say in
 1. `prep.py DOWNLOADS TEXTURES` and `prep2.py DOWNLOADS2 TEXTURES` cut the pieces.
 2. `voice.py TAKE.wav VOICE.wav cues.js` places each phrase in the film and writes down when the important words fall.
 3. `score.py VOICE.wav MIX.wav` makes every sound and note, on the same times.
+   Times in the code are drawn times. The finished film plays the same frames at 25 a second instead of 30 (`K = 1.2` in `voice.py`), so the voice can be slower without redrawing: `ffmpeg -i drawn.mp4 -i MIX.wav -vf "setpts=N/(25*TB)" -r 25 ...`
 4. `node render.cjs TEXTURES THREE_BUILD OUT.mp4 FROM TO WIDTH SAMPLES` draws frames. `engine.js` is the paper, `film.js` the first
    scene, `scenes.js` the other nine, `main.js` puts them together.
 
