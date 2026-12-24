@@ -3,7 +3,7 @@ import * as T from '/three/three.module.js';
 const Q = new URLSearchParams(location.search), W = +Q.get('w') || 540, H = Math.round(W*16/9);
 const R = new T.WebGLRenderer({ preserveDrawingBuffer: true, antialias: false }); R.setSize(W, H); document.body.append(R.domElement);
 R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
-export const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, W/H, .05, 60);
+export const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, W/H, .05, 160);
 const sun = new T.DirectionalLight(0xfff6ea, 3.1); sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 5, bottom: -5, near: .5, far: 24 }); sun.shadow.bias = -.0009; sun.shadow.normalBias = .004;
 scene.add(sun, sun.target, new T.HemisphereLight(0xdfe6ee, 0x9a8468, 1.15)); scene.background = new T.Color(0x141110);
 
@@ -32,7 +32,10 @@ export const key = (t, K) => { let i = 0; while (i < K.length - 2 && t > K[i + 1
 const v = new T.Vector3();
 let view = () => [0, 0, 10.3, 0, 0, 0], pose = () => {};
 // view(t) gives camera x y z, the point it looks at, the depth that is sharp, a shake and a tilt
-export const start = (p, w) => { pose = p; view = w; window.ready = true; };
+export const start = (p, w, e) => { pose = p; view = w; each = e || each; window.ready = true; };
+let each = () => {}; const aim = [0, 0, 1];
+// the light follows the picture: x, y, and how many times wider than normal its shadows reach
+export const light = (x = 0, y = 0, k = 1) => { if (aim[2] !== k) { const c = sun.shadow.camera; Object.assign(c, { left: -4*k, right: 4*k, top: 5*k, bottom: -5*k, near: .5*k, far: 24*k }); c.updateProjectionMatrix(); sun.shadow.normalBias = .004*k; } aim[0] = x; aim[1] = y; aim[2] = k; };
 function setcam(t, lx, ly, jx, jy) {
   const [x, y, z, ax, ay, f, sh = 0, roll = 0] = view(t);
   cam.position.set(x + sh*.6, y + sh, z); cam.up.set(roll, 1, 0); cam.lookAt(ax + sh*.6, ay + sh, 0); cam.updateMatrixWorld(); const d = Math.max(.3, v.set(ax, ay, f).applyMatrix4(cam.matrixWorldInverse.copy(cam.matrixWorld).invert()).z*-1);
@@ -50,10 +53,18 @@ window.renderAt = (t, n = 8) => {
   for (let i = 0; i < n; i++) {
     const r = Math.sqrt((i + .5)/n), a = a0 + i*2.39996, tt = t + ((i*5 % n) + .5)/n*.5/30, b = a0 + i*2.39996*1.7, q = Math.sqrt((i*3 % n + .5)/n);
     setcam(tt, Math.cos(a)*r*.085, Math.sin(a)*r*.085, hal(i + 1, 2) - .5, hal(i + 1, 3) - .5);
-    sun.position.set(-3.6 + .62*q*Math.cos(b), 4.9 + .62*q*Math.sin(b), 7.2); R.setRenderTarget(one); R.setClearColor(0x141110, 1); R.clear(); R.render(scene, cam);
+    each(tt); sun.target.position.set(aim[0], aim[1], 0); sun.position.set(aim[0] + (-3.6 + .62*q*Math.cos(b))*aim[2], aim[1] + (4.9 + .62*q*Math.sin(b))*aim[2], 7.2*aim[2]); R.setRenderTarget(one); R.setClearColor(0x141110, 1); R.clear(); R.render(scene, cam);
     mesh.material = add; add.uniforms.k.value = 1/n; R.setRenderTarget(sum); R.render(quad, qc);
   }
   mesh.material = fin; fin.uniforms.s.value = (Math.round(t*30)*7.31) % 100; R.setRenderTarget(null); R.render(quad, qc);
 };
 window.grab = (q = .96) => R.domElement.toDataURL('image/jpeg', q).split(',')[1];
+// ---- ways for paper to arrive
+export const cal = (o, x, y, z, r = 0) => { o.userData.home = [x, y, z, r]; return o; };
+export function slap(o, t, t0, from = 1.9) { const [x, y, z, r] = o.userData.home, s = step(t), k = seg(s, t0 - .20, t0); o.visible = s >= t0 - .20; const u = 1 - k*k, q = s > t0 ? .06*Math.exp(-(s - t0)*14)*Math.cos((s - t0)*30) : 0; return put(o, x + u*.35, y + u*.55, z + u*from, r + u*.55 + q, u*.55, -u*.35); }
+// stands up like a pop-up book, hinged at its foot; down = the time it is knocked flat again
+export function popup(o, t, t0, d = .34, down = 1e9) { const [x, y, z, r] = o.userData.home, h = o.userData.h/2, s = step(t), k = seg(s, t0, t0 + d), q = s > t0 + d ? .16*Math.exp(-(s - t0 - d)*7)*Math.cos((s - t0 - d)*17) - 0 : 0; let a = 1.5*(1 - ease(k)) + (k === 1 ? q - .16*Math.exp(-(s - t0 - d)*7)*.0 : 0); const f = seg(s, down, down + .34); a -= f*f*1.5; o.visible = s >= t0 && s < down + .5; return put(o, x, y - h + h*Math.cos(a), z + h*Math.sin(a), r, a); }
+export function fall(o, t, t0, i = 0) { const f = step(t) - t0; if (f <= 0) return; o.position.y -= 5.2*f*f - 1.1*f; o.position.z += .9*f; o.position.x += Math.sin(i*2.4)*.45*f; o.rotation.z += Math.sin(i*1.7 + 1)*2.2*f; o.rotation.x += 3*f; if (f > 1.6) o.visible = false; }
+export const shake = (t, hits, g = 1) => hits.reduce((a, h) => { const [q, b] = Array.isArray(h) ? h : [h, 1]; return t > q ? a + g*b*.010*Math.exp(-(t - q)*12)*Math.cos((t - q)*58) : a; }, 0);
+export const word = (tag, n, w, x0, y, gap, z, seed) => { const r = rng(seed*31); return [...Array(n).keys()].map(i => cal(sheet(tag + i, w, { seed: seed + i, lift: .035, bend: .015 }), x0 + (i - (n - 1)/2)*gap, y + (r() - .5)*.13, z + .035*(i % 2), (r() - .5)*.24)); };
 export { T };

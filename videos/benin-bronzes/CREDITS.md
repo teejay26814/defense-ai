@@ -13,14 +13,20 @@
 | Palace, walking party, soldiers | Drawn in `tools/prep2.py`. The palace is an artist's impression from old descriptions | Ours |
 | Sale tags | Props. The lot numbers are made up | Ours |
 | Newspapers | Set in type by `tools/prep.py` from our own script. Props, not real 1897 newspapers | Ours |
-| Paper sounds and music | Made in `tools/sound.py` | Ours |
+| Paper sounds and music | Made in `tools/score.py` | Ours |
 | Voice | Computer voice | |
 
 The colours of the head are brightened so it glows against the newsprint. Say in the caption that it is a similar head.
 
 # Making it
 
-`prep.py DOWNLOADS TEXTURES` and `prep2.py DOWNLOADS2 TEXTURES` cut the pieces, `sound.py VOICE OUT.wav` makes the sound, and
-`node render.cjs TEXTURES THREE_BUILD OUT.mp4 FROM TO WIDTH SAMPLES` draws frames (`film.js` holds every movement).
-`PAGE=board` with `stills` draws the storyboard (`board.js`, pictures 1 and 3 to 12).
-Look at moments first: `node render.cjs TEXTURES THREE_BUILD OUT_DIR stills 405 6 2.6 11.05`.
+1. `prep.py DOWNLOADS TEXTURES` and `prep2.py DOWNLOADS2 TEXTURES` cut the pieces.
+2. `voice.py TAKE.wav VOICE.wav cues.js` places each phrase in the film and writes down when the important words fall.
+3. `score.py VOICE.wav MIX.wav` makes every sound and note, on the same times.
+4. `node render.cjs TEXTURES THREE_BUILD OUT.mp4 FROM TO WIDTH SAMPLES` draws frames. `engine.js` is the paper, `film.js` the first
+   scene, `scenes.js` the other nine, `main.js` puts them together.
+
+Look at moments first: `node render.cjs TEXTURES THREE_BUILD OUT_DIR stills 405 6 2.6 11.05`. With `PAGE=board` it draws the
+storyboard instead (`board.js`, pictures 1 and 3 to 12).
+
+The last wall has 1,025 places: 14 filled, the rest empty, so "more than nine hundred" can be counted.
