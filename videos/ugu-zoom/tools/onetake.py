@@ -11,8 +11,24 @@ P = """# AUDIO PROFILE: Ada, 10 years old, born and raised in Surulere, Lagos, N
 b = {"contents": [{"parts": [{"text": P + "\n\n".join(L)}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": sys.argv[2]}}}}}
 SAY = lambda q: q.replace("ugu", "úgú").replace("mummy", "múmì").replace("inside", "ínsìde").replace("Inside", "Ínsìde")          # tone marks: the captions keep the normal spelling
 TEXT = [SAY(q) for q in (L[:1] if "--test" in sys.argv else L)]
+STRONG = """# AUDIO PROFILE: Ada, a 10 year old Nigerian girl from Mushin, Lagos. English is the English of her street and her school; at home they speak Pidgin.
+# ACCENT: VERY STRONG, unmistakable Nigerian accent, stronger than a newsreader, like a child in a Nollywood family comedy. Syllable-timed: every syllable equally long and fully said, no swallowed vowels, no American R, T always a hard T, "th" is "t" or "d", "er" at the end is "ah". Speech melody jumps between high and low tones like Yoruba and Igbo, sentences end with a clear drop. Never slide into an American or British voice, not even at the end.
+# MELODY OF THREE WORDS: "úgú" both syllables HIGH and level. "múmì" say it the Nigerian way: stress the FIRST syllable on a higher note and drop the second to a lower note, like calling her: MUM-mi. Never raise the second syllable. "ínsìde": IN is high, SIDE drops low.
+# STYLE: cheeky, excited, telling her best friend gist. Quick and lively. Small high child's voice. One speaker only.
+# PACING: two full seconds of silence between paragraphs.
+# TRANSCRIPT (say only this):
+
+"""                                                                        # --strong: heavier accent; --spell also writes some words the way she says them (captions keep the normal spelling)
+if "--strong" in sys.argv: P = STRONG
+if "--spell" in sys.argv:
+    import re
+    for u, v in (("These", "Dis"), ("water", "watah"), ("That", "Dat"), ("that", "dat"), ("This", "Dis"), ("this", "dis"), ("They", "Dey"), ("the", "di"), ("Closer", "Closah"), ("Enter", "Entah"), ("enter", "entah"), ("centre", "sentah"), ("them", "dem"), ("your", "yor"), ("nothing", "nutin"), ("Nothing", "Nutin")):
+        if u != "These": TEXT = [re.sub(rf"\b{u}\b", v, q) for q in TEXT]
 b["contents"][0]["parts"][0]["text"] = P + "\n\n".join(TEXT)
 r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{sys.argv[3]}:generateContent", json.dumps(b).encode(), {"Content-Type": "application/json", "x-goog-api-key": KEY})
-try: pcm = base64.b64decode(json.load(urllib.request.urlopen(r, timeout=110))["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+try:
+    c = json.load(urllib.request.urlopen(r, timeout=100))["candidates"][0]
+    if "content" not in c: sys.exit(f"{sys.argv[2:]} came back empty: {c}")
+    pcm = base64.b64decode(c["content"]["parts"][0]["inlineData"]["data"])
 except urllib.error.HTTPError as e: sys.exit(f"{sys.argv[2:]} FAILED {e.code} " + e.read().decode()[:300].replace("\n", " "))
 w = wave.open(sys.argv[1], "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm); w.close(); print(sys.argv[1], round(len(pcm)/48000, 1), "s")
