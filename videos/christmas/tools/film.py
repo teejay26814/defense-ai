@@ -32,7 +32,7 @@ def bethlehem(t):
     turn = max(0, t - 1.9)**2*.05              # time begins to run backwards: the stars wheel round
     M = cv2.getRotationMatrix2D((540 + B, 1000 + B), math.degrees(turn), 1.04 + turn*.2); f = over(f, cv2.warpAffine(L[1], M, (LW, LH), borderMode=cv2.BORDER_WRAP)[B + 50:B + 50 + H, B:B + W], .75 + .25*math.sin(t*5))
     f = put(f, L[2], cam, .35); f = put(f, L[3], cam); b = 1 + .25*math.sin(t*1.5)
-    f = draw(f, lambda c: (robed(c, 236, 1508, .98, hexc('75473a'), hexc('c39a5e'), 1, .5*b, .5, True), robed(c, 846, 1512, .94, hexc('3b5a86'), hexc('eadfc8'), -1, .8*b, .5)), cam, t); f = put(f, L[4], cam)
+    f = draw(f, lambda c: (robed(c, 236, 1508, .98, hexc('75473a'), hexc('c39a5e'), 1, .5*b, .5, True), robed(c, 846, 1512, .94, hexc('3b5a86'), hexc('eadfc8'), -1, .8*b, .5)), cam, t); f = put(put(put(f, L[4], cam), L[5], cam), L[6], cam)
     s, tx, ty = cam.at(1); gx, gy = 540, (1280 - 1250)*s + 1250 + ty; fl = 1 + .04*math.sin(t*7) + .03*math.sin(t*11.3); g = blob(gx, gy, 430*fl); f = f*(.42 + .62*g + .62*np.clip((760 - yy)/700, 0, 1)[..., None]) + WARM*(.20*blob(gx, gy, 250*fl) + .15*g); return f
 
 def garden(t, cam, man=None, front=None, dusk=None, sw=1.):

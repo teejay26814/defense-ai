@@ -43,14 +43,16 @@ while t < 14.0: g = .62*min(1, (t - 9.4)/.9)*(1 if t < 12.4 else max(0, (14 - t)
 addp(pad([37, 44, 45], 2.6, .5, .6, 420), 10.0, .30)
 # 5. the call: wind in the leaves, then warmth
 x = R.standard_normal(int(5.4*SR)); u = np.arange(len(x))/SR; add(fx, bp(x, 350, 3000)*env(len(x), 1.4, 1.6)*(.6 + .4*np.sin(u*1.9)), 12.15, .06, -.4)
-addp(pad([50, 57, 62, 66, 69, 76], D - 13.5, 1.5, 1.0, 1500), 13.5, .42); addp(pad([38, 50], D - 13.8, 1.2, 1.0, 400), 13.8, .30)
+addp(pad([50, 57, 62, 66, 69, 76], 4.2, 1.5, 1.2, 1500), 13.5, .42); addp(pad([38, 50], 3.9, 1.2, 1.0, 400), 13.8, .30)
 for k, m in enumerate([74, 78, 81, 86, 85, 81]): add(mus, bell(m, 3.2), 15.3 + k*.33, .06, .5*(-1)**k)
+from sound2 import more; more(globals())
 ir = R.standard_normal((int(2.4*SR), 2))*np.exp(-np.arange(int(2.4*SR))/SR*2.8)[:, None]; ir = np.stack([lp(ir[:, k], 4200) for k in (0, 1)], 1); ir /= np.sqrt((ir**2).sum(0))
 wet = lambda x: np.stack([fftconvolve(x[:, k], ir[:, k])[:N] for k in (0, 1)], 1)
 vo = np.zeros((N, 2)); q = v[:N - int(T0*SR)]; vo[int(T0*SR):int(T0*SR) + len(q)] = q[:, None]; tm = np.arange(N)/SR
-stop = np.clip((15.55 - tm)/.12, 0, 1); vo *= stop[:, None]; send = .035 + .30*np.clip((tm - 14.35)/.1, 0, 1)
-duck = fftconvolve((np.abs(vo[:, 0]) > .02).astype(float), np.ones(int(.25*SR))/int(.25*SR), 'same'); duck = 1 - .35*np.clip(duck*2, 0, 1)
-out = vo*1.0 + wet(vo*send[:, None]) + (mus + .35*wet(mus))*duck[:, None]*MG + (fx + .10*wet(fx))*duck[:, None]*FG; out *= np.clip((D - tm)/.5, 0, 1)[:, None]*np.clip(tm/.01, 0, 1)[:, None]
+vo *= (1 + .85*np.clip((tm - 74.6)/.2, 0, 1))[:, None]        # "Jesus is alive" is spoken softly
+send = .035 + sum(g*np.clip((tm - a)/.1, 0, 1)*np.clip((b - tm)/.1, 0, 1) for a, b, g in ((14.35, 15.7, .30), (57.4, 59.6, .10), (67.0, 69.0, .14), (72.2, 73.9, .28), (74.9, 77.0, .16)))
+duck = fftconvolve((np.abs(vo[:, 0]) > .02).astype(float), np.ones(int(.25*SR))/int(.25*SR), 'same'); duck = 1 - .45*np.clip(duck*2, 0, 1)
+out = vo*1.0 + wet(vo*send[:, None]) + (mus + .35*wet(mus))*duck[:, None]*MG + (fx + .10*wet(fx))*duck[:, None]*FG; out *= np.clip((D - tm)/1.2, 0, 1)[:, None]*np.clip(tm/.01, 0, 1)[:, None]
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); a, b = int(1*SR), int(13*SR); print('voice', round(db(vo[a:b]), 1), 'music+fx', round(db((mus*duck[:, None]*.9 + fx*.8)[a:b]), 1), 'peak', round(np.abs(out).max(), 2)); out = np.tanh(out*1.25)/np.tanh(1.25)*.93
 w = wave.open(sys.argv[2], 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out, -1, 1)*32767).astype(np.int16).tobytes()); w.close()
 bed = (mus + .35*wet(mus))*duck[:, None]*MG + (fx + .10*wet(fx))*duck[:, None]*FG; print('voice/bed per second', ' '.join(f"{db(vo[k*SR:(k+1)*SR]):.0f}/{db(bed[k*SR:(k+1)*SR]):.0f}" for k in range(int(D))))

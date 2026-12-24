@@ -70,12 +70,14 @@ def stable():
     for k in range(500): x = 540 + r.normal()*330; ink(c, [(x, 1500 + r.uniform(-40, 110)), (x + r.uniform(-60, 60), 1500 + r.uniform(-50, 110))], 5, mix(hexc('d9ae5c'), hexc('80602f'), r.random()))
     for q in ([(395, 1520), (500, 1300)], [(500, 1520), (395, 1300)], [(585, 1520), (690, 1300)], [(690, 1520), (585, 1300)]): tube(c, q, 20, wood, wd, 5)
     for k in range(90): x = r.uniform(390, 690); ink(c, [(x, 1318), (x + r.uniform(-45, 45), 1318 - r.uniform(20, 66))], 5, mix(hexc('f0cb78'), hexc('b0813f'), r.random()))
+    out.append(water(arr(s), 23, .25, .25, 3)); s, c = new()
     cl, cd = hexc('f4ead2'), hexc('b79d7c')     # the baby, wrapped in cloths (Luke 2:7)
     shape(c, [(436, 1290), (470, 1256), (560, 1250), (650, 1272), (668, 1300), (600, 1326), (480, 1326)], cl, INK, 4)
     for k in range(6): x = 506 + k*26; ink(c, [(x, 1254 + k*2), (x + 18, 1290), (x + 6, 1322)], 4, cd)
     c.arc(458, 1272, 31, 0, 7); c.set_source_rgb(*SKIN); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke(); c.set_line_width(13); c.arc(458, 1272, 29, 2.0, 5.2); c.set_source_rgb(*cl); c.stroke(); ink(c, [(458, 1276), (464, 1279), (470, 1276)], 3); ink(c, [(474, 1272), (479, 1275), (484, 1271)], 3)
+    out.append(water(arr(s), 24, .25, .2, 3)); s, c = new()
     shape(c, [(372, 1312), (708, 1312), (676, 1400), (404, 1400)], wood, wd, 6, False); ink(c, [(390, 1356), (690, 1356)], 5, wd)
-    out.append(water(arr(s), 23, .25, .25, 3)); return out
+    out.append(water(arr(s), 25, .25, .25, 3)); return out
 
 def close():
     """right up against the tree: blurred garden, big bark, leaves in front"""
