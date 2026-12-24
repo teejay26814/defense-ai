@@ -1,7 +1,7 @@
 # Sources for the script
 
-Status: checked through web search results only (24 December 2026). The pages themselves were blocked in
-this workspace, so open each one and confirm the wording before the voice is recorded.
+Status (24 December 2026): the two University of Aberdeen pages and the two Wikipedia pages were opened and read.
+The rest were checked through search results only (the British Museum page refuses automated visits).
 
 | Line | Sources | Note |
 |---|---|---|
@@ -12,7 +12,7 @@ this workspace, so open each one and confirm the wording before the voice is rec
 | 1,200 men | Wikipedia; zikoko.com | February 1897 |
 | Thousands taken | nms.ac.uk (3,000 to 5,000); smarthistory.org (about 10,000 by some estimates) | Say only "thousands" |
 | Some sold to help pay | Open University A105; wikipedia "Benin Bronzes" | "Some", "help": not all were |
-| King exiled, never returned | Wikipedia "Ovonramwen" | Died in Calabar about 1914. Needs a second source |
+| King exiled, never returned | Wikipedia "Ovonramwen" | Aberdeen confirms the exile; Wikipedia gives his death in Calabar, about January 1914 |
 | 64 years in Scotland | 1957 to 2021 | University of Aberdeen |
 | Given back, king's brother there | afronomicslaw.org node 2053; arise.tv; artnet 2027670 | 28 October 2021. Prince Aghatise Erediauwa, brother of Oba Ewuare II |
 | More have come home | aljazeera.com 2025/6/21 (119 from the Netherlands); 2026 Swiss returns | |
