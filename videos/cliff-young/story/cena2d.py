@@ -33,7 +33,7 @@ def stretch(i, q0=0): return {0: dict(E=(-.42, .9), D=(.42, .9), r=0), **{q0 + 4
 def _A():
     R_ = [ator(n, (x, 0, 0), .62, [(0, ('esperto', 'foco', 'sorri', 'orgulho', 'neutro')[i])] + ([(120, dict(c='duvida', g=(6, 0)))] if n == 'run4' else [(126, dict(c='confuso', g=(-6, 0)))] if n == 'run5' else []), stretch(i) if n not in ('run4', 'run5') else {**{k: v for k, v in stretch(i).items() if k < 100}, 112: dict(E=(-.42, .9), D=(.42, .9), inc=0, ag=0, r=26 if n == 'run4' else -30, v=.1 if n == 'run4' else -.1)}, 'A', sem=i*5) for i, (n, x) in enumerate(RX.items())]
     return R_, ator('cliff0', (.95, 0, 0), .60, [(0, 'neutro'), (96, 'sorri'), (150, dict(c='grita', o='feliz', s=(-.03, -5)))], {0: dict(E=(-.42, .92), D=(.42, .92), r=0), 100: dict(D=(.66, -.40)), 112: dict(D=(.82, -.30)), 124: dict(D=(.62, -.42)), 136: dict(D=(.82, -.30)), 150: dict(D=(.42, .92)), 190: dict(v=.10), 210: dict(v=-.10)}, 'A', sem=5, frente=boots)
-def A(Q, q): r, co = _A(); arch(Q, q, 'START', True); pinta(Q, q, [*r, co]); caps(Q, q)
+def A(Q, q): r, co = _A(); arch(Q, q, 'START', True); pinta(Q, q, [*r, co]); caps(Q, q, 1530)
 def teeth(c, s, q):
     boots(c, s, q); x, y = s.J['D']; t = q - 300
     if not 262 <= q < 356: return
