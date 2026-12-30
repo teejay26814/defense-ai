@@ -69,7 +69,7 @@ The style is also getting crowded. Many accounts are retelling the same glowing-
 
 1. **The strange thing is on screen in the first second.** No greeting, no title card.
 2. **One sentence sets it up**, usually a date, a normal person and something wrong.
-3. **You can follow it with the sound off.** This was true of all 11 YouTube hits a video-watching AI described for me.
+3. **You can follow it with the sound off.** This was true of all 9 YouTube hits a video-watching AI described for me.
 4. **Little text**, often a few words or none.
 5. **58 to 67 seconds** for TikTok history. Across the Instagram hits the middle length was 51 seconds.
 6. **A question people answer in the comments:** "Would you have let go?"
@@ -101,7 +101,7 @@ Ideas 1 and 2 were checked against the sources below. Idea 5 still needs a prope
 - Follower numbers are today's, not from when each video was posted.
 - View counts are what the apps show. They are not the number of different people, and I could not see which countries viewers were in.
 - For the TikTok history accounts I read titles, captions and numbers. I could not watch the videos, so their drawing style still needs a look.
-- An AI model described the 11 YouTube videos. I did not watch them myself.
+- An AI model described the 9 YouTube videos. I did not watch them myself.
 
 ## Sources
 
