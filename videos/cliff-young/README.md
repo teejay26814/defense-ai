@@ -18,3 +18,6 @@ Sources differ on how much of the 10,000 dollars he kept. He arrived in overalls
 Jokes only: the snail, the kangaroo, the chair and tea, the giant clock, handing out the money on a bench.
 
 Sources: https://en.wikipedia.org/wiki/Cliff_Young_(athlete) , https://en.wikipedia.org/wiki/Sydney_to_Melbourne_Ultramarathon , https://allthatsinteresting.com/cliff-young , https://www.mentalfloss.com/article/58193/secret-helped-untrained-runner-win-ultramarathon
+
+## Fixes
+- Wide eyes sometimes lost their dots or had them outside the eye. `ator()` in `story/cena2d.py` now scales the look direction, and those scenes were redrawn.

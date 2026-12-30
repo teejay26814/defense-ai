@@ -4,7 +4,7 @@ import plano, cast, bonecos as B
 from cast import *
 from plano import cl as clip01, sm, run, farm, BANG, WAKE, TAPE
 def ator(n, P, U, faces, K, c, **k):
-    a, b = plano.CLIPES[c]['q']; P = P if callable(P) else [(a, tuple(P))] if not isinstance(P, list) else P
+    a, b = plano.CLIPES[c]['q']; faces = [(q, dict(x, g=(x['g'][0]/6, x['g'][1]/6)) if isinstance(x, dict) and 'g' in x else x) for q, x in faces]; P = P if callable(P) else [(a, tuple(P))] if not isinstance(P, list) else P
     return Ator2(n, P, {a - 24 if q == 0 else q: v for q, v in K.items()}, [(a - 30 if q == 0 else q, x) for q, x in faces], a, b, U=U, sem=k.pop('sem', len(n)*3 + ord(n[-1]) % 7), **k)
 def cap(Q, q, t, cor='#FFFFFF', y=1440, tam=66, q0=None):
     L = t.split('|'); k = salta(q - q0, .35, .5, .6) if q0 is not None else 1

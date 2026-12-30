@@ -10,6 +10,7 @@ def tuft(x, y, s, r, c):
     for k in range(5): a = r.uniform(0, 6.28); rod('capim', [(x, y, 0), (x + math.cos(a)*.08*s, y + math.sin(a)*.08*s, .20*s), (x + math.cos(a)*.19*s, y + math.sin(a)*.19*s, .32*s)], .018*s, c, 4, taper=.2, rough=.95)
 def roof(x, y, z, w, d, h, c, e=.35):
     for s in (1, -1):
+        yy = lambda t: y - s*(d/2 + e)*(1 - t); zz = lambda t: z + h*t - .12*(1 - t) - .015; n = np.array([0, -s*h, d/2]); n = n/np.linalg.norm(n); out('forro', np.array([(x - w/2 - e, yy(0), zz(0)), (x + w/2 + e, yy(0), zz(0)), (x + w/2 + e, yy(1), zz(1)), (x - w/2 - e, yy(1), zz(1))]), [n]*4, [(0, 1, 2), (0, 2, 3)], SH(c, .62), rough=1.)     # boards under the tiles, so no light shows through the gaps
         for i in range(7):         # rows of shingles
             a, b = i/7, (i + 1.12)/7; yy = lambda t: y - s*(d/2 + e)*(1 - t); zz = lambda t: z + h*t - .12*(1 - t); V = np.array([(x - w/2 - e, yy(a), zz(a) + .05), (x + w/2 + e, yy(a), zz(a) + .05), (x + w/2 + e, yy(b), zz(b)), (x - w/2 - e, yy(b), zz(b))]); n = np.array([0, -s*h, d/2]); n = n/np.linalg.norm(n); out('telha', V, [n]*4, [(0, 1, 2), (0, 2, 3)], c if i % 2 else SH(c, .88), rough=.85)
 def SH(c, k): return '#%02X%02X%02X' % tuple(int(min(255, int(c[i:i + 2], 16)*k)) for i in (1, 3, 5))

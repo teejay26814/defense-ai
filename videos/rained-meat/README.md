@@ -2,11 +2,12 @@
 
 A 65 second 2.5D cartoon of a true story: the Kentucky meat shower of 3 March 1876. All drawn with code, no paid tools.
 
-Status: scene pictures made, waiting for approval before the full film.
+Status: full film made: `rained-meat.mp4` (65 seconds, 1080x1920, 30 frames a second, loops).
 
 - `meat-scenes.jpg` all thirteen pictures on one sheet, `scenes/` each one full size
 - `story/` characters and props (`cast.py`), places (`sets.py`), cameras, light and timing (`plano.py`), acting and captions (`cena2d.py`)
 - `./rough.sh WIDTH SAMPLES SCALE "SCENE:FRAME ..."` draws quick pictures, `./full.sh 720 12 1 "..."` draws finished ones (needs the 2.5D skill installed and the work folder path set inside `shot.sh` and `shotf.sh`)
+- `voice.py` lays the narrator's lines on the timeline, `score.py` makes the tune and every sound with maths (the falling plops are the melody), `finish.py` checks for glitches and joins picture and sound
 
 ## Script (two spoken lines, the rest is music and sounds)
 | Seconds | What you see | What you hear |
