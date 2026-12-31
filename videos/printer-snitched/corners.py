@@ -1,0 +1,2 @@
+exec(open('/tmp/claude-0/s/858827397796/scratchpad/b3/src/office.py').read()); from bpy_extras.object_utils import world_to_camera_view as w2; import json
+SC.render.resolution_x = 1080; SC.render.resolution_y = 1920; bpy.context.view_layer.update(); json.dump([[(q := w2(SC, C, page.matrix_world @ Vector(p)))[0]*1080, (1 - q[1])*1920] for p in ((-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0))], open(O + 'corners.json', 'w'))

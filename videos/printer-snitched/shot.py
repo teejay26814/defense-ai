@@ -1,0 +1,4 @@
+import sys, time; exec(open('/tmp/claude-0/s/858827397796/scratchpad/b3/src/office.py').read())
+w, sp, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; r = SC.render; r.engine = 'CYCLES'; SC.cycles.samples = sp; SC.cycles.use_denoising = True; SC.cycles.sample_clamp_indirect = 4; SC.cycles.max_bounces = 6; r.resolution_x = w; r.resolution_y = w*16//9; r.filepath = O + out; r.image_settings.file_format = 'PNG'; SC.view_settings.view_transform = 'AgX'; SC.view_settings.look = 'AgX - Medium High Contrast'; SC.view_settings.exposure = float(sys.argv[4]) if len(sys.argv) > 4 else 0
+if len(sys.argv) > 5: r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = map(float, sys.argv[5].split(","))
+t = time.time(); bpy.ops.render.render(write_still=True); print('render', round(time.time() - t, 1), 's')

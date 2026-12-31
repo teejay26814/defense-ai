@@ -1,0 +1,7 @@
+"""Colour the hidden dots: the page's own corners put the dot sheet exactly where it lies in the picture."""
+import cv2, numpy as np, json
+Cq = np.float32(json.load(open('out/corners.json'))); a = cv2.imread('out/final.png').astype('f'); b = cv2.imread('out/patch.png')[..., :3].astype('f'); h, w = a.shape[:2]
+m = np.zeros((h, w), 'f'); m[int(h*.68) + 14:int(h*.93) - 14, int(w*.33) + 14:int(w*.90) - 14] = 1; m = cv2.GaussianBlur(m, (0, 0), 4)[..., None]; c = a*(1 - m) + b*m
+d = cv2.imread('out/dots.png', 0).astype('f')/255; H, W = d.shape; yy, xx = np.mgrid[0:H, 0:W]; d *= np.clip((790 - np.hypot(xx - W/2, yy - H*.41))/260, 0, 1)*(xx > 45)*(xx < W - 45)*(yy > 60); S = 3; M = cv2.getPerspectiveTransform(np.float32([[0, H], [W, H], [W, 0], [0, 0]]), Cq*S); D = cv2.resize(cv2.warpPerspective(d, M, (w*S, h*S), flags=cv2.INTER_AREA), (w, h), interpolation=cv2.INTER_AREA)
+seen = c[..., 2]/(c[..., 0] + 1); here = np.clip((cv2.GaussianBlur(c[..., 2], (0, 0), .8) - cv2.GaussianBlur(c[..., 2], (0, 0), 9) - 6)/22, 0, 1); D = np.clip(D*1.25, 0, 1)*np.clip(cv2.dilate(here, np.ones((3, 3)))*1.3, 0, 1)
+print('dots found', round(float((D > .5).sum())), 'bright part', round(float(here.mean()), 4)); Y = np.float32([20, 214, 255]); c = c*(1 - D[..., None]) + Y*D[..., None]; g = cv2.GaussianBlur(D, (0, 0), 7)[..., None]; c = c + g*np.float32([0, 90, 130]); cv2.imwrite('out/final2.png', np.clip(c, 0, 255).astype('u1'))
